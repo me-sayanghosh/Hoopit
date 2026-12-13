@@ -8,7 +8,7 @@ function AIGenerateButton({ onClick, loading, queued }) {
       type="button"
       onClick={onClick}
       disabled={loading || queued}
-      className="flex shrink-0 items-center gap-1 rounded-full border border-blue-100 bg-blue-50/60 px-2.5 py-1 text-[10px] font-bold text-blue-600 transition hover:bg-blue-50 hover:text-blue-700 disabled:opacity-50"
+      className="inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600 disabled:opacity-50"
     >
       {loading ? (
         <>
