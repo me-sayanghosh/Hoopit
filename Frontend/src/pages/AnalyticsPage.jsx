@@ -342,27 +342,27 @@ function AnalyticsPage() {
           </div>
         )}
 
-        {/* Core Stats counters */}
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Total URLs</p>
-            <p className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">{analytics.totalUrls}</p>
+        {/* Core Stats strip */}
+        <div className="grid grid-cols-2 divide-x divide-y divide-slate-200 overflow-hidden rounded-lg border border-slate-200 bg-white lg:grid-cols-5 lg:divide-y-0">
+          <div className="px-5 py-4">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">Total URLs</p>
+            <p className="mt-1.5 tabular-nums text-2xl font-semibold tracking-tight text-slate-900">{analytics.totalUrls}</p>
           </div>
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Total Clicks</p>
-            <p className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">{analytics.totalClicks}</p>
+          <div className="px-5 py-4">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">Total Clicks</p>
+            <p className="mt-1.5 tabular-nums text-2xl font-semibold tracking-tight text-slate-900">{analytics.totalClicks}</p>
           </div>
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Average Clicks</p>
-            <p className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">{analytics.averageClicks}</p>
+          <div className="px-5 py-4">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">Avg. Clicks</p>
+            <p className="mt-1.5 tabular-nums text-2xl font-semibold tracking-tight text-slate-900">{analytics.averageClicks}</p>
           </div>
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Unique Clicks</p>
-            <p className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">{analytics.uniqueClicks}</p>
+          <div className="px-5 py-4">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">Unique Clicks</p>
+            <p className="mt-1.5 tabular-nums text-2xl font-semibold tracking-tight text-slate-900">{analytics.uniqueClicks}</p>
           </div>
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Unique Rate</p>
-            <p className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">{clickThroughRate}%</p>
+          <div className="col-span-2 px-5 py-4 lg:col-span-1">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">Unique Rate</p>
+            <p className="mt-1.5 tabular-nums text-2xl font-semibold tracking-tight text-slate-900">{clickThroughRate}%</p>
           </div>
         </div>
 
