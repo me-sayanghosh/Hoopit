@@ -149,35 +149,33 @@ export default function FoldersPage() {
         subtitle="Organize your short links into folders."
         rightSlot={
           <div className="flex animate-pulse flex-wrap items-center gap-2">
-            <div className="h-9 w-32 rounded-full bg-slate-200" />
-            <div className="h-9 w-28 rounded-full bg-slate-200" />
+            <div className="h-9 w-32 rounded-lg bg-slate-200" />
+            <div className="h-9 w-26 rounded-lg bg-slate-200" />
           </div>
         }
       >
-        <div className="animate-pulse space-y-6">
-          <div className="flex flex-col justify-between gap-3 border-b border-slate-100 pb-2 sm:flex-row sm:items-center">
-            <div className="space-y-2">
-              <div className="h-5 w-32 rounded bg-slate-200" />
-              <div className="h-4 w-72 rounded bg-slate-200" />
+        <div className="animate-pulse space-y-5">
+          <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+            <div className="space-y-1.5">
+              <div className="h-4 w-28 rounded bg-slate-200" />
+              <div className="h-3.5 w-64 rounded bg-slate-200" />
             </div>
-            <div className="h-6 w-20 rounded-full bg-slate-200" />
+            <div className="h-4 w-16 rounded bg-slate-200" />
           </div>
-          <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="space-y-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_4px_24px_rgba(0,0,0,0.04)] sm:p-6">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex-1 space-y-2">
-                    <div className="h-5 w-36 rounded bg-slate-200" />
-                    <div className="h-4 w-5/6 rounded bg-slate-200" />
-                  </div>
-                  <div className="h-8 w-8 shrink-0 rounded-full bg-slate-200" />
+          <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+            <div className="border-b border-slate-200 bg-slate-50/70 px-4 py-3">
+              <div className="h-3 w-1/2 rounded bg-slate-200" />
+            </div>
+            <div className="divide-y divide-slate-200/80">
+              {[1, 2, 3, 4].map((i) => (
+                <div key={i} className="flex items-center justify-between gap-4 px-4 py-3.5">
+                  <div className="h-4 w-32 rounded bg-slate-200" />
+                  <div className="hidden h-3 w-48 rounded bg-slate-200 sm:block" />
+                  <div className="h-5 w-12 rounded-md bg-slate-200" />
+                  <div className="h-7 w-28 rounded-md bg-slate-200" />
                 </div>
-                <div className="flex gap-2">
-                  <div className="h-5.5 w-16 rounded-full bg-slate-200" />
-                  <div className="h-5.5 w-24 rounded-full bg-slate-200" />
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </AppShell>
@@ -193,16 +191,16 @@ export default function FoldersPage() {
           <button
             type="button"
             onClick={() => navigate('/dashboard')}
-            className="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 shadow-sm transition hover:bg-slate-50 active:scale-95 sm:text-sm"
+            className="inline-flex h-9 items-center rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
           >
             Back to Dashboard
           </button>
           <button
             type="button"
             onClick={() => navigate('/folders/new')}
-            className="rounded-full bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-[0_4px_20px_rgba(37,99,235,0.3)] transition hover:bg-blue-700 active:scale-95 sm:text-sm"
+            className="inline-flex h-9 items-center rounded-lg bg-blue-600 px-3.5 text-xs font-medium text-white transition-colors hover:bg-blue-700"
           >
-            New Folder +
+            New Folder
           </button>
         </div>
       }
