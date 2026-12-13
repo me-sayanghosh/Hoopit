@@ -43,7 +43,7 @@ body,
 
 .auth-choice-button {
 	width: 100%;
-	min-height: 48px;
+	min-height: 42px;
 	box-sizing: border-box;
 }
 
@@ -378,25 +378,28 @@ body,
 }
 
 .auth-steps span {
-	border: 1px solid var(--border-light);
-	border-radius: 8px;
-	padding: 8px 10px;
-	background: #f9fafb;
-	color: #6b7280;
-	font-size: 0.8rem;
-	font-weight: 600;
+	border: 1px solid #e2e8f0;
+	border-radius: 6px;
+	padding: 6px 8px;
+	background: #f8fafc;
+	color: #64748b;
+	font-size: 0.75rem;
+	font-weight: 500;
 	text-align: center;
+	transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 
 .auth-steps span.is-active {
-	border-color: var(--primary-blue);
-	background: rgba(37, 99, 235, 0.08);
-	color: var(--primary-blue);
+	border-color: #bfdbfe;
+	background: #eff6ff;
+	color: #2563eb;
+	font-weight: 600;
 }
 
 .field input.auth-code-input {
-	font-size: 1.25rem;
-	font-weight: 700;
+	font-size: 1.125rem;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
 	letter-spacing: 0.28em;
 	text-align: center;
 }
