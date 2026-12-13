@@ -49,10 +49,10 @@ export default function TagsPage() {
 
   return (
     <AppShell title="Tags" subtitle="Browse and filter your short links by active tags.">
-      <div className="grid grid-cols-12 gap-6">
-        <div className="col-span-12 lg:col-span-4">
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
-            <div className="mb-4 text-sm font-bold uppercase tracking-wider text-slate-400">All Tags</div>
+      <div className="grid divide-y divide-slate-200 overflow-hidden rounded-lg border border-slate-200 bg-white lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+        <div className="lg:col-span-4">
+          <div className="p-5">
+            <div className="mb-3 text-[11px] font-medium uppercase tracking-wider text-slate-400">All Tags</div>
             <div className="flex flex-wrap gap-2 lg:flex-col lg:gap-2.5">
               {tags.length ? (
                 tags.map((t) => {
@@ -90,9 +90,9 @@ export default function TagsPage() {
           </div>
         </div>
 
-        <div className="col-span-12 lg:col-span-8">
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
-            <div className="mb-5 flex items-center gap-2 border-b border-slate-100 pb-4 text-base font-bold text-slate-900">
+        <div className="lg:col-span-8">
+          <div className="p-5">
+            <div className="mb-4 flex items-center gap-2 border-b border-slate-200 pb-3 text-sm font-semibold text-slate-900">
               {selectedTag ? (
                 <>
                   <span>Links tagged with</span>
