@@ -1,5 +1,5 @@
 import wrapasync from "../utils/errorHandeler.js";
-import { cookieOptions } from "../config/cofig.js";
+import { cookieOptions } from "../config/config.js";
 import {
     registerUser as registerUserService,
     loginUser as loginUserService,
