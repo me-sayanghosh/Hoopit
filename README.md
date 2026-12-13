@@ -403,3 +403,28 @@ Open `http://localhost:5173` in your browser.
    - Set `VITE_API_BASE_URL` to your deployed backend URL and `VITE_GOOGLE_CLIENT_ID` if Google sign-in is enabled.
 
 ---
+
+## Troubleshooting
+
+| Symptom | Likely Cause & Fix |
+|---|---|
+| `Not allowed by CORS` in production | Verify `FRONTEND_URL` in `Backend/.env` matches the deployed frontend origin (scheme + host, no trailing slash). |
+| `503 Email service is not configured` on password reset | Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, and `SMTP_PASS` in `Backend/.env`. |
+| `503 AI services are not configured` on AI Generate | Set `GEMINI_API_KEY` in `Backend/.env`. |
+| Map shows `"No coordinate data is available yet"` | Localhost/private LAN IPs resolve to `Unknown` (`null` coordinates); test behind a proxy providing `x-vercel-ip-*`/`cf-*` headers or from a public IP. |
+| Google sign-in button missing or disabled | Set `VITE_GOOGLE_CLIENT_ID` in `Frontend/.env` and matching `GOOGLE_CLIENT_ID` in `Backend/.env`. |
+
+---
+
+## Contributing
+
+1. Keep backend changes aligned with the **routes → controller → service → dao → model** layering.
+2. Run backend checks and tests (`cd Backend && npm test && npm run check`) and frontend lint/build (`cd Frontend && npm run lint && npm run build`) before opening a PR.
+
+---
+
+<div align="center">
+
+Built by [Sayan Ghosh](https://github.com/me-sayanghosh) · [Back to top](#top)
+
+</div>
