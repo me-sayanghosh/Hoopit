@@ -199,7 +199,7 @@ export default function AppShell({ title, subtitle, children, profile, onLogout,
         <button
           type="button"
           onClick={handleLogout}
-          className="w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:bg-black hover:shadow"
+          className="w-full rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900"
         >
           Logout
         </button>
