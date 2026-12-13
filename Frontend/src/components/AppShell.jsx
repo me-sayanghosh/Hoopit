@@ -138,8 +138,8 @@ export default function AppShell({ title, subtitle, children, profile, onLogout,
     <>
       <div className="flex-1 overflow-y-auto pr-1 scrollbar-thin">
         <div>
-          <div className="px-3 text-xs font-bold uppercase tracking-[0.15em] text-slate-400">Short Links</div>
-          <nav className="mt-3 space-y-1.5">
+          <div className="px-2.5 text-[11px] font-medium uppercase tracking-wider text-slate-400">Short Links</div>
+          <nav className="mt-1.5 space-y-0.5">
             {shortLinksNav.map((item) => (
               <SidebarNavItem key={item.label} item={item} onNavigate={() => setMobileOpen(false)} />
             ))}
@@ -147,8 +147,8 @@ export default function AppShell({ title, subtitle, children, profile, onLogout,
         </div>
 
         <div className="mt-5">
-          <div className="px-3 text-xs font-bold uppercase tracking-[0.15em] text-slate-400">Insights</div>
-          <nav className="mt-3 space-y-1.5">
+          <div className="px-2.5 text-[11px] font-medium uppercase tracking-wider text-slate-400">Insights</div>
+          <nav className="mt-1.5 space-y-0.5">
             {insightsNav.map((item) => (
               <SidebarNavItem key={item.label} item={item} onNavigate={() => setMobileOpen(false)} />
             ))}
@@ -156,8 +156,8 @@ export default function AppShell({ title, subtitle, children, profile, onLogout,
         </div>
 
         <div className="mt-5">
-          <div className="px-3 text-xs font-bold uppercase tracking-[0.15em] text-slate-400">Account</div>
-          <nav className="mt-3 space-y-1.5">
+          <div className="px-2.5 text-[11px] font-medium uppercase tracking-wider text-slate-400">Account</div>
+          <nav className="mt-1.5 space-y-0.5">
             {accountNav.map((item) => (
               <SidebarNavItem key={item.label} item={item} onNavigate={() => setMobileOpen(false)} />
             ))}
