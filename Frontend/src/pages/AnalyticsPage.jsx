@@ -624,17 +624,37 @@ function AnalyticsPage() {
         </div>
 
         {/* Best Performing URL */}
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
-          <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Best Performing URL</p>
+        <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+          <div className="border-b border-slate-200 px-5 py-3">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">Best Performing URL</p>
+          </div>
           {topUrl ? (
-            <div className="mt-4 grid gap-3 text-sm font-semibold text-slate-600">
-              <p className="break-all"><span className="font-bold text-slate-400">Original:</span> {topUrl.originalUrl}</p>
-              <p className="break-all"><span className="font-bold text-slate-400">Short URL:</span> <a href={topUrl.shortUrl} target="_blank" rel="noreferrer" className="text-blue-600 hover:underline">{topUrl.shortUrl}</a></p>
-              <p><span className="font-bold text-slate-400">Unique clicks:</span> {topUrl.uniqueClicks || 0}</p>
-              <p><span className="font-bold text-slate-400">Created:</span> {formatDate(topUrl.createdAt)}</p>
-            </div>
+            <dl className="grid divide-y divide-slate-200 text-xs sm:grid-cols-2 sm:divide-x lg:grid-cols-4 lg:divide-y-0">
+              <div className="px-5 py-3.5">
+                <dt className="font-medium text-slate-400">Short URL</dt>
+                <dd className="mt-1 truncate font-medium text-blue-600">
+                  <a href={topUrl.shortUrl} target="_blank" rel="noreferrer" className="hover:underline">
+                    {topUrl.shortUrl}
+                  </a>
+                </dd>
+              </div>
+              <div className="px-5 py-3.5">
+                <dt className="font-medium text-slate-400">Original URL</dt>
+                <dd className="mt-1 truncate text-slate-700" title={topUrl.originalUrl}>
+                  {topUrl.originalUrl}
+                </dd>
+              </div>
+              <div className="px-5 py-3.5">
+                <dt className="font-medium text-slate-400">Unique clicks</dt>
+                <dd className="mt-1 tabular-nums font-semibold text-slate-900">{topUrl.uniqueClicks || 0}</dd>
+              </div>
+              <div className="px-5 py-3.5">
+                <dt className="font-medium text-slate-400">Created</dt>
+                <dd className="mt-1 tabular-nums text-slate-700">{formatDate(topUrl.createdAt)}</dd>
+              </div>
+            </dl>
           ) : (
-            <p className="mt-3 text-sm font-medium text-slate-500">No URLs created yet.</p>
+            <p className="p-5 text-xs text-slate-500">No URLs created yet.</p>
           )}
         </div>
       </div>
