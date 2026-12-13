@@ -66,3 +66,11 @@ Hoopit pairs a **Node.js + Express 5 + MongoDB** backend with a **React 19 + Vit
 ### AI Metadata Suggestions
 - **Supported Fields**: `POST /api/create/suggest` uses `@google/generative-ai` (`gemini-2.5-flash-lite`) to suggest values for `alias`, `tags`, `comments`, `title`, and `description` from a validated `http://`/`https://` destination URL.
 - **Abuse & Rate-Limit Protection**: Protected by `authMiddleware` and a `10 requests / minute` per-user limiter; the frontend queues multi-field generation requests sequentially to avoid rate-limit spikes.
+
+### Security & Authentication
+- **Password Hashing (`scrypt`)**: Local passwords are salted with 16 random bytes and hashed via `crypto.scryptSync` on save, verified with `crypto.timingSafeEqual` (including transparent re-hashing for legacy records and strict rejection of passwordless login on Google OAuth accounts).
+- **Google OAuth & Account Protection**: Verifies Google ID tokens (`google-auth-library`) with `email_verified === true` and blocks silent hijacking of existing `local` accounts.
+- **Session & Cross-Site Cookies**: Issues 30-day JWTs via HTTP-only cookies (`Secure`, `SameSite=None`, `Partitioned` in production) plus `Authorization: Bearer` fallback for Safari ITP. Global `attachUser` resolves the user once per request and `authMiddleware` reuses `req.user` without duplicate DB queries.
+- **Input Validation & Rate Limiting**: Enforces `http:`/`https:` protocol checks (`new URL`), slug regex + reserved path blocking (`api`, `health`, `auth`, `folders`, `create`, etc.), rate limiters on auth/reset/AI/tracking endpoints, and sanitized `5xx` error responses in production.
+
+---
