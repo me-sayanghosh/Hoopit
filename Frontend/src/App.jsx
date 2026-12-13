@@ -16,6 +16,7 @@ import DraftsPage from './pages/DraftsPage.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import { AuthProvider } from './context/AuthContext.jsx'
+import { ToastProvider } from './context/ToastContext.jsx'
 
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import ScrollToTop from './components/ScrollToTop.jsx'
@@ -23,9 +24,10 @@ import ScrollToTop from './components/ScrollToTop.jsx'
 const App = () => {
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <ScrollToTop />
-        <Routes>
+      <ToastProvider>
+        <BrowserRouter>
+          <ScrollToTop />
+          <Routes>
         {/* ── Public routes ─────────────────────────────────────── */}
         <Route path="/" element={<HomePage />} />
         <Route path="/try-now" element={<TryNowPage />} />
@@ -47,9 +49,11 @@ const App = () => {
         <Route path="/folders/new" element={<ProtectedRoute><CreateFolderPage /></ProtectedRoute>} />
         <Route path="/folders/quick-new" element={<ProtectedRoute><QuickCreateFolderPage /></ProtectedRoute>} />
 
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </BrowserRouter>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+      </ToastProvider>
+    </AuthProvider>
   )
 }
 
