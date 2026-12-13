@@ -13,13 +13,13 @@ export default function CreateShortUrlPage() {
         <button
           type="button"
           onClick={() => navigate(-1)}
-          className="rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:bg-slate-50"
+          className="inline-flex h-9 items-center rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
         >
           Cancel
         </button>
       }
     >
-      <div className="max-w-2xl">
+      <div className="max-w-3xl">
         <CreateLinkForm />
       </div>
     </AppShell>
