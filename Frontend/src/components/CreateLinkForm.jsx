@@ -305,8 +305,9 @@ export default function CreateLinkForm() {
                     onClick={() => {
                       setShowDropdown(false);
                       hasSubmitted.current = true;
-                      navigate('/folders/quick-new', {
+                      navigate('/folders/new', {
                         state: {
+                          quick: true,
                           returnTo: '/create',
                           formState: { destination, alias, tags, comments, folder, title, description },
                         },

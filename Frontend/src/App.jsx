@@ -8,7 +8,6 @@ import AnalyticsPage from './pages/AnalyticsPage.jsx'
 import TryNowPage from './pages/TryNowPage.jsx'
 import FoldersPage from './pages/FoldersPage.jsx'
 import CreateFolderPage from './pages/CreateFolderPage.jsx'
-import QuickCreateFolderPage from './pages/QuickCreateFolderPage.jsx'
 import CreateShortUrlPage from './pages/CreateShortUrlPage.jsx'
 import ArchivePage from './pages/ArchivePage.jsx'
 import TagsPage from './pages/TagsPage.jsx'
@@ -47,7 +46,6 @@ const App = () => {
         <Route path="/tags/:tag" element={<ProtectedRoute><TagsPage /></ProtectedRoute>} />
         <Route path="/folders" element={<ProtectedRoute><FoldersPage /></ProtectedRoute>} />
         <Route path="/folders/new" element={<ProtectedRoute><CreateFolderPage /></ProtectedRoute>} />
-        <Route path="/folders/quick-new" element={<ProtectedRoute><QuickCreateFolderPage /></ProtectedRoute>} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
