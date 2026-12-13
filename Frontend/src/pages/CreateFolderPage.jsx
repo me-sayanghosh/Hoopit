@@ -119,14 +119,14 @@ export default function CreateFolderPage() {
           <button
             type="button"
             onClick={handleCancel}
-            className="rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:bg-slate-50"
+            className="inline-flex h-9 items-center rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
           >
             Cancel
           </button>
         ) : null
       }
     >
-      <div className={quickMode ? 'max-w-md' : 'w-full'}>
+      <div className={quickMode ? 'max-w-lg' : 'w-full'}>
         <div className={quickMode ? '' : 'grid gap-6 lg:grid-cols-[450px_1fr]'}>
           <div>
             <form
