@@ -282,12 +282,12 @@ export default function FoldersPage() {
         </ConfirmModal>
 
         {viewFolder && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs">
-            <div className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-[28px] border border-slate-100 bg-white shadow-[0_24px_60px_rgba(0,0,0,0.15)]">
-              <div className="flex items-start justify-between border-b border-slate-100 bg-slate-50/20 p-4 sm:p-6">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 p-4 backdrop-blur-[2px]">
+            <div className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg">
+              <div className="flex items-start justify-between border-b border-slate-200 px-5 py-4">
                 <div className="min-w-0 pr-4">
-                  <h3 className="truncate text-lg font-extrabold text-slate-900 sm:text-xl">{viewFolder.name}</h3>
-                  <p className="mt-1 line-clamp-2 text-xs font-medium text-slate-500 sm:text-sm">
+                  <h3 className="truncate text-base font-semibold text-slate-900">{viewFolder.name}</h3>
+                  <p className="mt-0.5 line-clamp-2 text-xs text-slate-500">
                     {viewFolder.description || 'No description provided.'}
                   </p>
                 </div>
@@ -297,24 +297,25 @@ export default function FoldersPage() {
                     setViewFolder(null);
                     setFolderSearch('');
                   }}
-                  className="shrink-0 rounded-full bg-slate-100 p-2 text-slate-400 transition hover:bg-slate-200 hover:text-slate-700"
+                  aria-label="Close folder details"
+                  className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="h-5 w-5">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-4 w-4">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                   </svg>
                 </button>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/45 px-4 py-3 sm:px-6 sm:py-4">
-                <div className="relative min-w-[160px] flex-1">
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-200 bg-slate-50/70 px-5 py-3">
+                <div className="relative min-w-[180px] flex-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.75} stroke="currentColor" className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400">
                     <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z" />
                   </svg>
                   <input
                     value={folderSearch}
                     onChange={(e) => setFolderSearch(e.target.value)}
-                    placeholder="Search links..."
-                    className="w-full rounded-full border border-slate-200 bg-white py-2 pl-9 pr-4 text-xs font-semibold text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    placeholder="Search links in folder..."
+                    className="h-8 w-full rounded-lg border border-slate-200 bg-white pl-8 pr-3 text-xs text-slate-900 outline-none transition-colors focus:border-slate-400"
                   />
                 </div>
                 <button
@@ -324,13 +325,13 @@ export default function FoldersPage() {
                     navigator.clipboard?.writeText(allLinks).catch(() => {});
                     showToast('All short links copied to clipboard!', 'copy');
                   }}
-                  className="whitespace-nowrap rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 shadow-xs transition hover:bg-slate-50 hover:text-slate-800"
+                  className="h-8 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
                 >
                   Copy all links
                 </button>
               </div>
 
-              <div className="flex-1 space-y-3 overflow-y-auto bg-slate-50/10 p-4 sm:p-6">
+              <div className="scrollbar-thin flex-1 divide-y divide-slate-100 overflow-y-auto bg-white">
                 {(viewFolder.shortUrls || [])
                   .filter(
                     (item) =>
@@ -340,22 +341,22 @@ export default function FoldersPage() {
                   .map((item) => (
                     <div
                       key={item.id}
-                      className="flex flex-col justify-between gap-3 rounded-2xl border border-slate-100 bg-white p-3.5 transition hover:border-slate-300 hover:shadow-sm sm:flex-row sm:items-center"
+                      className="flex flex-col justify-between gap-2.5 px-5 py-3 transition-colors hover:bg-slate-50/70 sm:flex-row sm:items-center"
                     >
                       <div className="min-w-0 flex-1">
-                        <a href={item.shortUrl} target="_blank" rel="noreferrer" className="block truncate text-sm font-bold text-slate-900 transition hover:text-blue-600">
+                        <a href={item.shortUrl} target="_blank" rel="noreferrer" className="block truncate text-xs font-medium text-slate-900 transition-colors hover:text-blue-600">
                           {item.shortUrl}
                         </a>
-                        <div className="mt-0.5 truncate text-xs font-medium text-slate-400">↳ {item.originalUrl}</div>
+                        <div className="mt-0.5 truncate text-[11px] text-slate-400">{item.originalUrl}</div>
                       </div>
-                      <div className="flex shrink-0 items-center justify-end gap-2">
+                      <div className="flex shrink-0 items-center justify-end gap-1.5">
                         <button
                           type="button"
                           onClick={() => {
                             navigator.clipboard?.writeText(item.shortUrl).catch(() => {});
                             showToast('Link copied to clipboard!', 'copy');
                           }}
-                          className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 shadow-xs transition hover:bg-slate-50"
+                          className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
                         >
                           Copy
                         </button>
@@ -365,7 +366,7 @@ export default function FoldersPage() {
                             setViewFolder(null);
                             navigate(`/analytics/${item.shortUrl.split('/').pop() || ''}`);
                           }}
-                          className="rounded-full bg-blue-50 px-3.5 py-1.5 text-xs font-bold text-[#2563EB] transition hover:bg-blue-100"
+                          className="rounded-md bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-600 transition-colors hover:bg-blue-100"
                         >
                           Stats
                         </button>
@@ -373,21 +374,21 @@ export default function FoldersPage() {
                     </div>
                   ))}
                 {!(viewFolder.shortUrls || []).length && (
-                  <div className="rounded-2xl border border-dashed border-slate-200 bg-white py-12 text-center text-xs font-semibold text-slate-400">
+                  <div className="py-12 text-center text-xs text-slate-400">
                     This folder has no links assigned yet.
                   </div>
                 )}
               </div>
 
-              <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50/25 p-4 sm:p-6">
-                <span className="text-xs font-bold text-slate-400">Total: {(viewFolder.shortUrls || []).length} links</span>
+              <div className="flex items-center justify-between border-t border-slate-200 bg-slate-50/70 px-5 py-3">
+                <span className="tabular-nums text-xs text-slate-500">Total: {(viewFolder.shortUrls || []).length} links</span>
                 <button
                   type="button"
                   onClick={() => {
                     setViewFolder(null);
                     startEdit(viewFolder);
                   }}
-                  className="rounded-full bg-slate-900 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-black"
+                  className="rounded-lg bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-slate-800"
                 >
                   Edit Folder
                 </button>
