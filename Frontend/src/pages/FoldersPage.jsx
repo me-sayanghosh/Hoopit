@@ -209,7 +209,7 @@ export default function FoldersPage() {
     >
       <div className="space-y-6">
         {error ? (
-          <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
             {error}
           </div>
         ) : null}
@@ -276,7 +276,7 @@ export default function FoldersPage() {
             disabled={isDeleting}
             value={deleteVerifyText}
             onChange={(e) => setDeleteVerifyText(e.target.value)}
-            className="w-full rounded-full border border-slate-200 px-5 py-3 text-sm font-semibold outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            className="w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-slate-900 outline-none transition-colors focus:border-slate-400"
             placeholder="Type the full folder name to confirm"
           />
         </ConfirmModal>
