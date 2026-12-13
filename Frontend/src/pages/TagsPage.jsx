@@ -53,7 +53,7 @@ export default function TagsPage() {
         <div className="lg:col-span-4">
           <div className="p-5">
             <div className="mb-3 text-[11px] font-medium uppercase tracking-wider text-slate-400">All Tags</div>
-            <div className="flex flex-wrap gap-2 lg:flex-col lg:gap-2.5">
+            <div className="flex flex-wrap gap-1.5 lg:flex-col lg:gap-0.5">
               {tags.length ? (
                 tags.map((t) => {
                   const isActive = selectedTag === t.tag;
@@ -62,18 +62,16 @@ export default function TagsPage() {
                       type="button"
                       key={t.tag}
                       onClick={() => openTag(t.tag)}
-                      className={`flex w-auto items-center justify-between rounded-full border px-5 py-2.5 text-left text-sm font-bold shadow-sm transition lg:w-full ${
+                      className={`flex w-auto items-center justify-between rounded-md px-3 py-2 text-left text-xs font-medium transition-colors lg:w-full ${
                         isActive
-                          ? 'border-blue-600 bg-blue-600 text-white shadow-[0_4px_16px_rgba(37,99,235,0.25)]'
-                          : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                          ? 'bg-blue-50 text-blue-600'
+                          : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
                       }`}
                     >
-                      <span>#{t.tag}</span>
+                      <span className="truncate">#{t.tag}</span>
                       <span
-                        className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-extrabold transition ${
-                          isActive
-                            ? 'border-blue-700 bg-blue-700 text-blue-100'
-                            : 'border-slate-200 bg-slate-50 text-slate-400'
+                        className={`ml-2 shrink-0 tabular-nums text-[11px] ${
+                          isActive ? 'text-blue-600' : 'text-slate-400'
                         }`}
                       >
                         {t.count}
@@ -82,8 +80,8 @@ export default function TagsPage() {
                   );
                 })
               ) : (
-                <div className="py-2 text-sm font-medium text-slate-500">
-                  No tags created yet. Add tags when editing links on the dashboard!
+                <div className="py-2 text-xs text-slate-500">
+                  No tags created yet. Add tags when creating or editing links on the dashboard.
                 </div>
               )}
             </div>
