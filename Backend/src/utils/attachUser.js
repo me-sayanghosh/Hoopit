@@ -20,7 +20,7 @@ const isJwtError = (error) =>
     error?.name === 'TokenExpiredError' ||
     error?.name === 'NotBeforeError';
 
-const verifyCandidateToken = async (token) => {
+const verifyCandidateToken = async (token, lookupUser = findUserById) => {
     let decoded;
     try {
         decoded = verifyToken(token);
@@ -31,7 +31,7 @@ const verifyCandidateToken = async (token) => {
         throw error;
     }
 
-    const user = await findUserById(decoded.id);
+    const user = await lookupUser(decoded.id);
     if (!user) {
         return { user: null, authError: new AppError('Unauthorized: User not found', 401) };
     }
@@ -39,7 +39,7 @@ const verifyCandidateToken = async (token) => {
     return { user, authError: null };
 };
 
-export const resolveUserFromRequest = async (req) => {
+export const resolveUserFromRequest = async (req, lookupUser = findUserById) => {
     const cookieToken = req.cookies?.token || null;
     const bearerToken = extractBearerToken(req);
 
@@ -48,13 +48,13 @@ export const resolveUserFromRequest = async (req) => {
     }
 
     if (cookieToken) {
-        const cookieResult = await verifyCandidateToken(cookieToken);
+        const cookieResult = await verifyCandidateToken(cookieToken, lookupUser);
         if (cookieResult.user || !bearerToken || bearerToken === cookieToken) {
             return cookieResult;
         }
     }
 
-    return verifyCandidateToken(bearerToken);
+    return verifyCandidateToken(bearerToken, lookupUser);
 };
 
 export const attachUser = async (req, res, next) => {

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { hashPassword, isPasswordHashed, verifyPasswordHash } from '../src/models/user.model.js';
-import { extractToken } from '../src/utils/attachUser.js';
+import { extractToken, resolveUserFromRequest } from '../src/utils/attachUser.js';
+import { signToken } from '../src/utils/helper.js';
 import { authMiddleware } from '../src/middleware/auth.middleware.js';
 import { AppError } from '../src/utils/httpError.js';
 
@@ -48,4 +49,24 @@ test('authMiddleware reuses req.user without re-querying and surfaces authResolv
         nextArg = err;
     });
     assert.equal(nextArg?.statusCode, 401);
+});
+
+test('resolveUserFromRequest falls back to valid Bearer token when cookie token is invalid', async () => {
+    const prevSecret = process.env.JWT_SECRET;
+    process.env.JWT_SECRET = 'test-secret-for-unit-test';
+    try {
+        const validBearer = signToken({ id: 'user-123' });
+        const result = await resolveUserFromRequest(
+            {
+                cookies: { token: 'stale-or-invalid-jwt' },
+                headers: { authorization: `Bearer ${validBearer}` },
+            },
+            async (id) => (id === 'user-123' ? { _id: 'user-123', email: 'test@example.com' } : null)
+        );
+        assert.equal(result.authError, null);
+        assert.equal(result.user?._id, 'user-123');
+    } finally {
+        if (prevSecret === undefined) delete process.env.JWT_SECRET;
+        else process.env.JWT_SECRET = prevSecret;
+    }
 });
