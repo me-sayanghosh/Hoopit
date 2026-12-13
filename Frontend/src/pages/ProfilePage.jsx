@@ -107,19 +107,21 @@ export default function ProfilePage() {
           <button
             type="button"
             onClick={() => navigate('/dashboard')}
-            className="group flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4.5 py-2 text-xs font-bold text-slate-600 shadow-sm transition duration-200 hover:bg-slate-50 active:scale-95"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.25} stroke="currentColor" className="h-3.5 w-3.5 text-slate-500 transition-transform group-hover:-translate-x-0.5">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-3.5 w-3.5 text-slate-500">
               <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
             </svg>
             Back to Dashboard
           </button>
         </div>
 
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
-          <h3 className="mb-4 text-base font-extrabold text-slate-900">Personal Details</h3>
+        <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+          <div className="border-b border-slate-200 px-5 py-3.5">
+            <h3 className="text-sm font-semibold text-slate-900">Personal Details</h3>
+          </div>
 
-          <div className="mb-6 flex items-center gap-4 rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
+          <div className="mb-6 mx-5 mt-5 flex items-center gap-4 rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
             <img
               src={avatarUrl}
               alt="Profile"
@@ -135,20 +137,20 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          <form onSubmit={handleUpdate} className="space-y-4">
+          <form onSubmit={handleUpdate} className="space-y-4 px-5 pb-5">
             <div>
-              <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-500">Email Address</label>
+              <label className="mb-1.5 block text-xs font-medium text-slate-700">Email Address</label>
               <input
                 type="text"
                 disabled
                 value={profile?.email || ''}
-                className="w-full cursor-not-allowed rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3.5 text-sm font-semibold text-slate-500 outline-none"
+                className="w-full cursor-not-allowed rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-500 outline-none"
               />
-              <p className="mt-1 text-[11px] font-bold text-slate-400">Email addresses are verified and cannot be changed.</p>
+              <p className="mt-1 text-[11px] text-slate-400">Email addresses are verified and cannot be changed.</p>
             </div>
 
             <div>
-              <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-500">Your Name</label>
+              <label className="mb-1.5 block text-xs font-medium text-slate-700">Your Name</label>
               <div className="relative">
                 <input
                   ref={nameInputRef}
@@ -156,10 +158,10 @@ export default function ProfilePage() {
                   value={name}
                   onChange={(e) => setDraftName(e.target.value)}
                   placeholder="Enter your name"
-                  className="w-full rounded-2xl border border-slate-200 bg-white py-3.5 pl-5 pr-12 text-sm font-semibold outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                  className="w-full rounded-lg border border-slate-200 bg-white py-2.5 pl-3.5 pr-10 text-sm text-slate-900 outline-none transition-colors focus:border-slate-400"
                 />
-                <div className="pointer-events-none absolute right-4 top-1/2 flex -translate-y-1/2 items-center">
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-4.5 w-4.5 text-slate-400">
+                <div className="pointer-events-none absolute right-3 top-1/2 flex -translate-y-1/2 items-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.75} stroke="currentColor" className="h-4 w-4 text-slate-400">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" />
                   </svg>
                 </div>
@@ -167,13 +169,13 @@ export default function ProfilePage() {
             </div>
 
             {error && (
-              <div className="rounded-2xl border border-rose-100 bg-rose-50 p-4 text-xs font-bold text-rose-600">
+              <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
                 {error}
               </div>
             )}
 
             {success && (
-              <div className="rounded-2xl border border-emerald-100 bg-emerald-50 p-4 text-xs font-bold text-emerald-600">
+              <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-700">
                 {success}
               </div>
             )}
