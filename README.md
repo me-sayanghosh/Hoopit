@@ -28,3 +28,16 @@ Hoopit pairs a **Node.js + Express 5 + MongoDB** backend with a **React 19 + Vit
 </div>
 
 ---
+
+## Key Capabilities
+
+| Area | What Hoopit Provides |
+|---|---|
+| **Link Management** | Shorten `http://`/`https://` URLs with 7-char `nanoid` codes or custom slugs, auto-save drafts on navigation away, archive/restore links, and duplicate or transfer ownership |
+| **Organization** | Group links into folders (two-way synced with `Folder.shortUrls` and `ShortUrl.folder`), filter by tags (`/tags/:tag`), search, sort by date/clicks, and switch between Cards & Rows layouts |
+| **Analytics & Geo** | Total vs. unique clicks (`hoopit_visitor_id`), rolling 24-hour click buckets, creation growth bar chart, country/city/device/browser/referrer breakdowns, and interactive Leaflet click maps |
+| **QR & Sharing** | Server-side QR data URL generation via `qrcode`, clipboard copy, Web Share API support, and prefilled WhatsApp / X / Facebook / LinkedIn / Email share links |
+| **AI Assistance** | Authenticated, rate-limited Gemini (`gemini-2.5-flash-lite`) suggestions for `alias`, `tags`, `comments`, `title`, and `description` |
+| **Auth & PWA** | `scrypt` password hashing, Google OAuth 2.0, 6-digit SMTP email password reset, HTTP-only JWT cookies + `Bearer` fallback, and installable PWA manifest + service worker |
+
+---
