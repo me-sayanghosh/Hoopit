@@ -296,17 +296,23 @@ function AnalyticsPage() {
 
   return (
     <AppShell
-      title={shortUrl ? `Analytics for /${shortUrl}` : 'Analytics'}
-      subtitle="Overview of your links and click activity."
+      title={shortUrl ? `Analytics /${shortUrl}` : 'Analytics'}
+      subtitle={shortUrl ? 'Click activity and audience breakdown for this short link.' : 'Overview of your links and click activity.'}
       rightSlot={shortUrl ? (
-        <button
-          type="button"
-          onClick={() => navigate('/analytics')}
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
-        >
-          &larr; Back to All Analytics
-        </button>
-      ) : null}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => navigate('/analytics')}
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
+          >
+            &larr; All Analytics
+          </button>
+        </div>
+      ) : (
+        <span className="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 tabular-nums text-xs font-medium text-slate-600">
+          {analytics.totalUrls} {analytics.totalUrls === 1 ? 'link' : 'links'} tracked
+        </span>
+      )}
     >
       <div className="space-y-6">
         {pageError ? (
