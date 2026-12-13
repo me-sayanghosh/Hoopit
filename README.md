@@ -16,3 +16,15 @@
 </div>
 
 ---
+
+## Overview
+
+Hoopit pairs a **Node.js + Express 5 + MongoDB** backend with a **React 19 + Vite + Tailwind CSS v4** frontend to turn long URLs into short, trackable links. It supports unauthenticated instant shortening (`/try-now`) as well as a full authenticated workspace with custom aliases, drafts, archives, folders, tags, QR codes, Gemini-assisted metadata suggestions, and real-time click analytics.
+
+<div align="center">
+  <img src="./hoopit.png" alt="Hoopit landing page and workspace preview" width="840" />
+  <br />
+  <sub>Hoopit — Paste, Short, and track all in one place</sub>
+</div>
+
+---
