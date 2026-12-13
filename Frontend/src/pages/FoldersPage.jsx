@@ -77,10 +77,6 @@ export default function FoldersPage() {
         setProfile(userRes?.user || null)
         setFolders(foldersRes || [])
       } catch (err) {
-        if (err?.message?.toLowerCase().includes('unauthorized')) {
-          navigate('/login')
-          return
-        }
         setError(err?.message || 'Unable to load folders.')
       } finally {
         setLoading(false)

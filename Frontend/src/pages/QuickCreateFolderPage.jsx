@@ -21,10 +21,8 @@ export default function QuickCreateFolderPage() {
       try {
         const res = await getCurrentUser()
         setProfile(res?.user || null)
-      } catch (err) {
-        if (err?.message?.toLowerCase().includes('unauthorized')) {
-          navigate('/login')
-        }
+      } catch {
+        // Handled by axiosInstance 401 interceptor
       }
     }
     load()

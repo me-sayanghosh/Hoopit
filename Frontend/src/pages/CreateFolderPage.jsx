@@ -27,9 +27,7 @@ export default function CreateFolderPage() {
         setProfile(profileRes?.user || null)
         setUrls(urlsRes?.urls || [])
       } catch (err) {
-        const msg = err?.message || 'Unable to load.'
-        if (msg.toLowerCase().includes('unauthorized')) return navigate('/login')
-        setError(msg)
+        setError(err?.message || 'Unable to load.')
       }
     }
 

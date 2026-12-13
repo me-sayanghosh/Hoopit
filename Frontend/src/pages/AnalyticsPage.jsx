@@ -184,14 +184,7 @@ function AnalyticsPage() {
           clickMapPoints: analyticsResponse?.clickMapPoints || [],
         })
       } catch (error) {
-        const message = error?.message || 'Unable to load your analytics right now.'
-
-        if (message.toLowerCase().includes('unauthorized')) {
-          navigate('/login')
-          return
-        }
-
-        setPageError(message)
+        setPageError(error?.message || 'Unable to load your analytics right now.')
       } finally {
         setLoading(false)
       }

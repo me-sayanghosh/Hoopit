@@ -38,10 +38,6 @@ const axiosInstance = axios.create({
     },
 });
 
-// ── Request interceptor ──────────────────────────────────────────────
-// Attach the Authorization header from localStorage on every request.
-// This is the Safari ITP fallback: when cookies are blocked, this header
-// is the only way the backend can identify the user.
 axiosInstance.interceptors.request.use((config) => {
     const requestUrl = `${config.baseURL || baseURL}${config.url || ''}`;
     if (AUTH_ROUTE_PATTERN.test(requestUrl)) {
@@ -55,7 +51,6 @@ axiosInstance.interceptors.request.use((config) => {
     return config;
 });
 
-// ── Response interceptor ─────────────────────────────────────────────
 axiosInstance.interceptors.response.use(
     (response) => response,
     (error) => {
