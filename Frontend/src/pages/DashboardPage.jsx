@@ -460,16 +460,35 @@ export default function DashboardPage() {
     {
       key: 'link',
       header: 'Link',
-      cellClassName: 'max-w-[260px]',
+      cellClassName: 'max-w-[290px]',
       render: (item) => (
-        <a
-          href={item.shortUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="block truncate font-medium text-slate-900 hover:text-blue-600"
-        >
-          {item.shortUrl.replace(/^https?:\/\//, '')}
-        </a>
+        <div className="group/link flex items-center gap-2.5">
+          <LinkFavicon url={item.originalUrl} shortUrl={item.shortUrl} />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-1.5">
+              <a
+                href={item.shortUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="truncate text-[13px] font-medium text-slate-900 transition-colors hover:text-blue-600"
+              >
+                {item.shortUrl.replace(/^https?:\/\//, '')}
+              </a>
+              <button
+                type="button"
+                onClick={() => copy(item.shortUrl)}
+                aria-label="Copy short link"
+                title="Copy short link"
+                className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded text-slate-400 opacity-0 transition-opacity hover:bg-slate-100 hover:text-slate-700 group-hover/link:opacity-100 focus:opacity-100"
+              >
+                <Copy className="h-3 w-3" strokeWidth={2} />
+              </button>
+            </div>
+            {item.title ? (
+              <p className="truncate text-xs text-slate-500">{item.title}</p>
+            ) : null}
+          </div>
+        </div>
       ),
     },
     {
