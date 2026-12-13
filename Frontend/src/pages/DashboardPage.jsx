@@ -706,35 +706,35 @@ export default function DashboardPage() {
               {showFilterPopover && (
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => setShowFilterPopover(false)} />
-                  <div className="absolute left-[-16px] top-12 z-50 max-h-[70vh] w-72 overflow-y-auto rounded-3xl border border-slate-200 bg-white p-5 text-left shadow-[0_20px_50px_rgba(0,0,0,0.12)] sm:left-0 sm:w-80">
-                    <div className="space-y-4">
+                  <div className="absolute left-0 top-11 z-50 max-h-[70vh] w-64 overflow-y-auto rounded-lg border border-slate-200 bg-white p-3.5 text-left shadow-lg sm:w-72">
+                    <div className="space-y-3">
                       <div>
-                        <div className="mb-2 flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                        <div className="mb-1.5 flex items-center justify-between text-[11px] font-medium uppercase tracking-wider text-slate-400">
                           <span>Folder</span>
                           {filterFolder && (
-                            <button type="button" onClick={() => setFilterFolder('')} className="text-[10px] font-bold lowercase text-blue-600 transition hover:text-blue-800">
+                            <button type="button" onClick={() => setFilterFolder('')} className="text-[11px] font-medium text-blue-600 transition hover:text-blue-700">
                               Clear
                             </button>
                           )}
                         </div>
-                        <div className="scrollbar-thin max-h-36 space-y-1 overflow-y-auto pr-1">
+                        <div className="scrollbar-thin max-h-40 space-y-0.5 overflow-y-auto pr-1">
                           <button
                             type="button"
                             onClick={() => {
                               setFilterFolder('');
                               setCurrentPage(1);
                             }}
-                            className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-xs font-bold transition ${
-                              !filterFolder ? 'bg-blue-50/50 text-blue-600' : 'text-slate-700 hover:bg-slate-50'
+                            className={`flex w-full items-center justify-between rounded-md px-2.5 py-2 text-xs font-medium transition-colors ${
+                              !filterFolder ? 'bg-blue-50 text-blue-600' : 'text-slate-700 hover:bg-slate-50'
                             }`}
                           >
                             <span className="flex items-center gap-2">
-                              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-4 w-4 shrink-0 text-slate-400">
+                              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.75} stroke="currentColor" className="h-3.5 w-3.5 shrink-0 text-slate-400">
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.62-3.21a1.875 1.875 0 0 0-2.538 0L8.75 11.25l-1.06-1.06a1.875 1.875 0 0 0-2.538 0L2.25 13.06m19.5 0v7.5A2.25 2.25 0 0 1 19.5 22.8H4.5A2.25 2.25 0 0 1 2.25 20.55v-7.5" />
                               </svg>
                               All Folders
                             </span>
-                            <span className="rounded-full bg-slate-100/80 px-2 py-0.5 text-[10px] font-bold text-slate-500">{urls.length}</span>
+                            <span className="tabular-nums text-[11px] text-slate-500">{urls.length}</span>
                           </button>
                           {[...new Set(urls.map((u) => u.folder).filter(Boolean))].map((folder) => {
                             const folderCount = urls.filter((u) => u.folder?.toLowerCase() === folder.toLowerCase()).length;
@@ -747,17 +747,17 @@ export default function DashboardPage() {
                                   setFilterFolder(isSelected ? '' : folder);
                                   setCurrentPage(1);
                                 }}
-                                className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-xs font-bold transition ${
+                                className={`flex w-full items-center justify-between rounded-md px-2.5 py-2 text-xs font-medium transition-colors ${
                                   isSelected ? 'bg-blue-50 text-blue-600' : 'text-slate-700 hover:bg-slate-50'
                                 }`}
                               >
                                 <span className="flex items-center gap-2 truncate pr-2">
-                                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className={`h-4 w-4 shrink-0 ${isSelected ? 'text-blue-500' : 'text-slate-400'}`}>
+                                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.75} stroke="currentColor" className={`h-3.5 w-3.5 shrink-0 ${isSelected ? 'text-blue-500' : 'text-slate-400'}`}>
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 13.5h3.86a2.25 2.25 0 0 1 2.008 1.24l.885 1.77a2.25 2.25 0 0 0 2.007 1.24h1.98a2.25 2.25 0 0 0 2.007-1.24l.885-1.77a2.25 2.25 0 0 1 2.007-1.24h3.86m-18 0h18" />
                                   </svg>
                                   <span className="truncate">{folder}</span>
                                 </span>
-                                <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${isSelected ? 'bg-blue-100 text-blue-700' : 'bg-slate-100/80 text-slate-500'}`}>
+                                <span className={`tabular-nums text-[11px] ${isSelected ? 'text-blue-600' : 'text-slate-500'}`}>
                                   {folderCount}
                                 </span>
                               </button>
@@ -767,12 +767,12 @@ export default function DashboardPage() {
                       </div>
 
                       {filterFolder ? (
-                        <div className="flex items-center justify-between border-t border-slate-100 pt-3">
-                          <span className="text-[10px] font-bold text-slate-400">{filteredUrls.length} matches found</span>
+                        <div className="flex items-center justify-between border-t border-slate-100 pt-2.5">
+                          <span className="tabular-nums text-[11px] text-slate-500">{filteredUrls.length} matches</span>
                           <button
                             type="button"
                             onClick={() => setFilterFolder('')}
-                            className="rounded-full bg-slate-100 px-3 py-1 text-[10px] font-bold text-slate-700 transition hover:bg-slate-200"
+                            className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-700 transition-colors hover:bg-slate-50"
                           >
                             Clear
                           </button>
