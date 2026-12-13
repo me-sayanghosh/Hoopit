@@ -1,7 +1,7 @@
 import { useRef, useLayoutEffect, useState, useEffect } from 'react';
 import { useGoogleOAuth } from '@react-oauth/google';
 
-// Google Identity Services warns if accounts.id.initialize() runs more than once per page load.
+// Google Identity Services warns and can drop callbacks if accounts.id.initialize() runs multiple times.
 let initializedClientId = null;
 let latestOnSuccess = null;
 let latestOnError = null;
@@ -21,8 +21,6 @@ function GoogleAuthButton({
   const gsiHostRef = useRef(null);
   const { clientId, locale, scriptLoadedSuccessfully } = useGoogleOAuth();
   const [btnWidth, setBtnWidth] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
-  const [isPressed, setIsPressed] = useState(false);
 
   useEffect(() => {
     latestOnSuccess = onSuccess;
@@ -34,7 +32,7 @@ function GoogleAuthButton({
     if (!el) return;
 
     const sync = () => {
-      const measured = Math.round(el.offsetWidth || 320);
+      const measured = Math.round(el.offsetWidth || 352);
       const clamped = Math.min(400, Math.max(200, measured));
       setBtnWidth((prev) => (prev === clamped ? prev : clamped));
     };
@@ -49,13 +47,16 @@ function GoogleAuthButton({
 
   useEffect(() => {
     const gsiId = window?.google?.accounts?.id;
-    if (!scriptLoadedSuccessfully || !gsiId || !clientId || !gsiHostRef.current || !btnWidth) {
+    const host = gsiHostRef.current;
+    if (!scriptLoadedSuccessfully || !gsiId || !clientId || !host || !btnWidth) {
       return;
     }
 
     if (initializedClientId !== clientId) {
       gsiId.initialize({
         client_id: clientId,
+        ux_mode: 'popup',
+        cancel_on_tap_outside: true,
         callback: (credentialResponse) => {
           if (!credentialResponse?.credential) {
             latestOnError?.();
@@ -71,8 +72,9 @@ function GoogleAuthButton({
       initializedClientId = clientId;
     }
 
-    gsiHostRef.current.innerHTML = '';
-    gsiId.renderButton(gsiHostRef.current, {
+    host.innerHTML = '';
+    // Render Google's button visibly so GSI IntersectionObserver visibility checks never block clicks.
+    gsiId.renderButton(host, {
       type: 'standard',
       theme: 'outline',
       size: 'large',
@@ -84,65 +86,33 @@ function GoogleAuthButton({
     });
   }, [scriptLoadedSuccessfully, clientId, locale, btnWidth]);
 
-  // Capture pointerdown on document because cross-origin iframe events do not bubble.
-  useEffect(() => {
-    const handlePointerDown = (e) => {
-      if (disabled) return;
-      if (containerRef.current && containerRef.current.contains(e.target)) {
-        setIsPressed(true);
-        if (onButtonClick) onButtonClick();
-      }
-    };
-
-    const handlePointerUp = () => setIsPressed(false);
-
-    document.addEventListener('pointerdown', handlePointerDown, { capture: true });
-    document.addEventListener('pointerup', handlePointerUp, { capture: true });
-    return () => {
-      document.removeEventListener('pointerdown', handlePointerDown, { capture: true });
-      document.removeEventListener('pointerup', handlePointerUp, { capture: true });
-    };
-  }, [disabled, onButtonClick]);
-
   return (
     <div
       ref={containerRef}
-      onPointerEnter={() => !disabled && setIsHovered(true)}
-      onPointerLeave={() => {
-        setIsHovered(false);
-        setIsPressed(false);
+      onClickCapture={() => {
+        if (!disabled && onButtonClick) onButtonClick();
       }}
-      className="relative block w-full overflow-hidden rounded-lg"
+      className="relative flex w-full justify-center"
       style={{
-        cursor: disabled ? 'not-allowed' : 'pointer',
+        minHeight: 40,
+        opacity: disabled ? 0.55 : 1,
+        pointerEvents: disabled ? 'none' : 'auto',
       }}
     >
-      <div
-        className="google-custom-btn pointer-events-none select-none"
-        aria-hidden="true"
-        style={{
-          opacity: disabled ? 0.55 : 1,
-          backgroundColor: isPressed ? '#f1f5f9' : isHovered ? '#f8fafc' : '#ffffff',
-          borderColor: isHovered ? '#cbd5e1' : '#e2e8f0',
-        }}
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="20" height="20" aria-hidden="true" className="shrink-0">
-          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
-          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
-          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
-          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
-          <path fill="none" d="M0 0h48v48H0z" />
-        </svg>
-        <span className="flex-1 text-center">{label}</span>
-      </div>
-
-      {!disabled && (
+      {!scriptLoadedSuccessfully ? (
         <div
-          ref={gsiHostRef}
+          className="google-custom-btn select-none"
           aria-label={label}
-          className="absolute inset-0 z-[1] flex items-center justify-center overflow-hidden opacity-0"
-        />
-      )}
+          style={{ opacity: 0.7 }}
+        >
+          <span className="flex-1 text-center">{label}</span>
+        </div>
+      ) : null}
+      <div
+        ref={gsiHostRef}
+        aria-label={label}
+        className={scriptLoadedSuccessfully ? 'flex w-full justify-center' : 'hidden'}
+      />
     </div>
   );
 }

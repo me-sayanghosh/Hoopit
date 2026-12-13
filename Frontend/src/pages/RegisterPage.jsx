@@ -73,7 +73,7 @@ function RegisterPage() {
             <p className="auth-message is-error">Google sign up is not configured yet.</p>
           )}
 
-          {googleError ? <p role="alert" className="auth-message is-error">{googleError}</p> : null}
+          {googleError ? <p className="auth-message is-error">{googleError}</p> : null}
 
           <p className="auth-switch">
             Already have an account?{' '}

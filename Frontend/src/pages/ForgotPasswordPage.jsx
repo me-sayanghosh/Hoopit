@@ -198,8 +198,8 @@ function ForgotPasswordPage() {
           </form>
         ) : null}
 
-        {message ? <p role="status" className="auth-message is-success">{message}</p> : null}
-        {error ? <p role="alert" className="auth-message is-error">{error}</p> : null}
+        {message ? <p className="auth-message is-success">{message}</p> : null}
+        {error ? <p className="auth-message is-error">{error}</p> : null}
 
         <p className="auth-switch">
           Remembered it?{' '}

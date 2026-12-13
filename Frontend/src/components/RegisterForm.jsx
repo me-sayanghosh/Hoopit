@@ -141,8 +141,8 @@ function RegisterForm({ onSubmit, onGoogleSubmit, onSuccess, onBack }) {
           <p className="auth-message is-error">Google sign up is not configured yet.</p>
         )}
 
-        {message ? <p role="status" className="auth-message is-success">{message}</p> : null}
-        {activeError ? <p role="alert" className="auth-message is-error">{activeError}</p> : null}
+        {message ? <p className="auth-message is-success">{message}</p> : null}
+        {activeError ? <p className="auth-message is-error">{activeError}</p> : null}
 
         <p className="auth-switch">
           Already have an account?{' '}
