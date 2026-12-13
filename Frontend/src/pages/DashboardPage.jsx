@@ -583,18 +583,48 @@ export default function DashboardPage() {
       key: 'actions',
       header: 'Actions',
       align: 'right',
-      render: (item) => (
-        <div className="flex justify-end">
-          <LinkActionMenu
-            item={item}
-            isOpen={openMenuId === item.id}
-            onToggle={() => setOpenMenuId(openMenuId === item.id ? null : item.id)}
-            onClose={() => setOpenMenuId(null)}
-            placement="bottom"
-            {...menuHandlers}
-          />
-        </div>
-      ),
+      render: (item) => {
+        const shortCode = item.shortUrl.split('/').pop() || '';
+        return (
+          <div className="flex items-center justify-end gap-1">
+            <button
+              type="button"
+              onClick={() => copy(item.shortUrl)}
+              aria-label="Copy short link"
+              title="Copy short link"
+              className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+            >
+              <Copy className="h-3.5 w-3.5" strokeWidth={1.75} />
+            </button>
+            <button
+              type="button"
+              onClick={() => menuHandlers.onShowQr(item)}
+              aria-label="Show QR code"
+              title="QR Code"
+              className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+            >
+              <QrCode className="h-3.5 w-3.5" strokeWidth={1.75} />
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate(`/analytics/${shortCode}`)}
+              aria-label="View link analytics"
+              title="View stats"
+              className="inline-flex h-7 cursor-pointer items-center rounded-md px-2 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-blue-600"
+            >
+              Stats
+            </button>
+            <LinkActionMenu
+              item={item}
+              isOpen={openMenuId === item.id}
+              onToggle={() => setOpenMenuId(openMenuId === item.id ? null : item.id)}
+              onClose={() => setOpenMenuId(null)}
+              placement="bottom"
+              {...menuHandlers}
+            />
+          </div>
+        );
+      },
     },
   ];
 
