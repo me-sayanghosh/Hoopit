@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import AuthLayout from '../components/AuthLayout.jsx'
-import RegisterFrom from '../components/RegisterFrom.jsx'
+import RegisterForm from '../components/RegisterForm.jsx'
 import { googleLoginUser, registerUser } from '../api/user.api.js'
 import { Link, useNavigate } from 'react-router-dom'
 import AuthSuccessOverlay from '../components/AuthSuccessOverlay.jsx'
@@ -35,7 +35,7 @@ function RegisterPage() {
   if (showCredentials) {
     return (
       <AuthLayout>
-        <RegisterFrom
+        <RegisterForm
           onSubmit={registerUser}
           onGoogleSubmit={googleLoginUser}
           onSuccess={() => navigate('/dashboard')}
