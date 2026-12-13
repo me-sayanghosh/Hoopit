@@ -41,6 +41,11 @@ body {
   box-sizing: border-box;
 }
 
+:where(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 2px;
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
