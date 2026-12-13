@@ -94,7 +94,7 @@ export default function TagsPage() {
               {selectedTag ? (
                 <>
                   <span>Links tagged with</span>
-                  <span className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-xs font-bold text-blue-600">
+                  <span className="rounded-md bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-600">
                     #{selectedTag}
                   </span>
                 </>
@@ -103,40 +103,38 @@ export default function TagsPage() {
               )}
             </div>
 
-            <div className="space-y-4">
-              {visibleUrls.length ? (
-                visibleUrls.map((u) => (
+            {visibleUrls.length ? (
+              <div className="-mx-5 -mb-5 divide-y divide-slate-100">
+                {visibleUrls.map((u) => (
                   <div
                     key={u.id}
-                    className="group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all duration-300 hover:border-slate-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.05)]"
+                    className="flex flex-col gap-2.5 px-5 py-3.5 transition-colors hover:bg-slate-50/70 sm:flex-row sm:items-center sm:justify-between"
                   >
-                    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                      <div className="min-w-0 flex-1">
-                        <a href={u.shortUrl} target="_blank" rel="noreferrer" className="break-all text-lg font-bold text-blue-600 hover:underline">
-                          {u.shortUrl}
-                        </a>
-                        <p className="mt-1 truncate text-sm font-medium text-slate-500">{u.originalUrl}</p>
-                      </div>
-
-                      <a
-                        href={u.shortUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 shadow-sm transition hover:bg-slate-50"
-                      >
-                        Visit Link &rarr;
+                    <div className="min-w-0 flex-1">
+                      <a href={u.shortUrl} target="_blank" rel="noreferrer" className="block truncate text-[13px] font-medium text-slate-900 transition-colors hover:text-blue-600">
+                        {u.shortUrl.replace(/^https?:\/\//, '')}
                       </a>
+                      <p className="mt-0.5 truncate text-xs text-slate-500">{u.originalUrl}</p>
                     </div>
+
+                    <a
+                      href={u.shortUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
+                    >
+                      Visit Link &rarr;
+                    </a>
                   </div>
-                ))
-              ) : selectedTag ? (
-                <div className="py-4 text-center text-sm font-medium text-slate-500">No links for this tag.</div>
-              ) : (
-                <div className="py-10 text-center text-sm font-medium text-slate-400">
-                  Select any tag on the left side to filter and display all corresponding short URLs.
-                </div>
-              )}
-            </div>
+                ))}
+              </div>
+            ) : selectedTag ? (
+              <div className="py-10 text-center text-xs text-slate-500">No links for this tag.</div>
+            ) : (
+              <div className="py-10 text-center text-xs text-slate-400">
+                Select any tag on the left to filter and display its short URLs.
+              </div>
+            )}
           </div>
         </div>
       </div>
