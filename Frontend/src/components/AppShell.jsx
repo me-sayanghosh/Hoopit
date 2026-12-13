@@ -209,10 +209,10 @@ export default function AppShell({ title, subtitle, children, profile, onLogout,
 
   const desktopSidebar = (
     <div className="flex h-full flex-col bg-[#fafafa]">
-      <div className="flex items-center gap-3 px-4 py-3">
+      <div className="flex h-14 shrink-0 items-center border-b border-slate-200 px-4">
         <BrandLogo />
       </div>
-      <div className="flex min-h-0 flex-1 flex-col px-3 pb-3 pt-2">
+      <div className="flex min-h-0 flex-1 flex-col px-3 pb-3 pt-4">
         {sidebarContent}
       </div>
     </div>
