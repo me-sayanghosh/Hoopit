@@ -16,23 +16,14 @@ import { generateSuggestion } from '../controller/ai.controller.js';
 import { AppError } from '../utils/httpError.js';
 import { authMiddleware } from '../middleware/auth.middleware.js';
 import { createRateLimiter } from '../middleware/rateLimit.middleware.js';
+import { isValidHttpUrl } from '../utils/helper.js';
 
 const router = express.Router();
 
 const SLUG_REGEX = /^[a-zA-Z0-9_-]{3,40}$/;
 const RESERVED_SLUGS = new Set(['api', 'health', 'auth', 'folders', 'create', 'assets', 'favicon', 'manifest', 'sw']);
 
-export const isValidHttpUrl = (value) => {
-    if (typeof value !== 'string') return false;
-    const trimmed = value.trim();
-    if (!trimmed || trimmed.length > 2048) return false;
-    try {
-        const parsed = new URL(trimmed);
-        return parsed.protocol === 'http:' || parsed.protocol === 'https:';
-    } catch {
-        return false;
-    }
-};
+export { isValidHttpUrl };
 
 export const assertValidSlug = (alias) => {
     if (typeof alias !== 'string' || !SLUG_REGEX.test(alias.trim())) {
