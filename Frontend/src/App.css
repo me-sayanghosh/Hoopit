@@ -8,7 +8,7 @@ body,
 /* Auth Form Styles */
 .auth-form {
 	display: grid;
-	gap: 20px;
+	gap: 16px;
 }
 
 .auth-card-wrap {
@@ -64,17 +64,17 @@ body,
 
 .auth-heading h2 {
 	margin: 0;
-	color: #111827;
-	font-size: 1.875rem;
-	font-weight: 700;
-	letter-spacing: -0.025em;
+	color: #0f172a;
+	font-size: 1.4rem;
+	font-weight: 600;
+	letter-spacing: -0.02em;
 }
 
 .auth-heading p {
-	margin: 8px 0 0;
-	color: #4b5563;
+	margin: 6px 0 0;
+	color: #64748b;
 	line-height: 1.5;
-	font-size: 0.95rem;
+	font-size: 0.875rem;
 }
 
 .field {
@@ -87,14 +87,14 @@ body,
 
 .field input {
 	width: 100%;
-	border: 1px solid var(--border-light);
+	border: 1px solid #e2e8f0;
 	border-radius: 8px;
 	background: #ffffff;
-	padding: 12px 14px;
-	color: #111827;
+	padding: 10px 12px;
+	color: #0f172a;
 	outline: none;
 	transition: border-color 150ms ease, box-shadow 150ms ease;
-	font-size: 0.95rem;
+	font-size: 0.9rem;
 	box-sizing: border-box;
 }
 
@@ -202,11 +202,11 @@ body,
 	border: 0;
 	border-radius: 8px;
 	background: var(--primary-blue);
-	padding: 12px 16px;
+	padding: 10px 14px;
 	color: #ffffff;
-	font-size: 0.95rem;
+	font-size: 0.875rem;
 	font-weight: 500;
-	transition: background-color 150ms ease, transform 150ms ease;
+	transition: background-color 150ms ease;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -293,35 +293,26 @@ body,
 
 @media (max-width: 480px) {
 	.auth-card-wrap {
-		margin-top: 96px;
+		margin-top: 24px;
 		width: calc(100% - 24px);
 		max-width: 400px;
 	}
 
-	.auth-sticky-notes {
-		display: flex;
-		top: 8px !important;
-		left: 18px !important;
-		transform: scale(0.82);
-		transform-origin: left top;
-		pointer-events: none;
-	}
-
 	.auth-form {
-		gap: 16px;
+		gap: 14px;
 	}
 
 	.auth-choice {
-		gap: 16px;
+		gap: 14px;
 	}
 
 	.auth-heading h2 {
-		font-size: 1.6rem;
-		line-height: 1.15;
+		font-size: 1.35rem;
+		line-height: 1.2;
 	}
 
 	.auth-heading p {
-		font-size: 0.9rem;
+		font-size: 0.85rem;
 	}
 
 	.field {
@@ -363,9 +354,9 @@ body,
 .auth-message {
 	margin: 0;
 	border-radius: 8px;
-	padding: 12px 14px;
-	font-size: 0.875rem;
-	line-height: 1.5;
+	padding: 10px 12px;
+	font-size: 0.825rem;
+	line-height: 1.45;
 }
 
 .auth-message.is-success {
