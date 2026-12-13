@@ -1,14 +1,17 @@
-import mongoose from "mongoose";
-import { AppError } from "../utils/httpError.js";
+import mongoose from 'mongoose';
 
 const connectDB = async () => {
+    const uri = process.env.MONGO_URI;
+    if (!uri) {
+        throw new Error('MONGO_URI is not set in environment');
+    }
+
     try {
-        await mongoose.connect(process.env.MONGO_URI);
+        await mongoose.connect(uri);
         console.log('MongoDB connected');
+    } catch (err) {
+        throw new Error(`MongoDB connection failed: ${err.message}`, { cause: err });
     }
-    catch (err) {
-        throw new AppError(`MongoDB connection failed: ${err.message}`, 500);
-    }
-}
+};
 
 export default connectDB;
