@@ -30,7 +30,7 @@ const ICON_PATHS = {
 };
 
 function SidebarIcon({ name, active = false }) {
-  const className = active ? 'text-white' : 'text-slate-500 transition-colors group-hover:text-slate-900';
+  const className = active ? 'text-blue-600' : 'text-slate-500 transition-colors group-hover:text-slate-900';
 
   if (ICON_PATHS[name]) {
     return (
@@ -77,9 +77,9 @@ function SidebarNavItem({ item, onNavigate }) {
       end={item.to === '/dashboard'}
       onClick={onNavigate}
       className={({ isActive }) =>
-        `group relative w-full text-left flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 ${
+        `group relative flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-[13px] font-medium transition-colors ${
           isActive
-            ? 'bg-[#2563EB] text-white shadow-[0_4px_14px_rgba(37,99,235,0.3)]'
+            ? 'bg-slate-200/70 text-slate-950'
             : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
         }`
       }
