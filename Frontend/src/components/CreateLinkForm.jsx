@@ -224,46 +224,46 @@ export default function CreateLinkForm() {
 
   return (
     <form onSubmit={handleCreate} className="grid grid-cols-12 gap-6 rounded-lg border border-slate-200 bg-white p-6">
-      <div className="col-span-12 space-y-5 lg:col-span-8">
+      <div className="col-span-12 space-y-4 lg:col-span-8">
         <div>
-          <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-500">Destination URL</label>
+          <label className="mb-1.5 block text-xs font-medium text-slate-700">Destination URL</label>
           <input
             value={destination}
             onChange={(e) => setDestination(e.target.value)}
             placeholder="https://example.com/some/long/link"
-            className="w-full overflow-x-auto rounded-full border border-slate-200 bg-white px-5 py-3.5 text-sm font-semibold outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            className="w-full overflow-x-auto rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-slate-400"
           />
         </div>
 
         <div>
-          <div className="mb-2 flex items-center justify-between">
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">Alias (Slug)</label>
+          <div className="mb-1.5 flex items-center justify-between">
+            <label className="block text-xs font-medium text-slate-700">Alias (Slug)</label>
             <AIGenerateButton onClick={() => handleAiGenerate('alias')} loading={aiLoading.has('alias')} queued={aiQueue.includes('alias') && !aiLoading.has('alias')} />
           </div>
           <input
             value={alias}
             onChange={(e) => setAlias(e.target.value)}
             placeholder="Auto-generated or type custom alias"
-            className="w-full overflow-x-auto rounded-full border border-slate-200 bg-white px-5 py-3.5 text-sm font-semibold outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            className="w-full overflow-x-auto rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-slate-400"
           />
         </div>
 
         <div>
-          <div className="mb-2 flex items-center justify-between">
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">Tags</label>
+          <div className="mb-1.5 flex items-center justify-between">
+            <label className="block text-xs font-medium text-slate-700">Tags</label>
             <AIGenerateButton onClick={() => handleAiGenerate('tags')} loading={aiLoading.has('tags')} queued={aiQueue.includes('tags') && !aiLoading.has('tags')} />
           </div>
           <input
             value={tags}
             onChange={(e) => setTags(e.target.value)}
             placeholder="growth, launch, winter"
-            className="w-full overflow-x-auto rounded-full border border-slate-200 bg-white px-5 py-3.5 text-sm font-semibold outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            className="w-full overflow-x-auto rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-slate-400"
           />
         </div>
 
         <div>
-          <div className="mb-2 flex items-center justify-between">
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">Comments</label>
+          <div className="mb-1.5 flex items-center justify-between">
+            <label className="block text-xs font-medium text-slate-700">Comments</label>
             <AIGenerateButton onClick={() => handleAiGenerate('comments')} loading={aiLoading.has('comments')} queued={aiQueue.includes('comments') && !aiLoading.has('comments')} />
           </div>
           <textarea
@@ -271,7 +271,7 @@ export default function CreateLinkForm() {
             onChange={(e) => setComments(e.target.value)}
             rows={4}
             placeholder="Add internal notes or comments..."
-            className="w-full rounded-2xl border border-slate-200 bg-white px-5 py-3.5 text-sm font-semibold outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-slate-400"
           />
         </div>
       </div>
@@ -355,28 +355,28 @@ export default function CreateLinkForm() {
         </div>
 
         <div>
-          <div className="mb-2 flex items-center justify-between">
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">Title</label>
+          <div className="mb-1.5 flex items-center justify-between">
+            <label className="block text-xs font-medium text-slate-700">Title</label>
             <AIGenerateButton onClick={() => handleAiGenerate('title')} loading={aiLoading.has('title')} queued={aiQueue.includes('title') && !aiLoading.has('title')} />
           </div>
           <input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Add custom title..."
-            className="w-full overflow-x-auto rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-semibold outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            className="w-full overflow-x-auto rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-slate-400"
           />
         </div>
 
         <div>
-          <div className="mb-2 flex items-center justify-between">
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">Description</label>
+          <div className="mb-1.5 flex items-center justify-between">
+            <label className="block text-xs font-medium text-slate-700">Description</label>
             <AIGenerateButton onClick={() => handleAiGenerate('description')} loading={aiLoading.has('description')} queued={aiQueue.includes('description') && !aiLoading.has('description')} />
           </div>
           <input
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Add custom description..."
-            className="w-full overflow-x-auto rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-semibold outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            className="w-full overflow-x-auto rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-slate-400"
           />
         </div>
       </aside>
