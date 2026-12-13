@@ -519,17 +519,17 @@ export default function DashboardPage() {
                   setShowFilterPopover(!showFilterPopover);
                   setShowDisplayPopover(false);
                 }}
-                className={`flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-150 ${
-                  showFilterPopover
-                    ? 'border-slate-400 bg-slate-50 font-bold text-slate-900 ring-2 ring-slate-100'
+                className={`flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors ${
+                  showFilterPopover || filterFolder
+                    ? 'border-slate-300 bg-slate-100 text-slate-900'
                     : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                 }`}
               >
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-4 w-4 text-slate-500">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.75} stroke="currentColor" className="h-3.5 w-3.5 text-slate-500">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 0 1-.659 1.591l-5.432 5.432a2.25 2.25 0 0 0-.659 1.591v2.927a2.25 2.25 0 0 1-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 0 0-.659-1.591L3.659 7.409A2.25 2.25 0 0 1 3 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0 1 12 3Z" />
                 </svg>
-                Filter
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="h-3 w-3 text-slate-400">
+                <span>{filterFolder ? filterFolder : 'Filter'}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-3 w-3 text-slate-400">
                   <path strokeLinecap="round" strokeLinejoin="round" d={showFilterPopover ? 'M4.5 15.75l7.5-7.5 7.5 7.5' : 'M19.5 8.25l-7.5 7.5-7.5-7.5'} />
                 </svg>
               </button>
@@ -622,17 +622,17 @@ export default function DashboardPage() {
                   setShowDisplayPopover(!showDisplayPopover);
                   setShowFilterPopover(false);
                 }}
-                className={`relative flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-150 ${
+                className={`relative flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors ${
                   showDisplayPopover
-                    ? 'border-slate-400 bg-slate-50 font-bold text-slate-900 ring-2 ring-slate-100'
+                    ? 'border-slate-300 bg-slate-100 text-slate-900'
                     : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                 }`}
               >
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-4 w-4 text-slate-500">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.75} stroke="currentColor" className="h-3.5 w-3.5 text-slate-500">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M6 13.5V3.75m0 9.75a1.5 1.5 0 0 1 0 3m0-3a1.5 1.5 0 0 0 0 3m0 0V21m6-8.25V3.75m0 9.75a1.5 1.5 0 0 1 0 3m0-3a1.5 1.5 0 0 0 0 3m0 0V21m6-12V3.75m0 5.25a1.5 1.5 0 0 1 0 3m0-3a1.5 1.5 0 0 0 0 3m0 0V21" />
                 </svg>
                 Display
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="h-3 w-3 text-slate-400">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-3 w-3 text-slate-400">
                   <path strokeLinecap="round" strokeLinejoin="round" d={showDisplayPopover ? 'M4.5 15.75l7.5-7.5 7.5 7.5' : 'M19.5 8.25l-7.5 7.5-7.5-7.5'} />
                 </svg>
               </button>
@@ -720,23 +720,23 @@ export default function DashboardPage() {
             </div>
           </div>
           <div className="relative">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.75} stroke="currentColor" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.75} stroke="currentColor" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400">
               <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z" />
             </svg>
             <input
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search by short link or URL"
-              className="w-80 rounded-full border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-slate-300 focus:ring-1 focus:ring-slate-300"
+              placeholder="Search short links or URLs..."
+              className="h-9 w-64 rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-xs text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-slate-400 sm:w-72"
             />
           </div>
           <button
             type="button"
             onClick={() => navigate('/create')}
-            className="relative rounded-full bg-[#2563EB] px-5 py-2.5 text-sm font-bold text-white shadow-[0_4px_18px_rgba(37,99,235,0.3)] transition-all duration-150 hover:scale-[1.02] hover:bg-[#1d4ed8] hover:shadow-[0_6px_22px_rgba(37,99,235,0.4)] active:scale-[0.98]"
+            className="inline-flex h-9 items-center gap-2 rounded-lg bg-blue-600 px-3.5 text-xs font-medium text-white transition-colors hover:bg-blue-700"
           >
             Create link
-            <span className="ml-2 hidden rounded-md bg-white/20 px-2 py-0.5 text-xs font-bold text-white sm:inline-block">C</span>
+            <kbd className="hidden rounded bg-blue-500/80 px-1.5 py-0.5 font-mono text-[10px] font-medium text-white sm:inline-block">C</kbd>
           </button>
         </div>
       }
