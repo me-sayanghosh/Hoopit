@@ -1,7 +1,6 @@
 import express from 'express';
 import {
     createShortUrl,
-    createCustomShortUrl,
     getMyShortUrls,
     getMyShortUrlAnalytics,
     recordLocationForClick,
@@ -63,24 +62,6 @@ const validateCreateShortUrl = (req, res, next) => {
     next();
 };
 
-const validateCreateCustomShortUrl = (req, res, next) => {
-    const { url, slug, customAlias } = req.body || {};
-    const alias = slug || customAlias;
-
-    if (!isValidHttpUrl(url)) {
-        return next(new AppError('A valid http:// or https:// URL is required.', 400));
-    }
-
-    try {
-        assertValidSlug(alias);
-    } catch (error) {
-        return next(error);
-    }
-
-    req.body.url = url.trim();
-    next();
-};
-
 const aiSuggestLimiter = createRateLimiter({
     windowMs: 60 * 1000,
     max: 10,
@@ -94,7 +75,6 @@ const trackLocationLimiter = createRateLimiter({
 });
 
 router.post('/', validateCreateShortUrl, createShortUrl);
-router.post('/custom', validateCreateCustomShortUrl, authMiddleware, createCustomShortUrl);
 router.post('/suggest', authMiddleware, aiSuggestLimiter, generateSuggestion);
 router.post('/track-location', trackLocationLimiter, recordLocationForClick);
 router.get('/mine', authMiddleware, getMyShortUrls);

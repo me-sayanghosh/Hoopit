@@ -8,7 +8,7 @@ import connectDB from './src/config/mongo.config.js';
 import authRoute from './src/routes/auth.route.js';
 import shortUrlRoute from './src/routes/shortUrl.route.js';
 import folderRoute from './src/routes/folder.route.js';
-import { redirectfromShortUrl } from './src/controller/shortUrl.controller.js';
+import { redirectFromShortUrl } from './src/controller/shortUrl.controller.js';
 import { errorHandler, notFoundHandler } from './src/utils/httpError.js';
 import { attachUser } from './src/utils/attachUser.js';
 
@@ -69,7 +69,7 @@ app.get('/health', (req, res) => {
     });
 });
 
-app.get('/:id', redirectfromShortUrl);
+app.get('/:id', redirectFromShortUrl);
 app.use(notFoundHandler);
 app.use(errorHandler);
 
