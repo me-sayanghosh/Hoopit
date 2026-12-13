@@ -301,11 +301,11 @@ export default function AppShell({ title, subtitle, children, profile, onLogout,
           </div>
 
           {(title || subtitle || rightSlot) ? (
-            <div className="mb-6 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_4px_24px_rgba(0,0,0,0.05)] sm:p-7">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="shrink-0 border-b border-slate-200 bg-white px-4 py-4 sm:px-6 lg:px-8">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  {title ? <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-3xl">{title}</h1> : null}
-                  {subtitle ? <p className="mt-1.5 text-sm font-medium text-slate-500 sm:text-base">{subtitle}</p> : null}
+                  {title ? <h1 className="text-lg font-semibold leading-tight tracking-tight text-slate-900 sm:text-xl">{title}</h1> : null}
+                  {subtitle ? <p className="mt-0.5 text-sm text-slate-500">{subtitle}</p> : null}
                 </div>
                 {rightSlot ? <div className="shrink-0">{rightSlot}</div> : null}
               </div>
