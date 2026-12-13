@@ -276,21 +276,25 @@ export default function CreateLinkForm() {
         </div>
       </div>
 
-      <aside className="col-span-12 space-y-5 lg:col-span-4">
+      <aside className="col-span-12 space-y-4 lg:col-span-4">
         <div>
-          <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-500">Folder</label>
+          <label className="mb-1.5 block text-xs font-medium text-slate-700">Folder</label>
           <div className="relative">
             <button
               type="button"
               onClick={() => setShowDropdown(!showDropdown)}
-              className="flex w-full cursor-pointer items-center justify-between rounded-full border-2 border-blue-400 bg-white px-5 py-3.5 text-sm font-semibold shadow-[0_4px_14px_rgba(59,130,246,0.08)] outline-none transition hover:border-blue-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 active:scale-[0.99]"
+              className={`flex w-full cursor-pointer items-center justify-between rounded-lg border px-3.5 py-2.5 text-sm outline-none transition-colors ${
+                showDropdown
+                  ? 'border-slate-400 bg-white text-slate-900'
+                  : 'border-slate-200 bg-white text-slate-800 hover:border-slate-300'
+              }`}
             >
-              <span>{folder || 'Select folder'}</span>
+              <span className={folder ? 'text-slate-900' : 'text-slate-400'}>{folder || 'Select folder'}</span>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 20 20"
                 fill="currentColor"
-                className={`h-5 w-5 text-slate-400 transition-transform duration-200 ${showDropdown ? 'rotate-180 text-blue-500' : ''}`}
+                className={`h-4 w-4 text-slate-400 transition-transform duration-150 ${showDropdown ? 'rotate-180 text-slate-700' : ''}`}
               >
                 <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
               </svg>
@@ -299,7 +303,7 @@ export default function CreateLinkForm() {
             {showDropdown && (
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setShowDropdown(false)} />
-                <div className="absolute left-0 right-0 z-50 mt-3 rounded-[22px] border border-slate-300 bg-white p-3 shadow-[0_14px_30px_-8px_rgba(15,23,42,0.18)] focus:outline-none">
+                <div className="absolute left-0 right-0 z-50 mt-1.5 max-h-60 overflow-y-auto rounded-lg border border-slate-200 bg-white p-1.5 shadow-lg focus:outline-none scrollbar-thin">
                   <button
                     type="button"
                     onClick={() => {
@@ -313,15 +317,15 @@ export default function CreateLinkForm() {
                         },
                       });
                     }}
-                    className="flex w-full items-center justify-between rounded-2xl bg-slate-50 px-4 py-3 text-sm font-bold text-blue-600 transition hover:bg-blue-50"
+                    className="flex w-full items-center justify-between rounded-md px-3 py-2 text-xs font-medium text-blue-600 transition-colors hover:bg-blue-50"
                   >
                     <span>Create folder</span>
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full border border-blue-100 bg-white text-blue-600 shadow-sm">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="h-4.5 w-4.5">
-                        <path fillRule="evenodd" d="M10 3.25a.75.75 0 01.75.75v5.25H16a.75.75 0 010 1.5h-5.25V16a.75.75 0 01-1.5 0v-5.25H4a.75.75 0 010-1.5h5.25V4a.75.75 0 01.75-.75z" clipRule="evenodd" />
-                      </svg>
-                    </span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4 text-blue-600">
+                      <path fillRule="evenodd" d="M10 3.25a.75.75 0 01.75.75v5.25H16a.75.75 0 010 1.5h-5.25V16a.75.75 0 01-1.5 0v-5.25H4a.75.75 0 010-1.5h5.25V4a.75.75 0 01.75-.75z" clipRule="evenodd" />
+                    </svg>
                   </button>
+
+                  {folderOptions.length > 0 ? <div className="my-1 border-t border-slate-100" /> : null}
 
                   {folderOptions.map((item) => {
                     const isSelected = folder === item.name;
@@ -333,17 +337,15 @@ export default function CreateLinkForm() {
                           setFolder(item.name);
                           setShowDropdown(false);
                         }}
-                        className={`flex w-full items-center justify-between rounded-2xl px-4 py-3 text-sm font-bold transition ${
-                          isSelected ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50'
+                        className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-xs font-medium transition-colors ${
+                          isSelected ? 'bg-blue-50 text-blue-600' : 'text-slate-700 hover:bg-slate-50'
                         }`}
                       >
                         <span className="truncate">{item.name}</span>
                         {isSelected && (
-                          <span className="flex h-6 w-6 items-center justify-center rounded-full border border-blue-100 bg-white text-blue-600 shadow-sm">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="h-4.5 w-4.5">
-                              <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clipRule="evenodd" />
-                            </svg>
-                          </span>
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="h-3.5 w-3.5 text-blue-600">
+                            <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clipRule="evenodd" />
+                          </svg>
                         )}
                       </button>
                     );
