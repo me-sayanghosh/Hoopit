@@ -161,3 +161,27 @@ Hoopit/
 ```
 
 ---
+
+## Frontend Routes & Pages
+
+All route views are lazy-loaded via `React.lazy` in `Frontend/src/App.jsx`, and protected routes are gated by `ProtectedRoute`.
+
+| Route | Access | Page Component | Purpose |
+|---|---|---|---|
+| `/` | Public | `HomePage` | Landing page with hero animations and feature overview |
+| `/try-now` | Public | `TryNowPage` | Anonymous instant URL shortener with clipboard copy |
+| `/login` | Public | `LoginPage` | Email/password & Google OAuth sign-in |
+| `/register` | Public | `RegisterPage` | Account registration (credentials or Google OAuth) |
+| `/forgot-password` | Public | `ForgotPasswordPage` | 3-step email code verification and password reset |
+| `/dashboard` | Protected | `DashboardPage` | Searchable, filterable, paginated links & drafts workspace |
+| `/create` | Protected | `CreateShortUrlPage` | Create, edit, or duplicate links with AI metadata generation |
+| `/analytics` | Protected | `AnalyticsPage` | Aggregated click analytics, charts, and Leaflet map |
+| `/analytics/:shortUrl` | Protected | `AnalyticsPage` | Per-link click analytics breakdown |
+| `/folders` | Protected | `FoldersPage` | Manage folders and inspect assigned links |
+| `/folders/new` | Protected | `CreateFolderPage` | Create/edit folders (plus quick creation mode from `/create`) |
+| `/tags`, `/tags/:tag` | Protected | `TagsPage` | Browse tags and filter links by selected tag |
+| `/drafts` | Protected | `DraftsPage` | Resume or delete saved link drafts |
+| `/archived` | Protected | `ArchivePage` | Restore archived links or permanently delete with undo |
+| `/profile` | Protected | `ProfilePage` | Update display name, log out, or permanently delete account |
+
+---
