@@ -79,24 +79,22 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div ref={homeRef} className="min-h-screen bg-[#f5f5f5] font-sans text-[#111]">
-      <div className="radial-dots-bg pointer-events-none fixed inset-0 z-0" />
-
+    <div ref={homeRef} className="min-h-screen bg-[#fafafa] font-sans text-slate-900">
       <nav
-        className={`home-nav fixed left-0 right-0 top-0 z-[100] h-16 px-8 backdrop-blur-md transition-all duration-200 ${
-          scrolled ? 'border-b border-[#e5e5e5] bg-[#f5f5f5]/95' : 'bg-[#f5f5f5]'
+        className={`home-nav fixed left-0 right-0 top-0 z-[100] h-14 px-6 backdrop-blur-md transition-colors duration-150 sm:px-8 ${
+          scrolled ? 'border-b border-slate-200 bg-white/95' : 'border-b border-slate-200/70 bg-white/90'
         }`}
       >
-        <div className="flex h-full w-full items-center">
+        <div className="mx-auto flex h-full w-full max-w-6xl items-center">
           <BrandLogo />
           <div className="flex-1" />
-          <div className="flex items-center gap-4">
-            <Link to="/login" className="text-sm font-medium text-[#444] no-underline hover:text-[#111]">
+          <div className="flex items-center gap-3">
+            <Link to="/login" className="text-xs font-medium text-slate-600 no-underline transition-colors hover:text-slate-900 sm:text-sm">
               Sign in
             </Link>
             <Link
               to="/register"
-              className="rounded-[10px] border-[1.5px] border-[#d0d0d0] bg-white px-[18px] py-[9px] text-sm font-bold text-[#111] no-underline hover:border-slate-400"
+              className="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-900 no-underline transition-colors hover:bg-slate-50 sm:text-sm"
             >
               Sign up
             </Link>
@@ -105,7 +103,7 @@ export default function HomePage() {
       </nav>
 
       <div className="relative z-10">
-        <div className="h-16" />
+        <div className="h-14" />
 
         <section className="home-hero-section relative flex min-h-[calc(100vh-64px)] flex-col items-center justify-center overflow-hidden px-12 pb-20 pt-15">
           <div className="float-item-left-top home-float-slow absolute left-[6%] top-[10%] hidden md:block">
