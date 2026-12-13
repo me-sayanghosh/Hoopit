@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import AppShell from '../components/AppShell.jsx';
 import ConfirmModal from '../components/ConfirmModal.jsx';
 import DataTable from '../components/DataTable.jsx';
+import EmptyState from '../components/EmptyState.jsx';
 import { useToast } from '../hooks/useToast.js';
 import { getMyShortUrls, deleteShortUrl } from '../api/shortUrl.api.js';
 import { formatDate } from '../utils/formatters.js';
@@ -128,22 +129,19 @@ export default function DraftsPage() {
   if (loading) {
     return (
       <AppShell title="Drafts" subtitle="Manage and publish your in-progress drafts.">
-        <div className="animate-pulse space-y-6">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="flex h-[210px] flex-col justify-between space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
-                <div className="space-y-3">
-                  <div className="h-5 w-3/4 rounded bg-slate-200" />
-                  <div className="h-5.5 w-1/2 rounded-lg bg-blue-100/50" />
-                  <div className="h-3.5 w-5/6 rounded bg-slate-200" />
+        <div className="animate-pulse overflow-hidden rounded-lg border border-slate-200 bg-white">
+          <div className="border-b border-slate-200 bg-slate-50/70 px-4 py-3">
+            <div className="h-3 w-1/2 rounded bg-slate-200" />
+          </div>
+          <div className="divide-y divide-slate-200/80">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="flex items-center justify-between gap-4 px-4 py-3.5">
+                <div className="space-y-1.5">
+                  <div className="h-3.5 w-44 rounded bg-slate-200" />
+                  <div className="h-3 w-56 rounded bg-slate-200" />
                 </div>
-                <div className="flex items-center justify-between border-t border-slate-100 pt-3">
-                  <div className="h-4.5 w-16 rounded bg-slate-200" />
-                  <div className="flex items-center gap-2">
-                    <div className="h-8 w-8 rounded-full bg-slate-200" />
-                    <div className="h-8.5 w-20 rounded-full bg-slate-200" />
-                  </div>
-                </div>
+                <div className="hidden h-5 w-16 rounded-md bg-slate-200 sm:block" />
+                <div className="h-7 w-28 rounded-md bg-slate-200" />
               </div>
             ))}
           </div>
@@ -158,12 +156,24 @@ export default function DraftsPage() {
         {drafts.length ? (
           <DataTable columns={draftColumns} rows={drafts} rowKey="id" />
         ) : (
-          <div className="rounded-3xl border border-dashed border-slate-200 bg-white p-16 text-center text-sm font-semibold text-slate-400 shadow-[0_4px_24px_rgba(0,0,0,0.02)]">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="mx-auto mb-3 h-12 w-12 text-slate-300">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
-            </svg>
-            No drafts found. Try saving a draft from the link creation form!
-          </div>
+          <EmptyState
+            icon={
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="h-5 w-5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+              </svg>
+            }
+            title="No drafts found"
+            description="Save a draft from the link creation form to finish it later."
+            action={
+              <button
+                type="button"
+                onClick={() => navigate('/create')}
+                className="rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-700"
+              >
+                Create link
+              </button>
+            }
+          />
         )}
       </div>
 
