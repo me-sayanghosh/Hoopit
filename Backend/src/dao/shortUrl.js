@@ -68,7 +68,7 @@ const isLocalOrPrivateIp = (ip) => {
     return false;
 };
 
-const getLocation = async (req, ip) => {
+const getLocation = (req, ip) => {
     const country = req.headers['x-vercel-ip-country'] || req.headers['cf-ipcountry'] || '';
     const region = req.headers['x-vercel-ip-country-region'] || '';
     const city = req.headers['x-vercel-ip-city'] || '';
@@ -85,66 +85,7 @@ const getLocation = async (req, ip) => {
         };
     }
 
-    // If it's a localhost or private LAN IP, look up the server's real external IP via ip-api
-    if (isLocalOrPrivateIp(ip)) {
-        try {
-            // Calling ip-api.com without an IP param makes it resolve the caller's real public IP
-            const extResponse = await fetch('https://ip-api.com/json/?fields=status,country,regionName,city,lat,lon', {
-                signal: AbortSignal.timeout(4000)
-            });
-
-            if (extResponse.ok) {
-                const extData = await extResponse.json();
-                if (extData.status === 'success') {
-                    return {
-                        country: extData.country || 'Unknown',
-                        region: extData.regionName || 'Unknown',
-                        city: extData.city || 'Unknown',
-                        latitude: extData.lat ?? null,
-                        longitude: extData.lon ?? null,
-                    };
-                }
-            }
-        } catch {
-            // Fall through to Unknown
-        }
-
-        // If external lookup also fails, return Unknown instead of fake data
-        return {
-            country: 'Unknown',
-            region: 'Unknown',
-            city: 'Unknown',
-            latitude: null,
-            longitude: null,
-        };
-    }
-
-    // Try ip-api for real public IPs
-    const apiUrl = `https://ip-api.com/json/${ip}?fields=status,country,regionName,city,lat,lon`;
-
-    try {
-        const response = await fetch(apiUrl, {
-            signal: AbortSignal.timeout(3000)
-        });
-
-        if (response.ok) {
-            const data = await response.json();
-            if (data.status === 'success') {
-                return {
-                    country: data.country || 'Unknown',
-                    region: data.regionName || 'Unknown',
-                    city: data.city || 'Unknown',
-                    latitude: data.lat ?? null,
-                    longitude: data.lon ?? null,
-                };
-            }
-        }
-    } catch {
-        // Fall back to geoip-lite
-    }
-
-    // Fallback: geoip for non-localhost IPs
-    if (ip) {
+    if (ip && !isLocalOrPrivateIp(ip)) {
         const lookup = geoip.lookup(ip);
         const [lookupLatitude, lookupLongitude] = Array.isArray(lookup?.ll) ? lookup.ll : [null, null];
 
@@ -206,57 +147,56 @@ export const saveShortUrl = async (opts = {}) => {
 
 
 export const recordShortUrlClick = async (shortUrl, req, res) => {
-    try {
-        const urlEntry = await urlSchema.findOne({ shortUrl });
-        if (!urlEntry) {
-            return null;
+    const urlEntry = await urlSchema.findOne({ shortUrl }).select('_id originalUrl');
+    if (!urlEntry) {
+        return null;
+    }
+
+    const visitorId = getVisitorId(req, res);
+    const ip = getClientIp(req);
+    const referrer = getReferrer(req);
+    const location = getLocation(req, ip);
+    const deviceInfo = getDeviceInfo(req);
+    const now = new Date();
+
+    await urlSchema.updateOne(
+        { _id: urlEntry._id, uniqueVisitors: { $ne: visitorId } },
+        {
+            $addToSet: { uniqueVisitors: visitorId },
+            $inc: { uniqueClicks: 1 },
         }
+    );
 
-        const visitorId = getVisitorId(req, res);
-        const ip = getClientIp(req);
-        const referrer = getReferrer(req);
-        const location = await getLocation(req, ip);
-        const deviceInfo = getDeviceInfo(req);
-        const now = new Date();
-        const isUnique = !(urlEntry.uniqueVisitors || []).includes(visitorId);
+    await urlSchema.updateOne(
+        { _id: urlEntry._id },
+        {
+            $inc: { clicks: 1 },
+            $push: {
+                clickEvents: {
+                    $each: [
+                        {
+                            clickedAt: now,
+                            visitorId,
+                            ip,
+                            country: location.country,
+                            region: location.region,
+                            city: location.city,
+                            latitude: location.latitude,
+                            longitude: location.longitude,
+                            referrer,
+                            device: deviceInfo.device,
+                            browser: deviceInfo.browser,
+                        },
+                    ],
+                    $slice: -5000,
+                },
+            },
+            $set: { lastClickedAt: now },
+        }
+    );
 
-        await urlSchema.updateOne(
-            { _id: urlEntry._id },
-            {
-                $inc: {
-                    clicks: 1,
-                    ...(isUnique ? { uniqueClicks: 1 } : {}),
-                },
-                $addToSet: {
-                    uniqueVisitors: visitorId,
-                },
-                $push: {
-                    clickEvents: {
-                        clickedAt: now,
-                        visitorId,
-                        ip,
-                        country: location.country,
-                        region: location.region,
-                        city: location.city,
-                        latitude: location.latitude,
-                        longitude: location.longitude,
-                        referrer,
-                        device: deviceInfo.device,
-                        browser: deviceInfo.browser,
-                    },
-                },
-                $set: {
-                    lastClickedAt: now,
-                },
-            }
-        );
-
-        return urlEntry.originalUrl;
-    }
-    catch (err) {
-        throw new AppError(err.message || 'Failed to fetch short URL.', 500);
-    }
-}
+    return urlEntry.originalUrl;
+};
 
 export const getCustomShortUrl = async (shortUrl) => urlSchema.findOne({ shortUrl });
 
