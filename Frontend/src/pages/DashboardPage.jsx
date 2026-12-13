@@ -747,40 +747,39 @@ export default function DashboardPage() {
         title="Links"
         subtitle="Manage short links, custom aliases, and analytics in one place."
         rightSlot={
-          <div className="flex animate-pulse flex-wrap items-center gap-3">
-            <div className="h-9 w-20 rounded-full bg-slate-200" />
-            <div className="h-9 w-24 rounded-full bg-slate-200" />
-            <div className="hidden h-9.5 w-60 rounded-full bg-slate-200 sm:block" />
-            <div className="h-9.5 w-32 rounded-full bg-slate-200" />
+          <div className="flex animate-pulse flex-wrap items-center gap-2.5">
+            <div className="h-9 w-20 rounded-lg bg-slate-200" />
+            <div className="h-9 w-22 rounded-lg bg-slate-200" />
+            <div className="hidden h-9 w-64 rounded-lg bg-slate-200 sm:block" />
+            <div className="h-9 w-28 rounded-lg bg-slate-200" />
           </div>
         }
       >
-        <div className="animate-pulse space-y-6">
-          <div className="h-9.5 w-full rounded-full bg-slate-200 sm:hidden" />
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <div className="h-4 w-48 rounded bg-slate-200" />
-            <div className="h-7 w-20 rounded-full bg-slate-200" />
+        <div className="animate-pulse space-y-5">
+          <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+            <div className="h-8 w-44 rounded-lg bg-slate-200" />
+            <div className="h-8 w-36 rounded-md bg-slate-200" />
           </div>
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="space-y-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
-                <div className="flex items-start justify-between gap-4">
+          <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+            <div className="border-b border-slate-200 bg-slate-50/70 px-4 py-3">
+              <div className="h-3 w-1/2 rounded bg-slate-200" />
+            </div>
+            <div className="divide-y divide-slate-200/80">
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <div key={i} className="flex items-center justify-between gap-4 px-4 py-3.5">
                   <div className="flex min-w-0 flex-1 items-center gap-3">
-                    <div className="h-10 w-10 shrink-0 rounded-full bg-slate-200" />
-                    <div className="flex-1 space-y-2">
-                      <div className="h-4.5 w-3/4 rounded bg-slate-200" />
-                      <div className="h-3.5 w-1/2 rounded bg-slate-200" />
+                    <div className="h-8 w-8 shrink-0 rounded-md bg-slate-200" />
+                    <div className="flex-1 space-y-1.5">
+                      <div className="h-3.5 w-44 rounded bg-slate-200" />
+                      <div className="h-3 w-28 rounded bg-slate-200" />
                     </div>
                   </div>
-                  <div className="h-8 w-8 shrink-0 rounded-full bg-slate-200" />
+                  <div className="hidden h-3 w-48 rounded bg-slate-200 md:block" />
+                  <div className="h-5 w-16 rounded-md bg-slate-200" />
+                  <div className="h-7 w-20 rounded-md bg-slate-200" />
                 </div>
-                <div className="h-3.5 w-5/6 rounded bg-slate-200" />
-                <div className="flex items-center justify-between border-t border-slate-100 pt-3">
-                  <div className="h-4 w-24 rounded bg-slate-200" />
-                  <div className="h-7 w-24 rounded-full bg-slate-200" />
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </AppShell>
