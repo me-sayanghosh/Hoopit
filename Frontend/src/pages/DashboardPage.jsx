@@ -4,6 +4,7 @@ import { Copy, MousePointerClick, QrCode } from 'lucide-react';
 import AppShell from '../components/AppShell.jsx';
 import ConfirmModal from '../components/ConfirmModal.jsx';
 import DataTable from '../components/DataTable.jsx';
+import EmptyState from '../components/EmptyState.jsx';
 import { useToast } from '../hooks/useToast.js';
 import { getMyShortUrls, updateShortUrl, deleteShortUrl } from '../api/shortUrl.api.js';
 import { formatDate, getDomainFavicon } from '../utils/formatters.js';
@@ -628,6 +629,95 @@ export default function DashboardPage() {
     },
   ];
 
+  const draftColumns = [
+    {
+      key: 'draft',
+      header: 'Draft',
+      cellClassName: 'max-w-[240px]',
+      render: (draft) => (
+        <div className="min-w-0">
+          <div className="truncate text-[13px] font-medium text-slate-900">{draft.title || 'Untitled Draft'}</div>
+          {draft.description ? (
+            <p className="mt-0.5 truncate text-xs text-slate-400">{draft.description}</p>
+          ) : null}
+        </div>
+      ),
+    },
+    {
+      key: 'destination',
+      header: 'Destination',
+      cellClassName: 'max-w-[280px]',
+      render: (draft) => (
+        <span className="block truncate text-xs text-slate-600">{draft.destination || '—'}</span>
+      ),
+    },
+    {
+      key: 'aliasFolder',
+      header: 'Alias / Folder',
+      render: (draft) => (
+        <div className="flex flex-wrap items-center gap-1.5">
+          {draft.alias ? (
+            <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+              /{draft.alias}
+            </span>
+          ) : null}
+          {draft.folder ? (
+            <span className="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-xs text-slate-600">
+              {draft.folder}
+            </span>
+          ) : null}
+          {!draft.alias && !draft.folder ? <span className="text-xs text-slate-400">—</span> : null}
+        </div>
+      ),
+    },
+    {
+      key: 'saved',
+      header: 'Saved',
+      render: (draft) => (
+        <span className="whitespace-nowrap tabular-nums text-xs text-slate-500">
+          {formatDate(draft.updatedAt)}
+        </span>
+      ),
+    },
+    {
+      key: 'actions',
+      header: 'Actions',
+      align: 'right',
+      render: (draft) => (
+        <div className="flex items-center justify-end gap-1.5">
+          <button
+            type="button"
+            onClick={() => navigate('/create', { state: { prefill: draft } })}
+            className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900"
+          >
+            Resume
+          </button>
+          <button
+            type="button"
+            onClick={async () => {
+              try {
+                await deleteShortUrl(draft.id);
+                const refreshed = await getMyShortUrls();
+                setUrls(refreshed?.urls || []);
+                setDrafts(refreshed?.drafts || []);
+                showToast('Draft deleted', 'info');
+              } catch {
+                showToast('Failed to delete draft', 'error');
+              }
+            }}
+            aria-label="Delete draft"
+            title="Delete draft"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.75} stroke="currentColor" className="h-3.5 w-3.5">
+              <path strokeLinecap="round" strokeLinejoin="round" d="m14.74 9-.34 6.6m-4.78 0L9 9m4.77-3.07 1.91.55c.51.15.86.61.86 1.15v.377m-15.318 0 1.353 13.622a2.25 2.25 0 0 0 2.25 2.25h9.081a2.25 2.25 0 0 0 2.25-2.25L18.735 7.697m-15.318 0 .524-5.23c.041-.41.385-.72.793-.72h6.815c.408 0 .752.31.793.72l.524 5.23m-9.25 0h12.5" />
+            </svg>
+          </button>
+        </div>
+      ),
+    },
+  ];
+
   if (loading) {
     return (
       <AppShell
@@ -958,68 +1048,23 @@ export default function DashboardPage() {
         </div>
 
         {activeTab === 'drafts' ? (
-          <div className="rounded-3xl border border-amber-200/60 bg-amber-50/20 p-5 shadow-sm sm:p-6">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-100 text-amber-700">
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="h-3.5 w-3.5">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.83 20.013a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
-                  </svg>
-                </span>
-                <h3 className="text-sm font-bold text-slate-800">Saved Drafts ({drafts.length})</h3>
-              </div>
-              <span className="rounded-full bg-amber-100/50 px-2.5 py-0.5 text-[10px] font-bold text-amber-600/90">
-                Saved to your account
-              </span>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {drafts.map((draft) => (
-                <div key={draft.id} className="group relative flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-slate-300 hover:shadow-md">
-                  <div>
-                    <div className="truncate pr-6 font-bold text-slate-900">{draft.title || 'Untitled Draft'}</div>
-                    <div className="mt-1 truncate text-xs font-semibold text-blue-600">{draft.destination}</div>
-                    {draft.alias && <div className="mt-1 text-[10px] font-bold text-slate-400">Alias: {draft.alias}</div>}
-                    <div className="mt-2 line-clamp-2 text-xs font-medium text-slate-500">
-                      {draft.description || 'No description added yet.'}
-                    </div>
-                  </div>
-
-                  <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
-                    <span className="text-[10px] font-semibold text-slate-400">Saved {formatDate(draft.updatedAt)}</span>
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          try {
-                            await deleteShortUrl(draft.id);
-                            const refreshed = await getMyShortUrls();
-                            setUrls(refreshed?.urls || []);
-                            setDrafts(refreshed?.drafts || []);
-                            showToast('Draft deleted', 'info');
-                          } catch {
-                            showToast('Failed to delete draft', 'error');
-                          }
-                        }}
-                        className="rounded-full p-1.5 text-rose-500 transition hover:bg-rose-50 hover:text-rose-600"
-                        title="Delete draft"
-                      >
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-4 w-4">
-                          <path strokeLinecap="round" strokeLinejoin="round" d="m14.74 9-.34 6.6m-4.78 0L9 9m4.77-3.07 1.91.55c.51.15.86.61.86 1.15v.377m-15.318 0 1.353 13.622a2.25 2.25 0 0 0 2.25 2.25h9.081a2.25 2.25 0 0 0 2.25-2.25L18.735 7.697m-15.318 0 .524-5.23c.041-.41.385-.72.793-.72h6.815c.408 0 .752.31.793.72l.524 5.23m-9.25 0h12.5" />
-                        </svg>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => navigate('/create', { state: { prefill: draft } })}
-                        className="rounded-full bg-blue-50 px-3.5 py-1.5 text-[10px] font-bold text-blue-600 transition hover:bg-blue-100"
-                      >
-                        Resume
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          drafts.length ? (
+            <DataTable columns={draftColumns} rows={drafts} rowKey="id" density={rowDensity} />
+          ) : (
+            <EmptyState
+              title="No saved drafts"
+              description="Drafts saved while creating links will appear here."
+              action={
+                <button
+                  type="button"
+                  onClick={() => navigate('/create')}
+                  className="rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-700"
+                >
+                  Create link
+                </button>
+              }
+            />
+          )
         ) : null}
 
         {activeTab === 'links' ? (
