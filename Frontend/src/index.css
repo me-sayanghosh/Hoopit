@@ -36,64 +36,7 @@ body {
   box-sizing: border-box;
 }
 
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.animate-draw-line {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: draw 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-}
-
-.delay-200 {
-  animation-delay: 200ms;
-}
-
-.delay-300 {
-  animation-delay: 300ms;
-}
-
-.delay-400 {
-  animation-delay: 400ms;
-}
-
-.delay-600 {
-  animation-delay: 600ms;
-}
-
 .radial-dots-bg {
   background-image: radial-gradient(circle, rgba(160, 160, 160, 0.28) 1px, transparent 1px);
   background-size: 28px 28px;
-}
-
-/* Premium Scrollbar Custom Styles */
-.scrollbar-thin {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(156, 163, 175, 0.45) transparent;
-}
-
-.scrollbar-thin::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
-}
-
-.scrollbar-thin::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.scrollbar-thin::-webkit-scrollbar-thumb {
-  background-color: rgba(156, 163, 175, 0.45);
-  border-radius: 9999px;
-  border: 1px solid transparent;
-}
-
-.scrollbar-thin::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(156, 163, 175, 0.7);
 }
