@@ -5,6 +5,7 @@ import AuthSuccessOverlay from './AuthSuccessOverlay.jsx';
 import GoogleAuthButton from './GoogleAuthButton.jsx';
 import { isValidEmail } from '../utils/validation.js';
 import { useAuth } from '../context/AuthContext.jsx';
+import { useGoogleAuthFlow } from '../hooks/useGoogleAuthFlow.js';
 
 function LoginForm({ onSubmit, onGoogleSubmit, onSuccess }) {
   const { setUser } = useAuth();
@@ -13,13 +14,30 @@ function LoginForm({ onSubmit, onGoogleSubmit, onSuccess }) {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
-  const [showSuccess, setShowSuccess] = useState(false);
   const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID || '';
+
+  const {
+    googleLoading,
+    showSuccess,
+    setShowSuccess,
+    googleError,
+    setGoogleError,
+    handleGoogleSuccess,
+    handleGoogleError,
+  } = useGoogleAuthFlow({
+    onGoogleSubmit,
+    onSuccess,
+    errorMessage: 'Unable to sign in with Google right now.',
+  });
+
+  const isBusy = loading || googleLoading;
+  const activeError = error || googleError;
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     setLoading(true);
     setError('');
+    setGoogleError('');
     setMessage('');
 
     if (!isValidEmail(email)) {
@@ -42,26 +60,6 @@ function LoginForm({ onSubmit, onGoogleSubmit, onSuccess }) {
       setError(err?.message || 'Unable to sign in right now.');
       setLoading(false);
     }
-  };
-
-  const handleGoogleSuccess = async ({ credential }) => {
-    setError('');
-    setShowSuccess(true);
-
-    try {
-      const res = await onGoogleSubmit(credential);
-      if (res?.user) setUser(res.user);
-      if (onSuccess) {
-        setTimeout(onSuccess, 1200);
-      }
-    } catch (err) {
-      setShowSuccess(false);
-      setError(err?.message || 'Unable to sign in with Google right now.');
-    }
-  };
-
-  const handleGoogleError = () => {
-    setError('Google sign in failed. Please try again.');
   };
 
   return (
@@ -99,7 +97,7 @@ function LoginForm({ onSubmit, onGoogleSubmit, onSuccess }) {
           </Link>
         </div>
 
-        <button type="submit" className="auth-button" disabled={loading}>
+        <button type="submit" className="auth-button" disabled={isBusy}>
           {loading ? 'Signing in...' : 'Login'}
         </button>
 
@@ -111,7 +109,7 @@ function LoginForm({ onSubmit, onGoogleSubmit, onSuccess }) {
           <div className="google-auth-button">
             <GoogleAuthButton
               label="Continue with Google"
-              disabled={loading}
+              disabled={isBusy}
               onSuccess={handleGoogleSuccess}
               onError={handleGoogleError}
             />
@@ -121,7 +119,7 @@ function LoginForm({ onSubmit, onGoogleSubmit, onSuccess }) {
         )}
 
         {message ? <p className="auth-message is-success">{message}</p> : null}
-        {error ? <p className="auth-message is-error">{error}</p> : null}
+        {activeError ? <p className="auth-message is-error">{activeError}</p> : null}
 
         <p className="auth-switch">
           New here?{' '}
