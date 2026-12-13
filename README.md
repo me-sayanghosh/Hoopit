@@ -11,7 +11,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](#tech-stack)
 [![Vite](https://img.shields.io/badge/Vite-8.x-646CFF?style=flat-square&logo=vite&logoColor=white)](#tech-stack)
 
-[Overview](#overview) · [Features](#core-features) · [Architecture](#architecture) · [Tech Stack](#tech-stack) · [Getting Started](#getting-started) · [API Reference](#api-reference) · [Deployment](#pwa--deployment)
+[Overview](#overview) · [Features](#core-features) · [Architecture](#architecture) · [Tech Stack](#tech-stack) · [Getting Started](#getting-started) · [Scripts](#scripts--testing) · [API Reference](#api-reference) · [Deployment](#pwa--deployment) · [Troubleshooting](#troubleshooting)
 
 </div>
 
@@ -223,6 +223,8 @@ npm run dev
 
 Open `http://localhost:5173` in your browser.
 
+---
+
 ## Environment Variables
 
 ### Backend (`Backend/.env`)
@@ -327,9 +329,8 @@ Open `http://localhost:5173` in your browser.
 <details>
 <summary>Example request &amp; response payloads</summary>
 
-**`POST /api/create`**
+**`POST /api/create` — Request**
 ```json
-// Request
 {
   "url": "https://example.com/launch-post",
   "slug": "launch-26",
@@ -337,8 +338,10 @@ Open `http://localhost:5173` in your browser.
   "folder": "Marketing",
   "title": "Product Launch Post"
 }
+```
 
-// Response (201 Created)
+**`POST /api/create` — Response (`201 Created`)**
+```json
 {
   "shortUrl": "http://localhost:3000/launch-26",
   "qrCodeUrl": "data:image/png;base64,..."
