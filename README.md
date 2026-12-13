@@ -314,3 +314,65 @@ Open `http://localhost:5173` in your browser.
 | `DELETE` | `/api/create/:id` | Required | — | Deletes owned link and syncs folder membership (`200`) |
 | `POST` | `/api/create/:id/transfer` | Required | — | `{ email }` → transfers link ownership to target user (`200`) |
 | `GET` | `/:id` | Public | — | Records click metadata (`hoopit_visitor_id`, geo, UA, referrer) and redirects `302` to `originalUrl` |
+
+### Folders (`/api/folders`)
+
+| Method | Endpoint | Auth | Request / Notes |
+|---|---|---|---|
+| `GET` | `/api/folders` | Required | Lists all folders owned by the user with populated `shortUrls` (`200`) |
+| `POST` | `/api/folders` | Required | `{ name, description?, shortUrlIds? }` → creates folder and sets `ShortUrl.folder` (`201`) |
+| `PUT` | `/api/folders/:id` | Required | `{ name, description?, shortUrlIds? }` → updates folder and syncs link assignments (`200`) |
+| `DELETE` | `/api/folders/:id` | Required | Deletes folder and clears `ShortUrl.folder` on assigned links (`200`) |
+
+<details>
+<summary>Example request &amp; response payloads</summary>
+
+**`POST /api/create`**
+```json
+// Request
+{
+  "url": "https://example.com/launch-post",
+  "slug": "launch-26",
+  "tags": ["launch", "blog"],
+  "folder": "Marketing",
+  "title": "Product Launch Post"
+}
+
+// Response (201 Created)
+{
+  "shortUrl": "http://localhost:3000/launch-26",
+  "qrCodeUrl": "data:image/png;base64,..."
+}
+```
+
+**`GET /api/create/analytics`**
+```json
+{
+  "totalUrls": 4,
+  "totalClicks": 128,
+  "uniqueClicks": 94,
+  "averageClicks": 32,
+  "realtimeClicks": [{ "label": "14:00", "value": 9 }],
+  "topReferrers": [{ "label": "Direct", "value": 80 }],
+  "trafficByCountry": [{ "label": "United States", "value": 64 }],
+  "trafficByCity": [{ "label": "New York, NY", "value": 31 }],
+  "trafficByDevice": [{ "label": "Desktop", "value": 85 }],
+  "trafficByBrowser": [{ "label": "Chrome", "value": 72 }],
+  "clickMapPoints": [
+    {
+      "shortUrl": "launch-26",
+      "city": "New York",
+      "region": "NY",
+      "country": "United States",
+      "latitude": 40.7128,
+      "longitude": -74.006,
+      "device": "Desktop",
+      "clickedAt": "2026-06-10T14:20:00.000Z"
+    }
+  ]
+}
+```
+
+</details>
+
+---
