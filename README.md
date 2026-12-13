@@ -56,3 +56,9 @@ Hoopit pairs a **Node.js + Express 5 + MongoDB** backend with a **React 19 + Vit
 ### QR Codes & Multi-Channel Sharing
 - **Pre-generated QR Codes**: Every created link generates a `qrcode` data URL before saving so QR modals render immediately without third-party QR image dependencies.
 - **Share Modal**: One-click clipboard copy, native Web Share API integration where supported, and direct share targets for WhatsApp, X, Facebook, LinkedIn, and email.
+
+### Analytics & Geolocation Pipeline
+- **Zero-Blocking Redirect Resolution**: `GET /:id` resolves geolocation synchronously from edge headers (`x-vercel-ip-*` / `cf-ipcountry` / `cf-iplatitude` / `cf-iplongitude`) first, then `geoip-lite` for public IPs (skipping localhost/private LAN ranges), avoiding external HTTP roundtrips during redirects.
+- **Device, Browser & Referrer Parsing**: Extracts device category (`Desktop`, `Mobile`, `Tablet`, `Other`) and browser via `ua-parser-js`, plus normalized referrer hostnames.
+- **Atomic Click Recording**: Uses `hoopit_visitor_id` HTTP-only cookies and atomic MongoDB updates (`$addToSet` + conditional `$inc` for `uniqueClicks`, plus `$slice: -5000` on `clickEvents`) to prevent concurrent race conditions and unbounded document growth.
+- **Visualizations (`/analytics` & `/analytics/:shortUrl`)**: Rolling 24-hour chronological click timeline, creation growth bar chart (Day / Calendar Week views via `GrowthBarChart`), top country gauge (`ChannelGauge`), city/device/browser/referrer breakdowns, and an interactive Leaflet click map (`GeoMapView`).
