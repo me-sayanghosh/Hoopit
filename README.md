@@ -243,3 +243,14 @@ Open `http://localhost:5173` in your browser.
 | `SMTP_USER` | Optional | — | SMTP authentication username |
 | `SMTP_PASS` | Optional | — | SMTP authentication password / app password |
 | `MAIL_FROM` | Optional | `SMTP_USER` | Sender address for password reset emails |
+
+### Frontend (`Frontend/.env`)
+
+| Variable | Required | Default | Description |
+|---|---|---|---|
+| `VITE_API_BASE_URL` | Recommended | `http://localhost:3000` (dev) / `https://hoopit.onrender.com` (prod) | Backend API origin used by Axios (`Frontend/src/utils/axiosInstance.js`) |
+| `VITE_GOOGLE_CLIENT_ID` | Optional | `""` | Google OAuth 2.0 Client ID passed to `<GoogleOAuthProvider>` in `main.jsx` |
+
+> **Local Dev Proxy:** `Frontend/vite.config.js` proxies `/api` requests to `http://localhost:3000` when running `npm run dev`. In local development, you can point `VITE_API_BASE_URL` at `http://localhost:3000` (matching `APP_URL` and `FRONTEND_URL`).
+
+---
