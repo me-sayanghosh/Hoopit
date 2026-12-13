@@ -23,8 +23,8 @@ const CreateFolderPage = lazy(() => import('./pages/CreateFolderPage.jsx'));
 
 function PageFallback() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#f5f5f5]">
-      <div className="h-9 w-9 animate-spin rounded-full border-4 border-slate-200 border-t-blue-600" />
+    <div className="flex min-h-screen items-center justify-center bg-white">
+      <div className="h-7 w-7 animate-spin rounded-full border-2 border-slate-200 border-t-slate-900" />
     </div>
   );
 }

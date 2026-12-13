@@ -13,10 +13,10 @@ export default function ProtectedRoute({ children }) {
 
   if (status === 'idle' || status === 'checking') {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#f5f5f5]">
-        <div className="flex flex-col items-center gap-4">
-          <div className="h-9 w-9 animate-spin rounded-full border-4 border-slate-200 border-t-blue-600" />
-          <p className="text-sm font-semibold text-slate-400 tracking-wide">Loading…</p>
+      <div className="flex min-h-screen items-center justify-center bg-white">
+        <div className="flex flex-col items-center gap-3">
+          <div className="h-7 w-7 animate-spin rounded-full border-2 border-slate-200 border-t-slate-900" />
+          <p className="text-xs font-medium tracking-wide text-slate-500">Loading…</p>
         </div>
       </div>
     );
