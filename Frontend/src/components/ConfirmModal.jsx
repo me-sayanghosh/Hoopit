@@ -17,14 +17,14 @@ export default function ConfirmModal({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 p-4 backdrop-blur-[2px]"
     >
-      <div className={`w-full ${maxWidth} overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-2xl`}>
-        <div className="border-b border-slate-100 px-6 py-5">
-          <h3 className="text-xl font-bold text-slate-900">{title}</h3>
+      <div className={`w-full ${maxWidth} overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg`}>
+        <div className="border-b border-slate-200 px-5 py-4">
+          <h3 className="text-base font-semibold text-slate-900">{title}</h3>
         </div>
-        <div className="p-6 text-sm font-medium leading-relaxed text-slate-600">{children}</div>
-        <div className="flex items-center justify-end gap-3 border-t border-slate-100 bg-slate-50/50 px-6 py-4">
+        <div className="px-5 py-4 text-sm leading-relaxed text-slate-600">{children}</div>
+        <div className="flex items-center justify-end gap-2.5 border-t border-slate-200 bg-slate-50 px-5 py-3.5">
           <button
             type="button"
             disabled={loading}
