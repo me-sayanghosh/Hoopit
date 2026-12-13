@@ -555,9 +555,20 @@ export default function DashboardPage() {
       key: 'clicks',
       header: 'Clicks',
       align: 'right',
-      render: (item) => (
-        <span className="tabular-nums text-xs font-medium text-slate-700">{item.clicks || 0}</span>
-      ),
+      render: (item) => {
+        const shortCode = item.shortUrl.split('/').pop() || '';
+        return (
+          <button
+            type="button"
+            onClick={() => navigate(`/analytics/${shortCode}`)}
+            title="View click analytics"
+            className="inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 tabular-nums text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-blue-600"
+          >
+            <MousePointerClick className="h-3.5 w-3.5 text-slate-400" strokeWidth={1.75} />
+            <span>{item.clicks || 0}</span>
+          </button>
+        );
+      },
     },
     {
       key: 'createdAt',
