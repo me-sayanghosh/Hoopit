@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
+import BrandLogo from './BrandLogo.jsx';
 
 function AuthLayout({ title, description, children, compact = false }) {
   return (
     <div className="relative flex min-h-screen flex-col bg-[#fafafa] font-sans">
-      <header className="relative z-30 flex w-full items-center justify-between px-5 py-5 sm:px-8 sm:py-6">
-        <Link to="/" className="text-xl font-bold tracking-tight text-gray-900">
-          hoopit
+      <header className="relative z-30 flex w-full items-center justify-between border-b border-slate-200/80 bg-white px-5 py-3.5 sm:px-8">
+        <Link to="/" aria-label="HoopIt home">
+          <BrandLogo />
         </Link>
         <Link
           to="/"
@@ -21,12 +22,12 @@ function AuthLayout({ title, description, children, compact = false }) {
 
       <main className="relative z-10 flex flex-1 items-start justify-center px-4 pb-4 pt-2 sm:items-center sm:p-4">
         <div className={`auth-card-wrap ${compact ? 'is-compact' : 'is-default'} auth-animate-card z-10`}>
-          <div className="auth-animate-header mb-5 text-center sm:mb-8">
-            <h1 className="mb-2 text-3xl font-bold tracking-tight text-gray-900">{title}</h1>
-            {description && <p className="text-[0.95rem] text-gray-500">{description}</p>}
+          <div className="auth-animate-header mb-5 text-center sm:mb-6">
+            <h1 className="mb-1.5 text-2xl font-semibold tracking-tight text-slate-900">{title}</h1>
+            {description && <p className="text-sm text-slate-500">{description}</p>}
           </div>
 
-          <div className="auth-card-body auth-animate-body rounded-2xl border border-gray-100 bg-white shadow-sm">
+          <div className="auth-card-body auth-animate-body rounded-xl border border-slate-200 bg-white">
             {children}
           </div>
         </div>
