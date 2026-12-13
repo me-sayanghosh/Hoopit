@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { getFolders, deleteFolder } from '../api/shortUrl.api.js';
 import AppShell from '../components/AppShell.jsx';
 import ConfirmModal from '../components/ConfirmModal.jsx';
-import { useToast } from '../context/ToastContext.jsx';
+import { useToast } from '../hooks/useToast.js';
 import { formatDate } from '../utils/formatters.js';
 
 export default function FoldersPage() {

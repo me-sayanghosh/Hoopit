@@ -21,13 +21,15 @@ export default function ChannelGauge({
   const cx = size / 2;
   const cy = size / 2 + 10;
 
-  let start = -180;
-  const arcs = segments.map((segment) => {
-    const angle = segment.pct * 180;
-    const arc = { start, end: start + angle, color: segment.color };
-    start += angle;
-    return arc;
-  });
+  const { arcs } = segments.reduce(
+    (acc, segment) => {
+      const angle = segment.pct * 180;
+      acc.arcs.push({ start: acc.cursor, end: acc.cursor + angle, color: segment.color });
+      acc.cursor += angle;
+      return acc;
+    },
+    { cursor: -180, arcs: [] }
+  );
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-4">

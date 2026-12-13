@@ -1,22 +1,10 @@
-import { useEffect, useState } from 'react';
-
 function AuthSuccessOverlay({ visible, label = 'Taking you in…' }) {
-  const [show, setShow] = useState(false);
-
-  useEffect(() => {
-    if (visible) {
-      const t = requestAnimationFrame(() => setShow(true));
-      return () => cancelAnimationFrame(t);
-    }
-    setShow(false);
-  }, [visible]);
-
   if (!visible) return null;
 
   return (
     <div
-      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-5 bg-white/92 backdrop-blur-md transition-opacity duration-300"
-      style={{ opacity: show ? 1 : 0 }}
+      className="auth-animate-header fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-5 bg-white/92 backdrop-blur-md"
+      style={{ animationDelay: '0ms' }}
       aria-live="polite"
       aria-label="Redirecting…"
     >

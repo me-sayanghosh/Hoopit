@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { Copy, MousePointerClick, QrCode } from 'lucide-react';
 import AppShell from '../components/AppShell.jsx';
 import ConfirmModal from '../components/ConfirmModal.jsx';
-import { useToast } from '../context/ToastContext.jsx';
+import { useToast } from '../hooks/useToast.js';
 import { getMyShortUrls, updateShortUrl, deleteShortUrl } from '../api/shortUrl.api.js';
 import { formatDate, getDomainFavicon } from '../utils/formatters.js';
 
@@ -244,8 +244,12 @@ export default function DashboardPage() {
   const [urls, setUrls] = useState([]);
   const [drafts, setDrafts] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
-  const [showNewLinkModal, setShowNewLinkModal] = useState(false);
-  const [newLinkData, setNewLinkData] = useState(null);
+  const [showNewLinkModal, setShowNewLinkModal] = useState(() => Boolean(location.state?.newLink));
+  const [newLinkData, setNewLinkData] = useState(() =>
+    location.state?.newLink
+      ? { url: location.state.newLink, qr: location.state.newQr, isNew: true }
+      : null
+  );
   const [openMenuId, setOpenMenuId] = useState(null);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState(null);
@@ -289,8 +293,6 @@ export default function DashboardPage() {
 
   useEffect(() => {
     if (location.state?.newLink) {
-      setNewLinkData({ url: location.state.newLink, qr: location.state.newQr, isNew: true });
-      setShowNewLinkModal(true);
       showToast('Short link created successfully!', 'success');
       navigate('/dashboard', { replace: true, state: {} });
     } else if (location.state?.draftSaved) {

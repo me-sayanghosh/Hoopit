@@ -1,28 +1,16 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import AppShell from '../components/AppShell.jsx';
-import { useToast } from '../context/ToastContext.jsx';
+import { useToast } from '../hooks/useToast.js';
 import { getTags, getUrlsByTag } from '../api/shortUrl.api.js';
 
 export default function TagsPage() {
   const { tag: routeTag } = useParams();
   const navigate = useNavigate();
   const { showToast } = useToast();
+  const selectedTag = routeTag ? decodeURIComponent(routeTag) : null;
   const [tags, setTags] = useState([]);
-  const [selectedTag, setSelectedTag] = useState(routeTag ? decodeURIComponent(routeTag) : null);
   const [tagUrls, setTagUrls] = useState([]);
-
-  const fetchTagUrls = useCallback(
-    async (tag) => {
-      try {
-        const res = await getUrlsByTag(tag);
-        setTagUrls(res?.urls || []);
-      } catch (err) {
-        showToast(err?.message || 'Failed to load links for tag.', 'error');
-      }
-    },
-    [showToast]
-  );
 
   useEffect(() => {
     let mounted = true;
@@ -39,14 +27,21 @@ export default function TagsPage() {
   }, [showToast]);
 
   useEffect(() => {
-    const decoded = routeTag ? decodeURIComponent(routeTag) : null;
-    setSelectedTag(decoded);
-    if (decoded) {
-      fetchTagUrls(decoded);
-    } else {
-      setTagUrls([]);
-    }
-  }, [routeTag, fetchTagUrls]);
+    if (!selectedTag) return;
+    let mounted = true;
+    getUrlsByTag(selectedTag)
+      .then((res) => {
+        if (mounted) setTagUrls(res?.urls || []);
+      })
+      .catch((err) => {
+        if (mounted) showToast(err?.message || 'Failed to load links for tag.', 'error');
+      });
+    return () => {
+      mounted = false;
+    };
+  }, [selectedTag, showToast]);
+
+  const visibleUrls = selectedTag ? tagUrls : [];
 
   const openTag = (tag) => {
     navigate(`/tags/${encodeURIComponent(tag)}`);
@@ -111,8 +106,8 @@ export default function TagsPage() {
             </div>
 
             <div className="space-y-4">
-              {tagUrls.length ? (
-                tagUrls.map((u) => (
+              {visibleUrls.length ? (
+                visibleUrls.map((u) => (
                   <div
                     key={u.id}
                     className="group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all duration-300 hover:border-slate-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.05)]"

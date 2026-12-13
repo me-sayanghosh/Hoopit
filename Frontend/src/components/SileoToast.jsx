@@ -56,11 +56,9 @@ export default function SileoToast({
   const [shouldRender, setShouldRender] = useState(isVisible);
   const posConfig = POSITION_STYLES[position] || POSITION_STYLES['bottom-center'];
 
-  useEffect(() => {
-    if (isVisible) {
-      setShouldRender(true);
-    }
-  }, [isVisible]);
+  if (isVisible && !shouldRender) {
+    setShouldRender(true);
+  }
 
   useEffect(() => {
     if (!toastRef.current) return;

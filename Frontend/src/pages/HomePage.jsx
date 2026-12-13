@@ -4,7 +4,7 @@ import gsap from 'gsap';
 import StickyNote from '../components/HeroStickyNote.jsx';
 import { ClockIcon, QRCard } from '../components/HeroExtras.jsx';
 import BrandLogo from '../components/BrandLogo.jsx';
-import { useToast } from '../context/ToastContext.jsx';
+import { useToast } from '../hooks/useToast.js';
 
 const CheckIcon = () => (
   <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">

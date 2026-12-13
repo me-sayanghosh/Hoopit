@@ -1,8 +1,8 @@
 import { useEffect, useState, useRef } from 'react';
 import { NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { logOutUser } from '../api/user.api.js';
-import { useAuth } from '../context/AuthContext.jsx';
-import { useToast } from '../context/ToastContext.jsx';
+import { useAuth } from '../hooks/useAuth.js';
+import { useToast } from '../hooks/useToast.js';
 import ConfirmModal from './ConfirmModal.jsx';
 import BrandLogo from './BrandLogo.jsx';
 

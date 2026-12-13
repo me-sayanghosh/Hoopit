@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { useAuth } from '../context/AuthContext.jsx';
+import { useAuth } from './useAuth.js';
 
 export function useGoogleAuthFlow({ onGoogleSubmit, onSuccess, errorMessage }) {
   const { setUser } = useAuth();

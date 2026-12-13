@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState } from 'react';
 
 function formatNumber(v) {
   try {
@@ -61,10 +61,6 @@ export default function GrowthBarChart({ series = [], width = 760, height = 220 
   const display = mode === 'week' && series.length > 1 ? groupByCalendarWeek(series) : series;
   const max = Math.max(...display.map((s) => s.value), 1);
 
-  useEffect(() => {
-    if (hover === null) setTooltipStyle((t) => ({ ...t, visible: false }));
-  }, [hover]);
-
   const onEnter = (idx) => {
     if (!ref.current) return;
     setHover(idx);
@@ -122,7 +118,10 @@ export default function GrowthBarChart({ series = [], width = 760, height = 220 
                 rx={6}
                 fill={idx % 2 === 0 ? '#2563eb' : '#60a5fa'}
                 onMouseEnter={() => onEnter(idx)}
-                onMouseLeave={() => setHover(null)}
+                onMouseLeave={() => {
+                  setHover(null);
+                  setTooltipStyle((t) => ({ ...t, visible: false }));
+                }}
                 style={{ cursor: 'pointer' }}
               />
               <text x={barW / 2} y={height - 8} textAnchor="middle" className="fill-slate-500 text-[11px]">

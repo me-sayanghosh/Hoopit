@@ -1,14 +1,15 @@
-import { useEffect, useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import AppShell from '../components/AppShell.jsx';
 import ConfirmModal from '../components/ConfirmModal.jsx';
-import { useAuth } from '../context/AuthContext.jsx';
+import { useAuth } from '../hooks/useAuth.js';
 import { updateUserProfile, deleteUserProfile, logOutUser } from '../api/user.api.js';
 
 export default function ProfilePage() {
   const navigate = useNavigate();
   const { user: profile, loading: authLoading, setUser, clearAuth } = useAuth();
-  const [name, setName] = useState(profile?.name || '');
+  const [draftName, setDraftName] = useState(null);
+  const name = draftName ?? profile?.name ?? '';
   const [updating, setUpdating] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState('');
@@ -17,12 +18,6 @@ export default function ProfilePage() {
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const nameInputRef = useRef(null);
-
-  useEffect(() => {
-    if (profile?.name) {
-      setName(profile.name);
-    }
-  }, [profile?.name]);
 
   const handleUpdate = async (e) => {
     e.preventDefault();
@@ -36,6 +31,7 @@ export default function ProfilePage() {
     try {
       const res = await updateUserProfile(name.trim());
       if (res?.user) setUser(res.user);
+      setDraftName(null);
       setSuccess('Profile updated successfully!');
       setTimeout(() => setSuccess(''), 3000);
     } catch (err) {
@@ -158,7 +154,7 @@ export default function ProfilePage() {
                   ref={nameInputRef}
                   type="text"
                   value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  onChange={(e) => setDraftName(e.target.value)}
                   placeholder="Enter your name"
                   className="w-full rounded-2xl border border-slate-200 bg-white py-3.5 pl-5 pr-12 text-sm font-semibold outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 />

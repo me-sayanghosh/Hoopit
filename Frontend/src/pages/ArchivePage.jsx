@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import AppShell from '../components/AppShell.jsx';
 import ConfirmModal from '../components/ConfirmModal.jsx';
-import { useToast } from '../context/ToastContext.jsx';
+import { useToast } from '../hooks/useToast.js';
 import { getArchivedShortUrls, updateShortUrl, deleteShortUrl } from '../api/shortUrl.api.js';
 
 export default function ArchivePage() {

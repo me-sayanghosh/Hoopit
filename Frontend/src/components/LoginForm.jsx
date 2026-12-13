@@ -4,7 +4,7 @@ import AuthPasswordField from './AuthPasswordField.jsx';
 import AuthSuccessOverlay from './AuthSuccessOverlay.jsx';
 import GoogleAuthButton from './GoogleAuthButton.jsx';
 import { isValidEmail } from '../utils/validation.js';
-import { useAuth } from '../context/AuthContext.jsx';
+import { useAuth } from '../hooks/useAuth.js';
 import { useGoogleAuthFlow } from '../hooks/useGoogleAuthFlow.js';
 
 function LoginForm({ onSubmit, onGoogleSubmit, onSuccess }) {
