@@ -3,6 +3,8 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { getFolders, deleteFolder } from '../api/shortUrl.api.js';
 import AppShell from '../components/AppShell.jsx';
 import ConfirmModal from '../components/ConfirmModal.jsx';
+import DataTable from '../components/DataTable.jsx';
+import EmptyState from '../components/EmptyState.jsx';
 import { useToast } from '../hooks/useToast.js';
 import { formatDate } from '../utils/formatters.js';
 
@@ -20,7 +22,6 @@ export default function FoldersPage() {
   const [deleteVerifyText, setDeleteVerifyText] = useState('');
   const [viewFolder, setViewFolder] = useState(null);
   const [folderSearch, setFolderSearch] = useState('');
-  const [activeMenuId, setActiveMenuId] = useState(null);
 
   useEffect(() => {
     let mounted = true;
@@ -51,6 +52,85 @@ export default function FoldersPage() {
   const startEdit = (folder) => {
     navigate('/folders/new', { state: { folder } });
   };
+
+  const folderColumns = [
+    {
+      key: 'name',
+      header: 'Folder',
+      render: (folder) => (
+        <button
+          type="button"
+          onClick={() => setViewFolder(folder)}
+          className="group inline-flex items-center gap-2 text-left font-medium text-slate-900 transition-colors hover:text-blue-600"
+        >
+          <span className="truncate">{folder.name}</span>
+        </button>
+      ),
+    },
+    {
+      key: 'description',
+      header: 'Description',
+      cellClassName: 'max-w-[320px]',
+      render: (folder) => (
+        <span className="block truncate text-xs text-slate-500">
+          {folder.description || 'No description provided.'}
+        </span>
+      ),
+    },
+    {
+      key: 'links',
+      header: 'Links',
+      align: 'right',
+      render: (folder) => (
+        <span className="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 tabular-nums text-xs font-medium text-slate-700">
+          {folder.shortUrls?.length || 0}
+        </span>
+      ),
+    },
+    {
+      key: 'updatedAt',
+      header: 'Updated',
+      render: (folder) => (
+        <span className="whitespace-nowrap tabular-nums text-xs text-slate-500">
+          {formatDate(folder.updatedAt, 'recently')}
+        </span>
+      ),
+    },
+    {
+      key: 'actions',
+      header: 'Actions',
+      align: 'right',
+      render: (folder) => (
+        <div className="flex items-center justify-end gap-1.5">
+          <button
+            type="button"
+            onClick={() => setViewFolder(folder)}
+            className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900"
+          >
+            View
+          </button>
+          <button
+            type="button"
+            onClick={() => startEdit(folder)}
+            className="rounded-md px-2 py-1 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
+          >
+            Edit
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setDeleteTarget(folder);
+              setDeleteVerifyText('');
+              setShowDeleteModal(true);
+            }}
+            className="rounded-md px-2 py-1 text-xs font-medium text-rose-600 transition-colors hover:bg-rose-50 hover:text-rose-700"
+          >
+            Delete
+          </button>
+        </div>
+      ),
+    },
+  ];
 
   useEffect(() => {
     if (location.state?.folderCreated) {
@@ -134,150 +214,33 @@ export default function FoldersPage() {
           </div>
         ) : null}
 
-        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-2 border-b border-slate-200 pb-3 sm:flex-row sm:items-center">
           <div>
-            <h3 className="text-xl font-extrabold tracking-tight text-slate-900">Your folders</h3>
-            <p className="mt-1 text-sm font-medium text-slate-500">Folders stay synced with the links you picked.</p>
+            <h3 className="text-base font-semibold tracking-tight text-slate-900">All folders</h3>
+            <p className="text-xs text-slate-500">Folders stay synced with the links assigned to them.</p>
           </div>
-          <span className="self-start rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-bold text-blue-600 sm:self-auto">
-            {folders.length} total
+          <span className="self-start tabular-nums text-xs font-medium text-slate-500 sm:self-auto">
+            {folders.length} {folders.length === 1 ? 'folder' : 'folders'}
           </span>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-          {folders.length ? (
-            folders.map((folder) => (
-              <div
-                key={folder.id}
-                className="flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_4px_24px_rgba(0,0,0,0.04)] transition hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] sm:p-6"
+        {folders.length ? (
+          <DataTable columns={folderColumns} rows={folders} rowKey="id" />
+        ) : (
+          <EmptyState
+            title="No folders yet"
+            description="Create a folder to organize and group related short links."
+            action={
+              <button
+                type="button"
+                onClick={() => navigate('/folders/new')}
+                className="rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-700"
               >
-                <div>
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="group min-w-0 flex-1 cursor-pointer" onClick={() => setViewFolder(folder)}>
-                      <div className="flex items-center gap-1.5 truncate text-lg font-bold text-slate-900 transition group-hover:text-blue-600">
-                        <span>{folder.name}</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="h-4 w-4 shrink-0 text-slate-400 opacity-0 transition group-hover:opacity-100">
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                        </svg>
-                      </div>
-                      <div className="mt-1 line-clamp-1 text-sm font-medium text-slate-500">
-                        {folder.description || 'No description provided.'}
-                      </div>
-                    </div>
-                    <div className="relative shrink-0">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setActiveMenuId(activeMenuId === folder.id ? null : folder.id);
-                        }}
-                        className="rounded-full p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
-                        title="Folder actions"
-                      >
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-5 w-5">
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM12.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM18.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
-                        </svg>
-                      </button>
-                      {activeMenuId === folder.id && (
-                        <>
-                          <div className="fixed inset-0 z-10" onClick={() => setActiveMenuId(null)} />
-                          <div className="absolute right-0 z-20 mt-1.5 w-32 rounded-2xl border border-slate-100 bg-white p-1.5 text-left shadow-[0_10px_30px_rgba(0,0,0,0.08)]">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setActiveMenuId(null);
-                                setViewFolder(folder);
-                              }}
-                              className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold text-blue-600 transition hover:bg-blue-50"
-                            >
-                              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-4 w-4">
-                                <path strokeLinecap="round" strokeLinejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.43 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
-                                <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                              </svg>
-                              <span>View</span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setActiveMenuId(null);
-                                startEdit(folder);
-                              }}
-                              className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
-                            >
-                              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-4 w-4">
-                                <path strokeLinecap="round" strokeLinejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.83 20.013a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
-                              </svg>
-                              <span>Edit</span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setActiveMenuId(null);
-                                setDeleteTarget(folder);
-                                setDeleteVerifyText('');
-                                setShowDeleteModal(true);
-                              }}
-                              className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold text-red-600 transition hover:bg-red-50"
-                            >
-                              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-4 w-4">
-                                <path strokeLinecap="round" strokeLinejoin="round" d="m14.74 9-.34 6.6m-4.78 0L9 9m4.77-3.07 1.91.55c.51.15.86.61.86 1.15v.377m-15.318 0 1.353 13.622a2.25 2.25 0 0 0 2.25 2.25h9.081a2.25 2.25 0 0 0 2.25-2.25L18.735 7.697m-15.318 0 .524-5.23c.041-.41.385-.72.793-.72h6.815c.408 0 .752.31.793.72l.524 5.23m-9.25 0h12.5" />
-                              </svg>
-                              <span>Delete</span>
-                            </button>
-                          </div>
-                        </>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    <span className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-[11px] font-bold text-blue-600">
-                      {folder.shortUrls?.length || 0} links
-                    </span>
-                    <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-bold text-slate-500">
-                      Updated {formatDate(folder.updatedAt, 'recently')}
-                    </span>
-                  </div>
-
-                  <div className="scrollbar-thin mt-5 max-h-48 space-y-2.5 overflow-y-auto rounded-xl border border-slate-100/60 bg-slate-50/20 p-1.5 pr-1">
-                    {(folder.shortUrls || []).map((item) => (
-                      <div
-                        key={item.id}
-                        className="flex min-w-0 items-center justify-between gap-3 overflow-hidden rounded-xl border border-slate-100 bg-white px-3 py-2.5 text-sm shadow-xs transition hover:border-slate-300 sm:px-4"
-                      >
-                        <div className="min-w-0 flex-1">
-                          <div className="truncate font-bold text-slate-800">{item.shortUrl}</div>
-                          <div className="mt-0.5 truncate text-xs font-medium text-slate-400">{item.originalUrl}</div>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            navigator.clipboard?.writeText(item.shortUrl).catch(() => {});
-                            showToast('Link copied to clipboard!', 'copy');
-                          }}
-                          className="rounded-full p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
-                          title="Copy short url"
-                        >
-                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-3.5 w-3.5">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 7.5V6.108c0-1.135.845-2.098 1.976-2.192.373-.03.748-.057 1.123-.08M15.75 18H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08M15.75 18.75v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5A3.375 3.375 0 006.375 7.5H5.25m11.9-3.664A2.251 2.251 0 0015 2.25h-1.5a2.251 2.251 0 00-2.15 1.586m5.8 0c.065.21.1.433.1.664v.75h-6V4.5c0-.231.035-.454.1-.664M6.75 7.5H4.875c-.621 0-1.125.504-1.125 1.125v9.375c0 .621.504 1.125 1.125 1.125h9.375c.621 0 1.125-.504 1.125-1.125V18" />
-                          </svg>
-                        </button>
-                      </div>
-                    ))}
-                    {!(folder.shortUrls || []).length ? (
-                      <div className="py-4 text-center text-xs font-semibold text-slate-400">No links assigned yet.</div>
-                    ) : null}
-                  </div>
-                </div>
-              </div>
-            ))
-          ) : (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm font-medium text-slate-500 xl:col-span-2">
-              No folders yet. Click "New folder" to create one and assign any of your saved links to it.
-            </div>
-          )}
-        </div>
+                New Folder
+              </button>
+            }
+          />
+        )}
 
         <ConfirmModal
           open={Boolean(showDeleteModal && deleteTarget)}
