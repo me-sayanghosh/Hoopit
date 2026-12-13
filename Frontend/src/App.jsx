@@ -6,7 +6,6 @@ import ForgotPasswordPage from './pages/ForgotPasswordPage.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
 import AnalyticsPage from './pages/AnalyticsPage.jsx'
 import TryNowPage from './pages/TryNowPage.jsx'
-import CustomersPage from './pages/CustomersPage.jsx'
 import FoldersPage from './pages/FoldersPage.jsx'
 import CreateFolderPage from './pages/CreateFolderPage.jsx'
 import QuickCreateFolderPage from './pages/QuickCreateFolderPage.jsx'
@@ -42,7 +41,6 @@ const App = () => {
         <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
         <Route path="/tags" element={<ProtectedRoute><TagsPage /></ProtectedRoute>} />
         <Route path="/tags/:tag" element={<ProtectedRoute><TagsPage /></ProtectedRoute>} />
-        <Route path="/customers" element={<ProtectedRoute><CustomersPage /></ProtectedRoute>} />
         <Route path="/folders" element={<ProtectedRoute><FoldersPage /></ProtectedRoute>} />
         <Route path="/folders/new" element={<ProtectedRoute><CreateFolderPage /></ProtectedRoute>} />
         <Route path="/folders/quick-new" element={<ProtectedRoute><QuickCreateFolderPage /></ProtectedRoute>} />
