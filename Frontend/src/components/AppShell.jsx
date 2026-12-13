@@ -165,14 +165,14 @@ export default function AppShell({ title, subtitle, children, profile, onLogout,
         </div>
       </div>
 
-      <div className="mt-auto shrink-0 space-y-3 border-t border-slate-100 pt-4">
+      <div className="mt-auto shrink-0 space-y-2 border-t border-slate-200 pt-3">
         <button
           type="button"
           onClick={() => {
             setMobileOpen(false);
             navigate('/profile');
           }}
-          className="group flex w-full items-center gap-3 rounded-2xl border border-slate-100 bg-slate-50/70 px-3 py-2.5 text-left transition hover:bg-slate-100/80 active:scale-[0.98]"
+          className="group flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-slate-100"
         >
           <img
             src={avatarUrl}
@@ -181,17 +181,17 @@ export default function AppShell({ title, subtitle, children, profile, onLogout,
             onError={(event) => {
               event.currentTarget.src = fallbackAvatar;
             }}
-            className="h-9 w-9 shrink-0 rounded-full object-cover shadow-sm ring-2 ring-white"
+            className="h-7 w-7 shrink-0 rounded-full object-cover ring-1 ring-slate-200"
           />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-bold leading-tight text-slate-900 transition group-hover:text-blue-600">
+            <p className="truncate text-[13px] font-medium leading-tight text-slate-900">
               {resolvedProfile?.name || 'User'}
             </p>
-            <p className="mt-0.5 truncate text-[11px] font-medium leading-tight text-slate-400">
+            <p className="mt-0.5 truncate text-[11px] leading-tight text-slate-500">
               {resolvedProfile?.email || ''}
             </p>
           </div>
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-3.5 w-3.5 shrink-0 text-slate-300 transition group-hover:text-blue-400">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.75} stroke="currentColor" className="h-3.5 w-3.5 shrink-0 text-slate-400 transition-colors group-hover:text-slate-600">
             <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
           </svg>
         </button>
