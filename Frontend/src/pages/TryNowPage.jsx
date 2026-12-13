@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import StickyNote from '../components/HeroStickyNote.jsx'
-import { shortenUrl } from '../api/shortUrlapi'
+import { shortenUrl } from '../api/shortUrl.api.js'
 
 function TryNowPage() {
   const [url, setUrl] = useState('')

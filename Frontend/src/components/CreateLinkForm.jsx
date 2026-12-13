@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
-import { shortenUrl, getFolders, generateAiSuggestion, updateShortUrl, createFolder } from '../api/shortUrlapi.js'
+import { shortenUrl, getFolders, generateAiSuggestion, updateShortUrl, createFolder } from '../api/shortUrl.api.js'
 import { getCurrentUser } from '../api/user.api.js'
 import { useNavigate } from 'react-router-dom'
 

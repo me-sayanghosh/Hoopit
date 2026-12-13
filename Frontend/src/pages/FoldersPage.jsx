@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { getCurrentUser } from '../api/user.api.js'
-import { getFolders, deleteFolder } from '../api/shortUrlapi.js'
+import { getFolders, deleteFolder } from '../api/shortUrl.api.js'
 import AppShell from '../components/AppShell.jsx'
 import SileoToast from '../components/SileoToast.jsx'
 

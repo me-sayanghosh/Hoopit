@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import AppShell from '../components/AppShell.jsx'
 import SileoToast from '../components/SileoToast.jsx'
-import { getArchivedShortUrls, updateShortUrl, deleteShortUrl } from '../api/shortUrlapi.js'
+import { getArchivedShortUrls, updateShortUrl, deleteShortUrl } from '../api/shortUrl.api.js'
 
 export default function ArchivePage() {
   const [urls, setUrls] = useState([])

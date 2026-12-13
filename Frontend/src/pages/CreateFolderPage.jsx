@@ -2,7 +2,7 @@ import { useEffect, useState, useRef, useMemo } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import AppShell from '../components/AppShell.jsx'
 import { getCurrentUser } from '../api/user.api.js'
-import { createFolder, getMyShortUrls, updateFolder } from '../api/shortUrlapi.js'
+import { createFolder, getMyShortUrls, updateFolder } from '../api/shortUrl.api.js'
 
 export default function CreateFolderPage() {
   const navigate = useNavigate()

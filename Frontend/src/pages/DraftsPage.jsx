@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import AppShell from '../components/AppShell.jsx'
 import SileoToast from '../components/SileoToast.jsx'
-import { getMyShortUrls, deleteShortUrl } from '../api/shortUrlapi.js'
+import { getMyShortUrls, deleteShortUrl } from '../api/shortUrl.api.js'
 
 function ConfirmModal({ title, children, onCancel, onConfirm, confirmLabel = 'Confirm', danger = false, disabled = false, loading = false }) {
   return (

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import AppShell from '../components/AppShell.jsx'
-import { getTags, getUrlsByTag } from '../api/shortUrlapi.js'
+import { getTags, getUrlsByTag } from '../api/shortUrl.api.js'
 
 export default function TagsPage() {
   const [tags, setTags] = useState([])

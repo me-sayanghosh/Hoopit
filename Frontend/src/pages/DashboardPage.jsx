@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom'
 import { Copy, MousePointerClick, QrCode } from 'lucide-react'
 import AppShell from '../components/AppShell.jsx'
 import SileoToast from '../components/SileoToast.jsx'
-import { getMyShortUrls, updateShortUrl, deleteShortUrl } from '../api/shortUrlapi.js'
+import { getMyShortUrls, updateShortUrl, deleteShortUrl } from '../api/shortUrl.api.js'
 import { getCurrentUser } from '../api/user.api.js'
 
 const formatDate = (value) => {

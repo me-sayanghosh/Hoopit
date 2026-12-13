@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { getMyShortUrlAnalytics, getMyShortUrls, getSingleShortUrlAnalytics } from '../api/shortUrlapi.js'
+import { getMyShortUrlAnalytics, getMyShortUrls, getSingleShortUrlAnalytics } from '../api/shortUrl.api.js'
 import GrowthBarChart from '../components/GrowthBarChart.jsx'
 import ChannelGauge from '../components/ChannelGauge.jsx'
 import GeoMapView from '../components/GeoMapView.jsx'
