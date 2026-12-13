@@ -208,11 +208,11 @@ export default function AppShell({ title, subtitle, children, profile, onLogout,
   );
 
   const desktopSidebar = (
-    <div className="z-10 flex h-full flex-col rounded-3xl border border-slate-200/80 bg-white p-4 shadow-[0_4px_24px_rgba(0,0,0,0.06)]">
-      <div className="flex items-center gap-3 px-2 py-1">
+    <div className="flex h-full flex-col bg-[#fafafa]">
+      <div className="flex items-center gap-3 px-4 py-3">
         <BrandLogo />
       </div>
-      <div className="mt-6 flex min-h-0 flex-1 flex-col">
+      <div className="flex min-h-0 flex-1 flex-col px-3 pb-3 pt-2">
         {sidebarContent}
       </div>
     </div>
@@ -221,7 +221,7 @@ export default function AppShell({ title, subtitle, children, profile, onLogout,
   return (
     <div className="flex h-screen overflow-hidden bg-white font-sans text-slate-900">
       <div className="flex h-full w-full">
-        <aside className="hidden h-full w-72 shrink-0 overflow-hidden lg:block">
+        <aside className="hidden h-full w-60 shrink-0 overflow-hidden border-r border-slate-200 bg-[#fafafa] lg:block">
           {desktopSidebar}
         </aside>
 
