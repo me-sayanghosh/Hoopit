@@ -529,32 +529,27 @@ function AnalyticsPage() {
 
         {/* Map & Lists grids */}
         <div className="grid gap-6 lg:grid-cols-2">
-          {/* Map Geography */}
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
-            <div className="mb-5">
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Geography</p>
-              <h3 className="mt-1.5 text-xl font-bold tracking-tight text-slate-900">Top countries and cities</h3>
-            </div>
-            <div className="grid gap-5">
-              <div className="rounded-2xl overflow-hidden border border-slate-100">
-                <GeoMapView points={analytics.clickMapPoints} />
-              </div>
+          {/* Map Geography & Top Cities */}
+          <div className="space-y-5">
+            <GeoMapView points={analytics.clickMapPoints} />
 
-              <div>
-                <p className="mb-3 text-sm font-bold text-slate-800">Cities</p>
-                {analytics.trafficByCity.length ? (
-                  <div className="grid gap-2">
-                    {analytics.trafficByCity.slice(0, 6).map((item) => (
-                      <div key={item.label} className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/50 px-4 py-2.5">
-                        <span className="text-sm font-semibold text-slate-800">{item.label}</span>
-                        <span className="text-sm font-bold text-slate-700">{item.value}</span>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-sm font-medium text-slate-500">No city data yet.</p>
-                )}
+            <div className="rounded-lg border border-slate-200 bg-white">
+              <div className="border-b border-slate-200 px-4 py-3">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">Geography</p>
+                <h3 className="mt-0.5 text-sm font-semibold text-slate-900">Top cities</h3>
               </div>
+              {analytics.trafficByCity.length ? (
+                <div className="divide-y divide-slate-100">
+                  {analytics.trafficByCity.slice(0, 6).map((item) => (
+                    <div key={item.label} className="flex items-center justify-between px-4 py-2.5">
+                      <span className="text-xs font-medium text-slate-800">{item.label}</span>
+                      <span className="tabular-nums text-xs font-semibold text-slate-700">{item.value}</span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="p-4 text-xs text-slate-500">No city data yet.</p>
+              )}
             </div>
           </div>
 
