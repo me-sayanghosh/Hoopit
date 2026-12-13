@@ -194,27 +194,27 @@ export default function ProfilePage() {
           </form>
         </div>
 
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
-          <h3 className="mb-2 text-base font-extrabold text-slate-900">Session Control</h3>
-          <p className="mb-4 text-xs font-semibold leading-relaxed text-slate-500">
+        <div className="rounded-lg border border-slate-200 bg-white p-5">
+          <h3 className="text-sm font-semibold text-slate-900">Session Control</h3>
+          <p className="mt-1 mb-4 text-xs leading-relaxed text-slate-500">
             Sign out of your active session on this device. You will need to log back in to access your shortened links and folders.
           </p>
 
           <button
             type="button"
             onClick={() => setShowLogoutModal(true)}
-            className="group flex items-center gap-2.5 rounded-full bg-slate-900 px-6 py-2.5 text-sm font-bold text-white shadow-[0_4px_12px_rgba(15,23,42,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-800 hover:shadow-[0_6px_18px_rgba(15,23,42,0.18)] active:scale-[0.97]"
+            className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-slate-800"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="h-4.5 w-4.5 text-slate-300 transition-transform group-hover:translate-x-0.5">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-3.5 w-3.5 text-slate-300">
               <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" />
             </svg>
             Logout
           </button>
         </div>
 
-        <div className="rounded-3xl border border-rose-100 bg-rose-50/20 p-6 shadow-[0_4px_24px_rgba(244,63,94,0.01)]">
-          <h3 className="mb-2 text-base font-extrabold text-rose-700">Danger Zone</h3>
-          <p className="mb-4 text-xs font-semibold leading-relaxed text-slate-500">
+        <div className="rounded-lg border border-rose-200 bg-rose-50/40 p-5">
+          <h3 className="text-sm font-semibold text-rose-700">Danger Zone</h3>
+          <p className="mt-1 mb-4 text-xs leading-relaxed text-slate-600">
             Permanently delete your Hoopit profile and all associated data including shortened links, click analytics, drafts, and folders. This action is irreversible.
           </p>
 
@@ -225,7 +225,7 @@ export default function ProfilePage() {
               setDeleteConfirm('');
               setShowDeleteModal(true);
             }}
-            className="rounded-full bg-rose-600 px-6 py-2.5 text-sm font-bold text-white shadow-[0_2px_10px_rgba(225,29,72,0.25)] transition hover:bg-rose-700"
+            className="rounded-lg bg-rose-600 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-rose-700"
           >
             Delete Account
           </button>
