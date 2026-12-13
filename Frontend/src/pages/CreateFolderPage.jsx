@@ -131,17 +131,17 @@ export default function CreateFolderPage() {
           <div>
             <form
               onSubmit={handleSubmit}
-              className="flex flex-col rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)]"
+              className="flex flex-col rounded-lg border border-slate-200 bg-white p-5"
             >
               {!quickMode && (
-                <div className="mb-5 border-b border-slate-100 pb-3 text-lg font-bold text-slate-900">
+                <div className="mb-4 border-b border-slate-200 pb-3 text-sm font-semibold text-slate-900">
                   {editingFolder ? 'Update Folder Details' : 'New Folder'}
                 </div>
               )}
 
               <div className="space-y-4">
                 <div>
-                  <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <label className="mb-1.5 block text-xs font-medium text-slate-700">
                     Folder Name
                   </label>
                   <input
@@ -149,8 +149,8 @@ export default function CreateFolderPage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Marketing, Social, Launch"
-                    className={`w-full rounded-full border px-5 py-3 text-sm font-semibold outline-none transition focus:ring-2 focus:ring-blue-100 ${
-                      error ? 'border-rose-500 focus:border-rose-500' : 'border-slate-200 bg-white focus:border-blue-500'
+                    className={`w-full rounded-lg border px-3.5 py-2 text-sm text-slate-900 outline-none transition-colors ${
+                      error ? 'border-rose-500 focus:border-rose-500' : 'border-slate-200 bg-white focus:border-slate-400'
                     }`}
                   />
                 </div>
@@ -158,7 +158,7 @@ export default function CreateFolderPage() {
                 {!quickMode && (
                   <>
                     <div>
-                      <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-500">
+                      <label className="mb-1.5 block text-xs font-medium text-slate-700">
                         Description
                       </label>
                       <textarea
@@ -166,27 +166,27 @@ export default function CreateFolderPage() {
                         onChange={(e) => setDescription(e.target.value)}
                         rows={3}
                         placeholder="What lives in this folder?"
-                        className="w-full rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                        className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none transition-colors focus:border-slate-400"
                       />
                     </div>
 
-                    <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50/50 p-4">
-                      <div className="text-xs font-bold uppercase tracking-wider text-slate-400">Selected Links</div>
-                      <div className="mt-1 text-sm font-bold text-blue-600">{selectedIds.length} selected</div>
-                      <div className="mt-3.5 max-h-48 space-y-2 overflow-y-auto pr-1">
+                    <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50/70 p-3.5">
+                      <div className="text-[11px] font-medium uppercase tracking-wider text-slate-400">Selected Links</div>
+                      <div className="mt-1 tabular-nums text-xs font-semibold text-blue-600">{selectedIds.length} selected</div>
+                      <div className="scrollbar-thin mt-3 max-h-48 divide-y divide-slate-200/70 overflow-y-auto rounded-md border border-slate-200 bg-white">
                         {urls
                           .filter((u) => selectedIds.includes(u.id))
                           .slice(0, 6)
                           .map((u) => (
                             <div
                               key={u.id}
-                              className="truncate rounded-lg border border-slate-100 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm"
+                              className="truncate px-3 py-2 text-xs font-medium text-slate-700"
                             >
-                              {u.shortUrl} <span className="font-medium text-slate-400">— {u.originalUrl}</span>
+                              {u.shortUrl.replace(/^https?:\/\//, '')} <span className="font-normal text-slate-400">— {u.originalUrl}</span>
                             </div>
                           ))}
                         {selectedIds.length > 6 ? (
-                          <div className="px-1 text-[10px] font-bold text-slate-400">+ {selectedIds.length - 6} more links</div>
+                          <div className="px-3 py-1.5 text-[11px] font-medium text-slate-400">+ {selectedIds.length - 6} more links</div>
                         ) : null}
                       </div>
                     </div>
@@ -194,24 +194,24 @@ export default function CreateFolderPage() {
                 )}
 
                 {error ? (
-                  <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+                  <div className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700">
                     {error}
                   </div>
                 ) : null}
               </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-5">
+              <div className="mt-5 flex items-center justify-between border-t border-slate-200 pt-4">
                 <button
                   type="button"
                   onClick={handleCancel}
-                  className="rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:bg-slate-50"
+                  className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
                 >
                   Cancel
                 </button>
                 <button
                   disabled={saving || (quickMode && !name.trim())}
                   type="submit"
-                  className="rounded-full bg-blue-600 px-6 py-2.5 text-sm font-bold text-white shadow-[0_4px_20px_rgba(37,99,235,0.3)] transition hover:bg-blue-700 disabled:pointer-events-none disabled:opacity-50"
+                  className="rounded-lg bg-blue-600 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-700 disabled:pointer-events-none disabled:opacity-50"
                 >
                   {saving ? 'Saving…' : editingFolder ? 'Update Folder' : 'Create Folder'}
                 </button>
