@@ -4,21 +4,8 @@ import { getMyShortUrlAnalytics, getMyShortUrls, getSingleShortUrlAnalytics } fr
 import GrowthBarChart from '../components/GrowthBarChart.jsx'
 import ChannelGauge from '../components/ChannelGauge.jsx'
 import GeoMapView from '../components/GeoMapView.jsx'
-import { getCurrentUser } from '../api/user.api.js'
 import AppShell from '../components/AppShell.jsx'
-
-
-const formatDate = (value) => {
-  if (!value) {
-    return 'Just now'
-  }
-
-  return new Intl.DateTimeFormat('en', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  }).format(new Date(value))
-}
+import { formatDate } from '../utils/formatters.js'
 
 const chartPalette = ['#2563eb', '#10B981', '#6366F1', '#8B5CF6', '#EC4899', '#F59E0B']
 const devicePalette = {
@@ -134,7 +121,6 @@ const buildGrowthLinePath = (series, width, height, padding) => {
 function AnalyticsPage() {
   const navigate = useNavigate()
   const { shortUrl } = useParams()
-  const [profile, setProfile] = useState(null)
   const [urls, setUrls] = useState([])
   const [analytics, setAnalytics] = useState({
     totalUrls: 0,
@@ -160,13 +146,11 @@ function AnalyticsPage() {
       setPageError('')
 
       try {
-        const [profileRes, urlsResponse, analyticsResponse] = await Promise.all([
-          getCurrentUser(),
+        const [urlsResponse, analyticsResponse] = await Promise.all([
           getMyShortUrls(),
           shortUrl ? getSingleShortUrlAnalytics(shortUrl) : getMyShortUrlAnalytics(),
         ])
 
-        setProfile(profileRes?.user || null)
         setUrls(urlsResponse?.urls || [])
         setAnalytics({
           totalUrls: analyticsResponse?.totalUrls || 0,
@@ -279,11 +263,35 @@ function AnalyticsPage() {
     )
   }
 
+  if (shortUrl && pageError) {
+    return (
+      <AppShell
+        title={`Analytics for /${shortUrl}`}
+        subtitle="Overview of your link and click activity."
+        rightSlot={(
+          <button onClick={() => navigate('/analytics')} className="rounded-full border border-slate-200 bg-white hover:bg-slate-50 px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition">
+            &larr; Back to All Analytics
+          </button>
+        )}
+      >
+        <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center">
+          <p className="text-sm font-semibold text-red-700">{pageError}</p>
+          <button
+            type="button"
+            onClick={() => navigate('/analytics')}
+            className="mt-4 rounded-full bg-slate-900 px-5 py-2 text-xs font-bold text-white hover:bg-black transition"
+          >
+            View All Analytics
+          </button>
+        </div>
+      </AppShell>
+    )
+  }
+
   return (
     <AppShell
       title={shortUrl ? `Analytics for /${shortUrl}` : 'Analytics'}
       subtitle="Overview of your links and click activity."
-      profile={profile}
       rightSlot={shortUrl ? (
         <button onClick={() => navigate('/analytics')} className="rounded-full border border-slate-200 bg-white hover:bg-slate-50 px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition">
           &larr; Back to All Analytics
@@ -314,7 +322,12 @@ function AnalyticsPage() {
               </div>
               <div className="overflow-hidden rounded-2xl border border-slate-100 bg-slate-50/50 p-4">
               {analytics.trafficByCountry && analytics.trafficByCountry.length ? (
-                <ChannelGauge data={analytics.trafficByCountry.slice(0,4).map((d)=>({label:d.label,value:d.value}))} />
+                <ChannelGauge
+                  data={analytics.trafficByCountry.slice(0, 4).map((d) => ({ label: d.label, value: d.value }))}
+                  title="Top Countries"
+                  subtitle="Clicks across top visitor regions"
+                  metricLabel="top region"
+                />
               ) : (
                 <div className="flex h-full items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50/50 p-6">
                   <p className="text-sm font-medium text-slate-500">No country traffic data yet. Data will appear after users click your short links.</p>
