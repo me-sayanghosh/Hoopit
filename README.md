@@ -41,3 +41,18 @@ Hoopit pairs a **Node.js + Express 5 + MongoDB** backend with a **React 19 + Vit
 | **Auth & PWA** | `scrypt` password hashing, Google OAuth 2.0, 6-digit SMTP email password reset, HTTP-only JWT cookies + `Bearer` fallback, and installable PWA manifest + service worker |
 
 ---
+
+## Core Features
+
+### URL Lifecycle & Link Creation
+- **Instant & Authenticated Creation**: Anonymous visitors can shorten links on `/try-now`, while signed-in users get custom aliases (`3–40` alphanumeric/hyphen/underscore characters), metadata (`title`, `description`, `comments`), tags, folders, and QR previews.
+- **Keyboard Shortcut & Auto-Draft**: Pressing `C` anywhere in the dashboard jumps to `/create`. Leaving `/create` with an entered destination URL automatically persists a draft to your account via `isDraft: true` and notifies you via toast.
+- **Edit, Duplicate, Archive & Delete**: Edit metadata or resume drafts later from `/drafts`, soft-archive links to `/archived` with undoable permanent deletion, or duplicate an existing link's configuration.
+
+### Folders & Tags Organization
+- **Synchronized Folders**: Create, rename, and delete folders on `/folders` and `/folders/new` (including quick folder creation directly from the link creation form without losing form state). `Folder.shortUrls` and `ShortUrl.folder` stay synchronized on create, update, move, transfer, and delete.
+- **Tag Filtering**: Aggregate link counts per tag (`GET /api/create/tags`) and filter links by tag directly via `/tags` or `/tags/:tag`.
+
+### QR Codes & Multi-Channel Sharing
+- **Pre-generated QR Codes**: Every created link generates a `qrcode` data URL before saving so QR modals render immediately without third-party QR image dependencies.
+- **Share Modal**: One-click clipboard copy, native Web Share API integration where supported, and direct share targets for WhatsApp, X, Facebook, LinkedIn, and email.
