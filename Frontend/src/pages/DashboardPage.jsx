@@ -1006,7 +1006,7 @@ export default function DashboardPage() {
     >
       <div className="space-y-6">
         {pageError ? (
-          <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
             {pageError}
           </div>
         ) : null}
@@ -1090,57 +1090,68 @@ export default function DashboardPage() {
         ) : null}
 
         {activeTab === 'links' ? (
-        <div className={filteredUrls.length ? 'pb-16' : ''}>
-          {filteredUrls.length ? (
-            <DataTable columns={linkColumns} rows={paginatedUrls} rowKey="id" density={rowDensity} />
+          filteredUrls.length ? (
+            <DataTable
+              columns={linkColumns}
+              rows={paginatedUrls}
+              rowKey="id"
+              density={rowDensity}
+              footer={
+                totalPages > 1 ? (
+                  <div className="flex items-center justify-between text-xs font-medium text-slate-600">
+                    <button
+                      type="button"
+                      disabled={currentPage === 1}
+                      onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
+                      className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:pointer-events-none disabled:opacity-50"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-3.5 w-3.5">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                      </svg>
+                      Previous
+                    </button>
+
+                    <span className="tabular-nums text-xs text-slate-500">
+                      Page <span className="font-medium text-slate-900">{currentPage}</span> of{' '}
+                      <span className="font-medium text-slate-900">{totalPages}</span>
+                    </span>
+
+                    <button
+                      type="button"
+                      disabled={currentPage === totalPages}
+                      onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
+                      className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:pointer-events-none disabled:opacity-50"
+                    >
+                      Next
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-3.5 w-3.5">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                      </svg>
+                    </button>
+                  </div>
+                ) : null
+              }
+            />
           ) : (
-            <div className="rounded-2xl border-2 border-dashed border-slate-300 bg-white px-6 py-16 text-center shadow-sm">
-              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-slate-50 text-slate-400">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="h-7 w-7">
+            <EmptyState
+              icon={
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="h-5 w-5">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
                 </svg>
-              </div>
-              <p className="text-xl font-bold text-slate-900">No links found</p>
-              <p className="mt-2 text-sm font-medium text-slate-500">Create your first short link to populate this view.</p>
-              <button type="button" onClick={() => navigate('/create')} className="mt-5 rounded-full bg-[#2563EB] px-6 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-[#1d4ed8] hover:shadow-lg">
-                Create link
-              </button>
-            </div>
-          )}
-        </div>
+              }
+              title="No links found"
+              description="Create your first short link or adjust your search filter."
+              action={
+                <button
+                  type="button"
+                  onClick={() => navigate('/create')}
+                  className="rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-700"
+                >
+                  Create link
+                </button>
+              }
+            />
+          )
         ) : null}
-
-        {activeTab === 'links' && totalPages > 1 && (
-          <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-600 shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
-            <button
-              type="button"
-              disabled={currentPage === 1}
-              onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
-              className="flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-600 shadow-sm transition hover:bg-slate-50 active:scale-95 disabled:pointer-events-none disabled:opacity-50"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-3.5 w-3.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
-              </svg>
-              Previous
-            </button>
-
-            <span className="text-xs font-bold text-slate-500">
-              Page <span className="text-slate-800">{currentPage}</span> of <span className="text-slate-800">{totalPages}</span>
-            </span>
-
-            <button
-              type="button"
-              disabled={currentPage === totalPages}
-              onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
-              className="flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-600 shadow-sm transition hover:bg-slate-50 active:scale-95 disabled:pointer-events-none disabled:opacity-50"
-            >
-              Next
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-3.5 w-3.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-              </svg>
-            </button>
-          </div>
-        )}
       </div>
 
       {showNewLinkModal ? <NewLinkModal urlData={newLinkData} onClose={() => setShowNewLinkModal(false)} /> : null}
