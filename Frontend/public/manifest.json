@@ -4,8 +4,8 @@
   "description": "HoopIt - Your smart link management tool",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1c1c2e",
-  "theme_color": "#1c1c2e",
+  "background_color": "#ffffff",
+  "theme_color": "#0f172a",
   "orientation": "portrait",
   "icons": [
     {
