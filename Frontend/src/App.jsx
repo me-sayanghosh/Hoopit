@@ -15,15 +15,17 @@ import TagsPage from './pages/TagsPage.jsx'
 import DraftsPage from './pages/DraftsPage.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
+import { AuthProvider } from './context/AuthContext.jsx'
 
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import ScrollToTop from './components/ScrollToTop.jsx'
 
 const App = () => {
   return (
-    <BrowserRouter>
-      <ScrollToTop />
-      <Routes>
+    <AuthProvider>
+      <BrowserRouter>
+        <ScrollToTop />
+        <Routes>
         {/* ── Public routes ─────────────────────────────────────── */}
         <Route path="/" element={<HomePage />} />
         <Route path="/try-now" element={<TryNowPage />} />
