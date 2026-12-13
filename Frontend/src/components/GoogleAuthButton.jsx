@@ -53,18 +53,19 @@ function GoogleAuthButton({
         setIsHovered(false);
         setIsPressed(false);
       }}
-      className="relative block w-full"
+      className="relative block w-full overflow-hidden rounded-lg"
       style={{
         cursor: disabled ? 'not-allowed' : 'pointer',
-        transition: 'transform 100ms cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 100ms ease',
-        transform: isPressed ? 'scale(0.96)' : isHovered ? 'scale(1.015)' : 'scale(1)',
-        filter: isPressed ? 'brightness(0.95)' : 'none',
       }}
     >
       <div
         className="google-custom-btn pointer-events-none select-none"
         aria-hidden="true"
-        style={{ opacity: disabled ? 0.55 : 1 }}
+        style={{
+          opacity: disabled ? 0.55 : 1,
+          backgroundColor: isPressed ? '#f1f5f9' : isHovered ? '#f8fafc' : '#ffffff',
+          borderColor: isHovered ? '#cbd5e1' : '#e2e8f0',
+        }}
       >
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="20" height="20" aria-hidden="true" className="shrink-0">
           <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
