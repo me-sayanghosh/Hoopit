@@ -185,3 +185,40 @@ All route views are lazy-loaded via `React.lazy` in `Frontend/src/App.jsx`, and 
 | `/profile` | Protected | `ProfilePage` | Update display name, log out, or permanently delete account |
 
 ---
+
+## Getting Started
+
+### Prerequisites
+
+- **Node.js** `20+` (built-in `node --test` and native `crypto.scryptSync` support; verified on `v24.19.0`)
+- **npm** `10+`
+- **MongoDB** (local instance or MongoDB Atlas connection string)
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/me-sayanghosh/Hoopit
+cd Hoopit
+```
+
+### 2. Install and start the backend
+
+```bash
+cd Backend
+cp .env.example .env
+npm ci
+npm run dev
+```
+
+The API server listens on `http://localhost:3000` (or `PORT` from `Backend/.env`). Verify with `GET http://localhost:3000/health`.
+
+### 3. Install and start the frontend
+
+```bash
+cd ../Frontend
+cp .env.example .env
+npm ci
+npm run dev
+```
+
+Open `http://localhost:5173` in your browser.
