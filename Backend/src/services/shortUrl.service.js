@@ -1,5 +1,5 @@
 import { generateNanoid } from "../utils/helper.js";
-import { saveShortUrl, getCustomShortUrl, getShortUrlByOriginalUrl, getShortUrlsByUserId, getDraftShortUrlsByUserId } from "../dao/shortUrl.js";
+import { saveShortUrl, getCustomShortUrl, getShortUrlsByUserId, getDraftShortUrlsByUserId } from "../dao/shortUrl.js";
 import { toDataURL } from 'qrcode';
 import { AppError } from "../utils/httpError.js";
 

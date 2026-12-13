@@ -24,10 +24,12 @@ const getVisitorId = (req, res) => {
     const existing = req.cookies?.[VISITOR_COOKIE];
     if (existing) return existing;
 
+    const isProduction = process.env.NODE_ENV === 'production';
     const visitorId = randomUUID();
     res.cookie(VISITOR_COOKIE, visitorId, {
         httpOnly: true,
-        sameSite: 'lax',
+        secure: isProduction,
+        sameSite: isProduction ? 'none' : 'lax',
         maxAge: 1000 * 60 * 60 * 24 * 365,
     });
 
@@ -94,7 +96,6 @@ const getLocation = async (req, ip) => {
             if (extResponse.ok) {
                 const extData = await extResponse.json();
                 if (extData.status === 'success') {
-                    console.log(`[geo] Local IP detected → resolved via external IP: ${extData.city}, ${extData.regionName}, ${extData.country}`);
                     return {
                         country: extData.country || 'Unknown',
                         region: extData.regionName || 'Unknown',
@@ -104,8 +105,8 @@ const getLocation = async (req, ip) => {
                     };
                 }
             }
-        } catch (extErr) {
-            console.error('[geo] External IP lookup failed for local IP:', extErr.message || extErr);
+        } catch {
+            // Fall through to Unknown
         }
 
         // If external lookup also fails, return Unknown instead of fake data
@@ -138,8 +139,8 @@ const getLocation = async (req, ip) => {
                 };
             }
         }
-    } catch (error) {
-        console.error('ip-api lookup failed:', error);
+    } catch {
+        // Fall back to geoip-lite
     }
 
     // Fallback: geoip for non-localhost IPs
@@ -184,38 +185,23 @@ const getDeviceInfo = (req) => {
 
 
 export const saveShortUrl = async (opts = {}) => {
-    const { originalUrl, shortUrl, userId, alias, domain, tags, comments, title, description, folder, conversionTracking, qrCodeUrl, isDraft } = opts;
-    try {
-        const newUrl = new urlSchema({
-            originalUrl,
-            shortUrl,
-            alias: alias || '',
-            domain: domain || '',
-            tags: Array.isArray(tags) ? tags : (tags ? String(tags).split(',').map(s => s.trim()).filter(Boolean) : []),
-            comments: comments || '',
-            title: title || '',
-            description: description || '',
-            folder: folder || '',
-            conversionTracking: !!conversionTracking,
-            qrCodeUrl: qrCodeUrl || '',
-            isDraft: !!isDraft
-        });
+    const { originalUrl, shortUrl, userId, alias, tags, comments, title, description, folder, qrCodeUrl, isDraft } = opts;
+    const newUrl = new urlSchema({
+        originalUrl,
+        shortUrl,
+        alias: alias || '',
+        tags: Array.isArray(tags) ? tags : [],
+        comments: comments || '',
+        title: title || '',
+        description: description || '',
+        folder: folder || '',
+        qrCodeUrl: qrCodeUrl || '',
+        isDraft: !!isDraft,
+        ...(userId ? { user: userId } : {}),
+    });
 
-        if (userId) {
-            newUrl.user = userId;
-        }
-
-        const saved = await newUrl.save();
-        return saved;
-    }
-    catch (err) {
-        if (err.code === 11000) {
-            throw new AppError('Short URL already exists. Please try again.', 409);
-        }
-
-        throw new AppError(err.message || 'Failed to save short URL.', 500);
-    }
-}
+    return newUrl.save();
+};
 
 
 
@@ -272,126 +258,73 @@ export const recordShortUrlClick = async (shortUrl, req, res) => {
     }
 }
 
-export const getCustomShortUrl = async (shortUrl) => {
-    try {
-        return await urlSchema.findOne({ shortUrl });
-    }
-    catch (err) {
-        throw new AppError(err.message || 'Failed to fetch custom short URL.', 500);
-    }
-}
+export const getCustomShortUrl = async (shortUrl) => urlSchema.findOne({ shortUrl });
 
-export const getShortUrlByOriginalUrl = async (originalUrl) => {
-    try {
-        return await urlSchema.findOne({ originalUrl });
-    }
-    catch (err) {
-        throw new AppError(err.message || 'Failed to fetch URL.', 500);
-    }
-}
+export const getShortUrlsByUserId = async (userId) =>
+    urlSchema
+        .find({ user: userId, isDraft: { $ne: true }, archived: { $ne: true } })
+        .sort({ createdAt: -1 });
 
-export const getShortUrlsByUserId = async (userId) => {
-    try {
-        return await urlSchema
-            .find({ user: userId, isDraft: { $ne: true }, archived: { $ne: true } })
-            .sort({ createdAt: -1 });
-    }
-    catch (err) {
-        throw new AppError(err.message || 'Failed to fetch user URLs.', 500);
-    }
-}
+export const getDraftShortUrlsByUserId = async (userId) =>
+    urlSchema
+        .find({ user: userId, isDraft: true })
+        .sort({ createdAt: -1 });
 
-export const getDraftShortUrlsByUserId = async (userId) => {
-    try {
-        return await urlSchema
-            .find({ user: userId, isDraft: true })
-            .sort({ createdAt: -1 });
-    }
-    catch (err) {
-        throw new AppError(err.message || 'Failed to fetch user drafts.', 500);
-    }
-}
-
-export const getArchivedShortUrlsByUserId = async (userId) => {
-    try {
-        return await urlSchema
-            .find({ user: userId, archived: true, isDraft: { $ne: true } })
-            .sort({ createdAt: -1 });
-    } catch (err) {
-        throw new AppError(err.message || 'Failed to fetch archived URLs.', 500);
-    }
-}
+export const getArchivedShortUrlsByUserId = async (userId) =>
+    urlSchema
+        .find({ user: userId, archived: true, isDraft: { $ne: true } })
+        .sort({ createdAt: -1 });
 
 export const getTagsForUser = async (userId) => {
-    try {
-        // unwind tags and count occurrences
-        const rows = await urlSchema.aggregate([
-            { $match: { user: userId, isDraft: { $ne: true }, archived: { $ne: true } } },
-            { $unwind: { path: '$tags', preserveNullAndEmptyArrays: false } },
-            { $group: { _id: '$tags', count: { $sum: 1 } } },
-            { $sort: { count: -1, _id: 1 } }
-        ]);
+    const rows = await urlSchema.aggregate([
+        { $match: { user: userId, isDraft: { $ne: true }, archived: { $ne: true } } },
+        { $unwind: { path: '$tags', preserveNullAndEmptyArrays: false } },
+        { $group: { _id: '$tags', count: { $sum: 1 } } },
+        { $sort: { count: -1, _id: 1 } },
+    ]);
 
-        return rows.map(r => ({ tag: r._id, count: r.count }));
-    } catch (err) {
-        throw new AppError(err.message || 'Failed to fetch tags.', 500);
-    }
-}
+    return rows.map((r) => ({ tag: r._id, count: r.count }));
+};
 
-export const getUrlsByTagForUser = async (userId, tag) => {
-    try {
-        return await urlSchema.find({ user: userId, tags: tag, isDraft: { $ne: true }, archived: { $ne: true } }).sort({ createdAt: -1 });
-    } catch (err) {
-        throw new AppError(err.message || 'Failed to fetch URLs for tag.', 500);
-    }
-}
+export const getUrlsByTagForUser = async (userId, tag) =>
+    urlSchema
+        .find({ user: userId, tags: tag, isDraft: { $ne: true }, archived: { $ne: true } })
+        .sort({ createdAt: -1 });
 
 export const updateShortUrlById = async (id, userId, updates = {}) => {
-    try {
-        const query = { _id: id };
-        if (userId) query.user = userId;
+    const query = { _id: id };
+    if (userId) query.user = userId;
 
-        const allowed = ['originalUrl', 'alias', 'title', 'description', 'folder', 'tags', 'comments', 'conversionTracking', 'qrCodeUrl', 'archived', 'isDraft'];
-        const set = {};
-        allowed.forEach((k) => {
-            if (Object.prototype.hasOwnProperty.call(updates, k)) set[k] = updates[k];
-        });
+    const allowed = ['originalUrl', 'alias', 'title', 'description', 'folder', 'tags', 'comments', 'qrCodeUrl', 'archived', 'isDraft'];
+    const set = {};
+    allowed.forEach((k) => {
+        if (Object.prototype.hasOwnProperty.call(updates, k)) set[k] = updates[k];
+    });
 
-        if (Object.keys(set).length === 0) {
-            throw new AppError('No valid fields to update', 400);
-        }
-
-        const updated = await urlSchema.findOneAndUpdate(query, { $set: set }, { returnDocument: 'after' });
-        if (!updated) throw new AppError('URL not found or not owned by user', 404);
-        return updated;
-    } catch (err) {
-        if (err instanceof AppError) throw err;
-        throw new AppError(err.message || 'Failed to update URL', 500);
+    if (Object.keys(set).length === 0) {
+        throw new AppError('No valid fields to update', 400);
     }
-}
+
+    const updated = await urlSchema.findOneAndUpdate(query, { $set: set }, { returnDocument: 'after' });
+    if (!updated) throw new AppError('URL not found or not owned by user', 404);
+    return updated;
+};
 
 export const deleteShortUrlById = async (id, userId) => {
-    try {
-        const query = { _id: id };
-        if (userId) query.user = userId;
+    const query = { _id: id };
+    if (userId) query.user = userId;
 
-        const removed = await urlSchema.findOneAndDelete(query);
-        if (!removed) throw new AppError('URL not found or not owned by user', 404);
-        return removed;
-    } catch (err) {
-        if (err instanceof AppError) throw err;
-        throw new AppError(err.message || 'Failed to delete URL', 500);
-    }
-}
+    const removed = await urlSchema.findOneAndDelete(query);
+    if (!removed) throw new AppError('URL not found or not owned by user', 404);
+    return removed;
+};
 
 export const transferShortUrlToUserId = async (id, userId, targetUserId) => {
-    try {
-        const query = { _id: id, user: userId };
-        const updated = await urlSchema.findOneAndUpdate(query, { $set: { user: targetUserId } }, { returnDocument: 'after' });
-        if (!updated) throw new AppError('URL not found or not owned by user', 404);
-        return updated;
-    } catch (err) {
-        if (err instanceof AppError) throw err;
-        throw new AppError(err.message || 'Failed to transfer URL', 500);
-    }
-}
+    const updated = await urlSchema.findOneAndUpdate(
+        { _id: id, user: userId },
+        { $set: { user: targetUserId } },
+        { returnDocument: 'after' }
+    );
+    if (!updated) throw new AppError('URL not found or not owned by user', 404);
+    return updated;
+};
