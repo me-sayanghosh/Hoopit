@@ -77,20 +77,24 @@ export default function GrowthBarChart({ series = [], width = 760, height = 220 
 
   return (
     <div className="relative" ref={ref} style={{ width: '100%', maxWidth: width }}>
-      <div className="mb-2 flex items-center justify-between">
-        <div className="text-sm font-semibold text-slate-700">Activity</div>
-        <div className="inline-flex gap-2 rounded-md bg-white p-1 shadow-sm">
+      <div className="mb-3 flex items-center justify-between">
+        <div className="text-xs font-medium uppercase tracking-wider text-slate-400">Activity</div>
+        <div className="inline-flex gap-0.5 rounded-md border border-slate-200 bg-slate-50 p-0.5">
           <button
             type="button"
             onClick={() => setMode('day')}
-            className={`px-2 py-1 text-xs ${mode === 'day' ? 'rounded bg-slate-900 text-white' : 'text-slate-600'}`}
+            className={`rounded px-2.5 py-1 text-xs font-medium transition-colors ${
+              mode === 'day' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-900'
+            }`}
           >
             Day
           </button>
           <button
             type="button"
             onClick={() => setMode('week')}
-            className={`px-2 py-1 text-xs ${mode === 'week' ? 'rounded bg-slate-900 text-white' : 'text-slate-600'}`}
+            className={`rounded px-2.5 py-1 text-xs font-medium transition-colors ${
+              mode === 'week' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-900'
+            }`}
           >
             Week
           </button>
@@ -100,7 +104,7 @@ export default function GrowthBarChart({ series = [], width = 760, height = 220 
       <svg viewBox={`0 0 ${width} ${height}`} className="w-full">
         {[0.25, 0.5, 0.75, 1].map((r) => {
           const y = padding.top + usableHeight * (1 - r);
-          return <line key={r} x1={padding.left} x2={width - padding.right} y1={y} y2={y} stroke="#e6eef8" strokeDasharray="4 6" />;
+          return <line key={r} x1={padding.left} x2={width - padding.right} y1={y} y2={y} stroke="#e2e8f0" strokeDasharray="3 5" />;
         })}
 
         {display.map((item, idx) => {
@@ -115,8 +119,8 @@ export default function GrowthBarChart({ series = [], width = 760, height = 220 
                 y={y}
                 width={barW}
                 height={h}
-                rx={6}
-                fill={idx % 2 === 0 ? '#2563eb' : '#60a5fa'}
+                rx={3}
+                fill={hover === idx ? '#1d4ed8' : idx % 2 === 0 ? '#2563eb' : '#60a5fa'}
                 onMouseEnter={() => onEnter(idx)}
                 onMouseLeave={() => {
                   setHover(null);
@@ -124,7 +128,7 @@ export default function GrowthBarChart({ series = [], width = 760, height = 220 
                 }}
                 style={{ cursor: 'pointer' }}
               />
-              <text x={barW / 2} y={height - 8} textAnchor="middle" className="fill-slate-500 text-[11px]">
+              <text x={barW / 2} y={height - 8} textAnchor="middle" className="fill-slate-400 text-[11px]">
                 {item.label}
               </text>
             </g>
@@ -134,9 +138,9 @@ export default function GrowthBarChart({ series = [], width = 760, height = 220 
 
       {tooltipStyle.visible && hover != null && display[hover] ? (
         <div style={{ position: 'fixed', left: tooltipStyle.left, top: tooltipStyle.top, zIndex: 60 }}>
-          <div className="rounded-md bg-[#0f172a] px-3 py-2 text-sm text-white shadow-lg">
-            <div className="text-xs text-slate-200">{display[hover].label}</div>
-            <div className="font-semibold">{formatNumber(display[hover].value)}</div>
+          <div className="rounded-md bg-slate-900 px-2.5 py-1.5 text-xs text-white shadow-md">
+            <div className="text-[11px] text-slate-300">{display[hover].label}</div>
+            <div className="tabular-nums font-semibold">{formatNumber(display[hover].value)}</div>
           </div>
         </div>
       ) : null}
