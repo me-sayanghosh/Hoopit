@@ -517,9 +517,39 @@ export default function DashboardPage() {
     {
       key: 'organization',
       header: 'Folder / Tags',
-      render: (item) => (
-        <span className="text-xs text-slate-500">{item.folder || '—'}</span>
-      ),
+      render: (item) => {
+        const tagList = item.tags
+          ? item.tags
+              .split(',')
+              .map((tag) => tag.trim())
+              .filter(Boolean)
+          : [];
+
+        if (!item.folder && !tagList.length) {
+          return <span className="text-xs text-slate-400">—</span>;
+        }
+
+        return (
+          <div className="flex flex-wrap items-center gap-1.5">
+            {item.folder ? (
+              <span className="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+                {item.folder}
+              </span>
+            ) : null}
+            {tagList.slice(0, 2).map((tag) => (
+              <span
+                key={tag}
+                className="inline-flex items-center rounded-md border border-slate-200 bg-white px-1.5 py-0.5 text-[11px] font-medium text-slate-600"
+              >
+                #{tag}
+              </span>
+            ))}
+            {tagList.length > 2 ? (
+              <span className="text-[11px] font-medium text-slate-400">+{tagList.length - 2}</span>
+            ) : null}
+          </div>
+        );
+      },
     },
     {
       key: 'clicks',
