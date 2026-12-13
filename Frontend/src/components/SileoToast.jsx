@@ -112,7 +112,7 @@ export default function SileoToast({
     <div
       ref={toastRef}
       style={positionStyle}
-      className="w-[calc(100%-2rem)] sm:w-auto max-w-[420px] sm:max-w-xl flex items-center gap-3 sm:gap-4.5 rounded-full border border-slate-200/80 bg-white/95 px-4 py-3 sm:px-5.5 sm:py-4 shadow-[0_16px_48px_rgba(15,23,42,0.18)] backdrop-blur-md"
+      className="flex w-[calc(100%-2rem)] max-w-[420px] items-center gap-3 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 shadow-md sm:w-auto sm:max-w-xl"
     >
       <div className={`flex h-7.5 w-7.5 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full ${variant.bg} shadow-sm`}>
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="h-4.5 w-4.5 text-white">
