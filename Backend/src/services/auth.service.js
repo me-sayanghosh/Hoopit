@@ -1,68 +1,85 @@
-import { createUser, findUserByEmail } from '../dao/user.dao.js';
+import crypto from 'node:crypto';
+import { OAuth2Client } from 'google-auth-library';
+import { createUser, findUserByEmail, updateUser, deleteUser } from '../dao/user.dao.js';
 import { signToken } from '../utils/helper.js';
 import { AppError } from '../utils/httpError.js';
-import { OAuth2Client } from 'google-auth-library';
-import User from '../models/user.model.js';
-import crypto from 'crypto';
+import User, { EMAIL_REGEX, PASSWORD_REGEX } from '../models/user.model.js';
 import { isEmailConfigured, sendPasswordResetCode } from '../utils/email.js';
-import dotenv from 'dotenv';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-dotenv.config({ path: path.join(__dirname, '../../.env') });
-
-const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
 const RESET_CODE_TTL_MINUTES = 10;
-const EMAIL_REGEX = /^\S+@\S+\.\S+$/;
 
-const hashResetCode = (code) => {
-    return crypto.createHash('sha256').update(code).digest('hex');
-};
+const hashResetCode = (code) => crypto.createHash('sha256').update(code).digest('hex');
 
-const createResetCode = () => {
-    return crypto.randomInt(100000, 1000000).toString();
-};
+const createResetCode = () => crypto.randomInt(100000, 1000000).toString();
 
 const assertStrongPassword = (password) => {
-    if (!PASSWORD_REGEX.test(password)) {
-        throw new AppError('Password must be at least 8 characters and include uppercase, lowercase, number and special character', 400);
+    if (typeof password !== 'string' || !PASSWORD_REGEX.test(password)) {
+        throw new AppError(
+            'Password must be at least 8 characters and include uppercase, lowercase, number and special character',
+            400
+        );
     }
 };
 
 const assertEmail = (email) => {
-    if (!EMAIL_REGEX.test(email || '')) {
+    const normalized = typeof email === 'string' ? email.trim().toLowerCase() : '';
+    if (!EMAIL_REGEX.test(normalized)) {
         throw new AppError('Please enter a valid email address', 400);
     }
+    return normalized;
+};
+
+const assertName = (name) => {
+    const trimmed = typeof name === 'string' ? name.trim() : '';
+    if (!trimmed) {
+        throw new AppError('Name is required', 400);
+    }
+    return trimmed;
 };
 
 const assertCode = (code) => {
-    if (!/^\d{6}$/.test(code || '')) {
+    if (typeof code !== 'string' || !/^\d{6}$/.test(code.trim())) {
         throw new AppError('Enter a valid 6 digit verification code', 400);
     }
+    return code.trim();
 };
 
 export const registerUser = async (name, email, password) => {
+    const cleanName = assertName(name);
+    const normalizedEmail = assertEmail(email);
     assertStrongPassword(password);
-    const user = await findUserByEmail(email);
-    if (user) throw new AppError('User already exists', 409);
 
-    const newUser = await createUser(name, email, password);
-    const token = signToken({ id: newUser._id });
-    return token;
+    const existing = await findUserByEmail(normalizedEmail);
+    if (existing) {
+        throw new AppError('User already exists', 409);
+    }
+
+    const newUser = await createUser(cleanName, normalizedEmail, password);
+    return signToken({ id: newUser._id });
 };
 
 export const loginUser = async (email, password) => {
-    const user = await findUserByEmail(email);
-    if (!user) throw new AppError('Invalid email or password', 401);
-
-    if (user.password !== password) {
+    const normalizedEmail = assertEmail(email);
+    if (typeof password !== 'string' || !password) {
         throw new AppError('Invalid email or password', 401);
     }
 
-    const token = signToken({ id: user._id });
-    return token;
+    const user = await findUserByEmail(normalizedEmail);
+    if (!user || !user.password) {
+        throw new AppError('Invalid email or password', 401);
+    }
+
+    const { valid, needsRehash } = user.comparePassword(password);
+    if (!valid) {
+        throw new AppError('Invalid email or password', 401);
+    }
+
+    if (needsRehash) {
+        user.password = password;
+        await user.save();
+    }
+
+    return signToken({ id: user._id });
 };
 
 export const googleLoginUser = async (credential) => {
@@ -86,7 +103,7 @@ export const googleLoginUser = async (credential) => {
         throw new AppError('Google account did not provide the required profile information', 400);
     }
 
-    if (payload.email_verified === false) {
+    if (payload.email_verified !== true) {
         throw new AppError('Please verify your Google email before signing in', 401);
     }
 
@@ -95,33 +112,42 @@ export const googleLoginUser = async (credential) => {
         googleId: payload.sub,
         name: payload.name || email.split('@')[0],
         email,
-        avater: payload.picture,
+        avatar: payload.picture,
         authProvider: 'google',
     };
 
     let user = await User.findOne({
-        $or: [
-            { googleId: googleProfile.googleId },
-            { email: googleProfile.email },
-        ],
+        $or: [{ googleId: googleProfile.googleId }, { email: googleProfile.email }],
     });
 
     if (!user) {
         user = await User.create(googleProfile);
     } else {
-        user.googleId = user.googleId || googleProfile.googleId;
-        user.authProvider = user.authProvider || 'google';
+        if (user.googleId && user.googleId !== googleProfile.googleId) {
+            throw new AppError('Email is already linked to a different Google account', 409);
+        }
+        if (user.authProvider === 'local' && !user.googleId) {
+            throw new AppError('An account with this email already exists. Please sign in with your password.', 409);
+        }
+
         user.name = user.name || googleProfile.name;
-        if (googleProfile.avater) user.avater = googleProfile.avater;
+        if (googleProfile.avatar) user.avatar = googleProfile.avatar;
         await user.save();
     }
 
     return signToken({ id: user._id });
 };
 
+export const updateUserProfile = async (userId, name) => {
+    const cleanName = assertName(name);
+    return updateUser(userId, { name: cleanName });
+};
+
+export const deleteUserAccount = async (userId) => deleteUser(userId);
+
 export const requestPasswordReset = async (email) => {
-    assertEmail(email);
-    const user = await findUserByEmail(email);
+    const normalizedEmail = assertEmail(email);
+    const user = await findUserByEmail(normalizedEmail);
     if (!user) return { sent: isEmailConfigured() };
 
     const code = createResetCode();
@@ -131,26 +157,21 @@ export const requestPasswordReset = async (email) => {
     await user.save();
 
     const sent = await sendPasswordResetCode(user.email, code);
-
-    return {
-        sent,
-        devCode: sent ? undefined : code,
-    };
+    return { sent };
 };
 
 export const verifyPasswordResetCode = async (email, code) => {
-    assertEmail(email);
-    assertCode(code);
-    const user = await findUserByEmail(email);
-    if (!user || !user.passwordResetCodeHash || !user.passwordResetCodeExpires) {
-        throw new AppError('Invalid or expired verification code', 400);
-    }
+    const normalizedEmail = assertEmail(email);
+    const cleanCode = assertCode(code);
+    const user = await findUserByEmail(normalizedEmail);
 
-    if (user.passwordResetCodeExpires.getTime() < Date.now()) {
-        throw new AppError('Invalid or expired verification code', 400);
-    }
-
-    if (user.passwordResetCodeHash !== hashResetCode(code)) {
+    if (
+        !user ||
+        !user.passwordResetCodeHash ||
+        !user.passwordResetCodeExpires ||
+        user.passwordResetCodeExpires.getTime() < Date.now() ||
+        user.passwordResetCodeHash !== hashResetCode(cleanCode)
+    ) {
         throw new AppError('Invalid or expired verification code', 400);
     }
 
@@ -159,16 +180,19 @@ export const verifyPasswordResetCode = async (email, code) => {
 };
 
 export const resetPassword = async (email, code, password) => {
-    assertEmail(email);
-    assertCode(code);
+    const normalizedEmail = assertEmail(email);
+    const cleanCode = assertCode(code);
     assertStrongPassword(password);
 
-    const user = await findUserByEmail(email);
+    const user = await findUserByEmail(normalizedEmail);
     if (!user || !user.passwordResetVerified || !user.passwordResetCodeHash || !user.passwordResetCodeExpires) {
         throw new AppError('Please verify your reset code before setting a new password', 400);
     }
 
-    if (user.passwordResetCodeExpires.getTime() < Date.now() || user.passwordResetCodeHash !== hashResetCode(code)) {
+    if (
+        user.passwordResetCodeExpires.getTime() < Date.now() ||
+        user.passwordResetCodeHash !== hashResetCode(cleanCode)
+    ) {
         throw new AppError('Invalid or expired verification code', 400);
     }
 
