@@ -1,100 +1,103 @@
-import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import AuthLayout from '../components/AuthLayout.jsx'
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import AuthLayout from '../components/AuthLayout.jsx';
+import AuthPasswordField from '../components/AuthPasswordField.jsx';
 import {
   requestPasswordReset,
   resetPassword,
   verifyPasswordResetCode,
-} from '../api/user.api.js'
-
-const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/
-const emailRegex = /^\S+@\S+\.\S+$/
+} from '../api/user.api.js';
+import {
+  isStrongPassword,
+  isValidEmail,
+  PASSWORD_REQUIREMENTS_MESSAGE,
+} from '../utils/validation.js';
 
 function ForgotPasswordPage() {
-  const navigate = useNavigate()
-  const [step, setStep] = useState('email')
-  const [email, setEmail] = useState('')
-  const [code, setCode] = useState('')
-  const [password, setPassword] = useState('')
-  const [confirmPassword, setConfirmPassword] = useState('')
-  const [loading, setLoading] = useState(false)
-  const [message, setMessage] = useState('')
-  const [error, setError] = useState('')
+  const navigate = useNavigate();
+  const [step, setStep] = useState('email');
+  const [email, setEmail] = useState('');
+  const [code, setCode] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
 
   const clearAlerts = () => {
-    setMessage('')
-    setError('')
-  }
+    setMessage('');
+    setError('');
+  };
 
   const handleRequestCode = async (event) => {
-    event.preventDefault()
-    clearAlerts()
+    event.preventDefault();
+    clearAlerts();
 
-    if (!emailRegex.test(email)) {
-      setError('Please enter a valid email address.')
-      return
+    if (!isValidEmail(email)) {
+      setError('Please enter a valid email address.');
+      return;
     }
 
-    setLoading(true)
+    setLoading(true);
     try {
-      const response = await requestPasswordReset(email)
-      setMessage(response?.code ? `${response.message} Code: ${response.code}` : response?.message || 'Check your email for the verification code.')
-      setStep('code')
+      const response = await requestPasswordReset(email);
+      setMessage(response?.message || 'Check your email for the verification code.');
+      setStep('code');
     } catch (err) {
-      setError(err?.message || 'Unable to send a reset code right now.')
+      setError(err?.message || 'Unable to send a reset code right now.');
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   const handleVerifyCode = async (event) => {
-    event.preventDefault()
-    clearAlerts()
+    event.preventDefault();
+    clearAlerts();
 
     if (!/^\d{6}$/.test(code)) {
-      setError('Enter the 6 digit verification code.')
-      return
+      setError('Enter the 6 digit verification code.');
+      return;
     }
 
-    setLoading(true)
+    setLoading(true);
     try {
-      const response = await verifyPasswordResetCode(email, code)
-      setMessage(response?.message || 'Code verified. Create your new password.')
-      setStep('password')
+      const response = await verifyPasswordResetCode(email, code);
+      setMessage(response?.message || 'Code verified. Create your new password.');
+      setStep('password');
     } catch (err) {
-      setError(err?.message || 'Unable to verify that code.')
+      setError(err?.message || 'Unable to verify that code.');
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   const handleResetPassword = async (event) => {
-    event.preventDefault()
-    clearAlerts()
+    event.preventDefault();
+    clearAlerts();
 
-    if (!passwordRegex.test(password)) {
-      setError('Password must be at least 8 characters and include uppercase, lowercase, number and special character.')
-      return
+    if (!isStrongPassword(password)) {
+      setError(PASSWORD_REQUIREMENTS_MESSAGE);
+      return;
     }
 
     if (password !== confirmPassword) {
-      setError('Passwords do not match.')
-      return
+      setError('Passwords do not match.');
+      return;
     }
 
-    setLoading(true)
+    setLoading(true);
     try {
-      const response = await resetPassword(email, code, password)
-      setMessage(response?.message || 'Password reset successfully.')
-      setPassword('')
-      setConfirmPassword('')
-      setTimeout(() => navigate('/login'), 900)
+      const response = await resetPassword(email, code, password);
+      setMessage(response?.message || 'Password reset successfully.');
+      setPassword('');
+      setConfirmPassword('');
+      setTimeout(() => navigate('/login'), 900);
     } catch (err) {
-      setError(err?.message || 'Unable to reset your password right now.')
+      setError(err?.message || 'Unable to reset your password right now.');
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   return (
     <AuthLayout title="Reset password" description="Use your email verification code to set a new password.">
@@ -173,29 +176,21 @@ function ForgotPasswordPage() {
               <p>Choose a strong password you have not used here before.</p>
             </div>
 
-            <label className="field">
-              <span>New password</span>
-              <input
-                type="password"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                placeholder="Create a password"
-                autoComplete="new-password"
-                required
-              />
-            </label>
+            <AuthPasswordField
+              label="New password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              placeholder="Create a password"
+              autoComplete="new-password"
+            />
 
-            <label className="field">
-              <span>Confirm password</span>
-              <input
-                type="password"
-                value={confirmPassword}
-                onChange={(event) => setConfirmPassword(event.target.value)}
-                placeholder="Repeat password"
-                autoComplete="new-password"
-                required
-              />
-            </label>
+            <AuthPasswordField
+              label="Confirm password"
+              value={confirmPassword}
+              onChange={(event) => setConfirmPassword(event.target.value)}
+              placeholder="Repeat password"
+              autoComplete="new-password"
+            />
 
             <button type="submit" className="auth-button" disabled={loading}>
               {loading ? 'Resetting...' : 'Reset password'}
@@ -214,7 +209,7 @@ function ForgotPasswordPage() {
         </p>
       </div>
     </AuthLayout>
-  )
+  );
 }
 
-export default ForgotPasswordPage
+export default ForgotPasswordPage;
