@@ -99,47 +99,44 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1200px] px-6 pb-6 pt-18">
+        <section className="mx-auto max-w-6xl px-6 py-16">
           <div className="mb-8 text-center">
-            <h2 className="m-0 text-[clamp(30px,4vw,42px)] font-bold leading-[1.1] tracking-[-1px]">
+            <h2 className="m-0 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
               Built for fast link workflows
             </h2>
-            <p className="mt-3 text-base text-gray-500">
+            <p className="mt-2 text-sm text-slate-500">
               Short links, folders, tags, and click analytics in one clean workspace.
             </p>
           </div>
 
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4">
+          <div className="grid divide-y divide-slate-200 overflow-hidden rounded-lg border border-slate-200 bg-white sm:grid-cols-2 sm:divide-x lg:grid-cols-4 lg:divide-y-0">
             {FEATURE_CARDS.map((item) => (
-              <div
-                key={item.title}
-                className="feature-card rounded-2xl border border-gray-200 bg-white p-[18px] shadow-[0_4px_18px_rgba(0,0,0,0.06)]"
-              >
-                <div className="mb-2 text-[17px] font-bold text-gray-900">{item.title}</div>
-                <div className="text-sm leading-relaxed text-gray-500">{item.desc}</div>
+              <div key={item.title} className="p-5">
+                <div className="mb-1.5 text-sm font-semibold text-slate-900">{item.title}</div>
+                <div className="text-xs leading-relaxed text-slate-500">{item.desc}</div>
               </div>
             ))}
           </div>
         </section>
 
-        <section className="mx-auto max-w-[900px] px-6 pb-[90px] pt-9 text-center">
-          <div className="rounded-[18px] bg-gray-900 px-5 py-[34px] text-white">
-            <h3 className="m-0 text-[clamp(24px,3.5vw,34px)] font-bold leading-[1.15]">
+        <section className="mx-auto max-w-4xl px-6 pb-20 pt-2 text-center">
+          <div className="rounded-xl border border-slate-800 bg-slate-900 px-6 py-10 text-white">
+            <h3 className="m-0 text-xl font-semibold tracking-tight sm:text-2xl">
               Start shortening and tracking today
             </h3>
-            <p className="mb-[22px] mt-2.5 text-gray-300">
+            <p className="mb-6 mt-2 text-sm text-slate-300">
               Create your account and launch your first branded link in seconds.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <Link
                 to="/register"
-                className="rounded-full bg-[#2563EB] px-[22px] py-2.5 font-bold text-white no-underline hover:bg-[#1d4ed8]"
+                className="inline-flex h-10 items-center rounded-lg bg-blue-600 px-5 text-sm font-medium text-white no-underline transition-colors hover:bg-blue-700"
               >
                 Create account
               </Link>
               <Link
                 to="/login"
-                className="rounded-full bg-white px-[22px] py-2.5 font-bold text-gray-900 no-underline hover:bg-gray-100"
+                className="inline-flex h-10 items-center rounded-lg bg-white px-5 text-sm font-medium text-slate-900 no-underline transition-colors hover:bg-slate-100"
               >
                 I already have an account
               </Link>
