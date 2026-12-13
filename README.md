@@ -275,3 +275,24 @@ Open `http://localhost:5173` in your browser.
 - **`errorHandler.test.js`**: Normalization of Mongoose `CastError`, `ValidationError`, duplicate key (`11000`), and production `5xx` message sanitization.
 
 ---
+
+## API Reference
+
+> Protected endpoints accept either an HTTP-only `token` cookie or an `Authorization: Bearer <jwt>` header.
+
+### Health & Authentication (`/api/auth`)
+
+| Method | Endpoint | Auth | Rate Limit | Request / Notes |
+|---|---|---|---|---|
+| `GET` | `/` | Public | — | Service status banner (`200`) |
+| `GET` | `/health` | Public | — | Health check (`200`) |
+| `POST` | `/api/auth/register` | Public | `30 / 15m` | `{ name, email, password }` → sets cookie & returns `{ message, token }` (`201`) |
+| `POST` | `/api/auth/login` | Public | `30 / 15m` | `{ email, password }` → sets cookie & returns `{ message, token }` (`200`) |
+| `POST` | `/api/auth/google` | Public | `30 / 15m` | `{ credential }` (Google ID token) → sets cookie & returns `{ message, token }` (`200`) |
+| `POST` | `/api/auth/logout` | Public | — | Clears `token` cookie (`200`) |
+| `POST` | `/api/auth/forgot-password` | Public | `10 / 15m` | `{ email }` → sends 6-digit reset code via SMTP (`200`, or `503` if SMTP unset) |
+| `POST` | `/api/auth/verify-reset-code` | Public | `10 / 15m` | `{ email, code }` → verifies 6-digit reset code (`200`) |
+| `POST` | `/api/auth/reset-password` | Public | `10 / 15m` | `{ email, code, password }` → updates hashed password (`200`) |
+| `GET` | `/api/auth/me` | Required | — | Returns `{ user: { id, name, email, avatar } }` (`200`) |
+| `PUT` | `/api/auth/me` | Required | — | `{ name }` → updates display name (`200`) |
+| `DELETE` | `/api/auth/me` | Required | — | Permanently deletes account and clears auth cookie (`200`) |
