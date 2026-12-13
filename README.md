@@ -74,3 +74,42 @@ Hoopit pairs a **Node.js + Express 5 + MongoDB** backend with a **React 19 + Vit
 - **Input Validation & Rate Limiting**: Enforces `http:`/`https:` protocol checks (`new URL`), slug regex + reserved path blocking (`api`, `health`, `auth`, `folders`, `create`, etc.), rate limiters on auth/reset/AI/tracking endpoints, and sanitized `5xx` error responses in production.
 
 ---
+
+## Architecture
+
+The backend follows a **Routes → Controllers → Services → DAOs → Mongoose Models** layering pattern, while the React SPA shares session and notification state via `AuthContext` and `ToastContext`.
+
+```mermaid
+flowchart LR
+  subgraph Client["Frontend (React 19 + Vite)"]
+    UI["Lazy-Loaded Pages & AppShell"]
+    Ctx["AuthContext & ToastContext"]
+    Axios["Axios Instance (JWT Bearer + 401 Interceptor)"]
+    UI --> Ctx
+    UI --> Axios
+  end
+
+  subgraph Server["Backend (Express 5)"]
+    MW["CORS · Cookie Parser · attachUser · Rate Limiter"]
+    Routes["/api/auth · /api/create · /api/folders · /:id"]
+    Ctrl["Controllers (auth · shortUrl · folder · ai)"]
+    Svc["Services (auth · shortUrl · folder)"]
+    DAO["DAOs (user · shortUrl · folder)"]
+    MW --> Routes --> Ctrl --> Svc --> DAO
+  end
+
+  subgraph Data["Persistence & External Services"]
+    Mongo[("MongoDB (User · ShortUrl · Folder)")]
+    OAuth["Google OAuth 2.0"]
+    Gemini["Gemini 2.5 Flash Lite"]
+    SMTP["Nodemailer SMTP"]
+  end
+
+  Axios --> MW
+  DAO --> Mongo
+  Svc --> OAuth
+  Ctrl --> Gemini
+  Svc --> SMTP
+```
+
+---
