@@ -121,7 +121,7 @@ export default function ProfilePage() {
             <h3 className="text-sm font-semibold text-slate-900">Personal Details</h3>
           </div>
 
-          <div className="mb-6 mx-5 mt-5 flex items-center gap-4 rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
+          <div className="mb-5 flex items-center gap-3.5 border-b border-slate-100 px-5 py-4">
             <img
               src={avatarUrl}
               alt="Profile"
@@ -129,11 +129,11 @@ export default function ProfilePage() {
               onError={(event) => {
                 event.currentTarget.src = fallbackAvatar;
               }}
-              className="h-16 w-16 rounded-full object-cover shadow-sm ring-4 ring-white"
+              className="h-12 w-12 rounded-full object-cover ring-1 ring-slate-200"
             />
             <div className="min-w-0">
-              <p className="truncate text-sm font-extrabold text-slate-900">{profile?.name || 'User'}</p>
-              <p className="truncate text-xs font-semibold text-slate-500">{profile?.email || ''}</p>
+              <p className="truncate text-sm font-semibold text-slate-900">{profile?.name || 'User'}</p>
+              <p className="truncate text-xs text-slate-500">{profile?.email || ''}</p>
             </div>
           </div>
 
@@ -181,11 +181,11 @@ export default function ProfilePage() {
             )}
 
             {name.trim() !== (profile?.name || '').trim() && (
-              <div className="pt-2">
+              <div className="pt-1">
                 <button
                   type="submit"
                   disabled={updating}
-                  className="rounded-full bg-blue-600 px-6 py-2.5 text-sm font-bold text-white shadow-[0_2px_10px_rgba(37,99,235,0.2)] transition-all duration-200 hover:bg-blue-700 hover:shadow-[0_4px_14px_rgba(37,99,235,0.3)] disabled:opacity-50"
+                  className="rounded-lg bg-blue-600 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-700 disabled:opacity-50"
                 >
                   {updating ? 'Saving...' : 'Save Changes'}
                 </button>
