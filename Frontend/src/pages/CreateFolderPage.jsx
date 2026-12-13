@@ -221,60 +221,60 @@ export default function CreateFolderPage() {
 
           {!quickMode && (
             <div>
-              <div className="flex h-130 flex-col rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
-                <div className="mb-4 flex flex-col gap-4 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex h-130 flex-col overflow-hidden rounded-lg border border-slate-200 bg-white">
+                <div className="flex flex-col gap-3 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <div className="text-lg font-bold text-slate-900">All Short Links</div>
-                    <div className="mt-0.5 text-sm font-medium text-slate-500">Pick links to group into this folder</div>
+                    <div className="text-sm font-semibold text-slate-900">All Short Links</div>
+                    <div className="mt-0.5 text-xs text-slate-500">Pick links to group into this folder</div>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5">
                     <input
                       value={filterTerm}
                       onChange={(e) => setFilterTerm(e.target.value)}
                       placeholder="Search links..."
-                      className="w-36 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 sm:w-48"
+                      className="h-8 w-36 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-900 outline-none transition-colors focus:border-slate-400 sm:w-44"
                     />
                     <button
                       type="button"
                       onClick={selectAllVisible}
-                      className="rounded-full border border-slate-200 bg-white px-3 py-2 text-[10px] font-bold text-slate-600 shadow-sm transition hover:bg-slate-50"
+                      className="h-8 rounded-md border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
                     >
                       Select All
                     </button>
                     <button
                       type="button"
                       onClick={clearSelection}
-                      className="rounded-full border border-slate-200 bg-white px-3 py-2 text-[10px] font-bold text-slate-600 shadow-sm transition hover:bg-slate-50"
+                      className="h-8 rounded-md border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
                     >
                       Clear
                     </button>
                   </div>
                 </div>
 
-                <div className="flex-1 space-y-2 overflow-y-auto pr-1">
+                <div className="scrollbar-thin flex-1 divide-y divide-slate-100 overflow-y-auto">
                   {filteredUrls.length ? (
                     filteredUrls.map((item) => {
                       const isChecked = selectedIds.includes(item.id);
                       return (
                         <label
                           key={item.id}
-                          className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 text-sm transition-all duration-200 ${
-                            isChecked
-                              ? 'border-blue-300 bg-blue-50/40 shadow-sm'
-                              : 'border-slate-100 hover:border-slate-200 hover:bg-slate-50/50'
+                          className={`flex cursor-pointer items-start gap-3 px-5 py-3 text-sm transition-colors ${
+                            isChecked ? 'bg-blue-50/50' : 'hover:bg-slate-50/80'
                           }`}
                         >
                           <input
                             type="checkbox"
                             checked={isChecked}
                             onChange={() => toggleSelection(item.id)}
-                            className="mt-1 shrink-0 rounded text-blue-600 focus:ring-blue-500"
+                            className="mt-0.5 shrink-0 rounded text-blue-600 focus:ring-blue-500"
                           />
                           <div className="min-w-0 flex-1">
-                            <div className="truncate font-bold text-slate-800">{item.shortUrl}</div>
-                            <div className="mt-0.5 truncate text-xs font-semibold text-slate-400">{item.originalUrl}</div>
+                            <div className="truncate text-[13px] font-medium text-slate-900">
+                              {item.shortUrl.replace(/^https?:\/\//, '')}
+                            </div>
+                            <div className="mt-0.5 truncate text-xs text-slate-400">{item.originalUrl}</div>
                             {item.folder ? (
-                              <div className="mt-1.5 inline-block rounded-full border border-slate-200 bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-400">
+                              <div className="mt-1 inline-block rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-500">
                                 Current: {item.folder}
                               </div>
                             ) : null}
@@ -283,7 +283,7 @@ export default function CreateFolderPage() {
                       );
                     })
                   ) : (
-                    <div className="rounded-2xl border border-dashed border-slate-200 p-8 text-center text-sm font-medium text-slate-500">
+                    <div className="m-5 rounded-lg border border-dashed border-slate-200 p-8 text-center text-xs text-slate-500">
                       No links found matching filter.
                     </div>
                   )}
