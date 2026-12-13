@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import AppShell from '../components/AppShell.jsx';
 import ConfirmModal from '../components/ConfirmModal.jsx';
 import DataTable from '../components/DataTable.jsx';
+import EmptyState from '../components/EmptyState.jsx';
 import { useToast } from '../hooks/useToast.js';
 import { getArchivedShortUrls, updateShortUrl, deleteShortUrl } from '../api/shortUrl.api.js';
 
@@ -143,20 +144,16 @@ export default function ArchivePage() {
   if (loading) {
     return (
       <AppShell title="Archived Links" subtitle="Manage and restore your archived short links.">
-        <div className="animate-pulse space-y-4">
-          <div className="grid gap-4">
+        <div className="animate-pulse overflow-hidden rounded-lg border border-slate-200 bg-white">
+          <div className="border-b border-slate-200 bg-slate-50/70 px-4 py-3">
+            <div className="h-3 w-1/2 rounded bg-slate-200" />
+          </div>
+          <div className="divide-y divide-slate-200/80">
             {[1, 2, 3, 4, 5].map((i) => (
-              <div key={i} className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="min-w-0 flex-1 space-y-2.5">
-                    <div className="h-5 w-1/3 rounded bg-slate-200" />
-                    <div className="h-4 w-2/3 rounded bg-slate-200" />
-                  </div>
-                  <div className="flex shrink-0 items-center gap-2.5">
-                    <div className="h-8 w-20 rounded-full bg-slate-200" />
-                    <div className="h-8 w-36 rounded-full bg-slate-200" />
-                  </div>
-                </div>
+              <div key={i} className="flex items-center justify-between gap-4 px-4 py-3.5">
+                <div className="h-3.5 w-40 rounded bg-slate-200" />
+                <div className="hidden h-3 w-64 rounded bg-slate-200 sm:block" />
+                <div className="h-7 w-36 rounded-md bg-slate-200" />
               </div>
             ))}
           </div>
@@ -171,9 +168,10 @@ export default function ArchivePage() {
         {urls.length ? (
           <DataTable columns={archiveColumns} rows={urls} rowKey="id" />
         ) : (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center text-sm font-medium text-slate-500">
-            No archived links found.
-          </div>
+          <EmptyState
+            title="No archived links"
+            description="Links you archive from your dashboard will appear here for restoration or permanent removal."
+          />
         )}
       </div>
 
@@ -185,13 +183,13 @@ export default function ArchivePage() {
         onCancel={() => setDeleteTarget(null)}
         onConfirm={confirmDelete}
       >
-        <p className="mb-3 text-sm font-medium text-slate-500">
+        <p className="mb-3 text-sm text-slate-600">
           This action cannot be undone. The link will be removed forever.
         </p>
         {deleteTarget && (
-          <div className="rounded-2xl border border-rose-100 bg-rose-50/60 px-4 py-3">
-            <p className="truncate text-sm font-bold text-rose-700">{deleteTarget.shortUrl}</p>
-            <p className="mt-0.5 truncate text-xs font-medium text-rose-400">{deleteTarget.originalUrl}</p>
+          <div className="rounded-lg border border-rose-200 bg-rose-50/70 px-3.5 py-2.5">
+            <p className="truncate text-xs font-semibold text-rose-700">{deleteTarget.shortUrl}</p>
+            <p className="mt-0.5 truncate text-xs text-rose-500">{deleteTarget.originalUrl}</p>
           </div>
         )}
       </ConfirmModal>
