@@ -296,3 +296,21 @@ Open `http://localhost:5173` in your browser.
 | `GET` | `/api/auth/me` | Required | — | Returns `{ user: { id, name, email, avatar } }` (`200`) |
 | `PUT` | `/api/auth/me` | Required | — | `{ name }` → updates display name (`200`) |
 | `DELETE` | `/api/auth/me` | Required | — | Permanently deletes account and clears auth cookie (`200`) |
+
+### Short URLs, Analytics, AI & Redirect (`/api/create`, `/:id`)
+
+| Method | Endpoint | Auth | Rate Limit | Request / Notes |
+|---|---|---|---|---|
+| `POST` | `/api/create` | Optional | — | `{ url, slug?, customAlias?, tags?, comments?, title?, description?, folder?, isDraft? }` → validates `http:`/`https:` URL & slug, returns `{ shortUrl, qrCodeUrl }` (`201`) |
+| `POST` | `/api/create/suggest` | Required | `10 / 1m` | `{ url, field }` (`alias`, `tags`, `comments`, `title`, `description`) → returns `{ suggestion }` (`200`) |
+| `POST` | `/api/create/track-location` | Public | `30 / 1m` | `{ shortUrl, latitude, longitude, visitorId? }` → updates coordinates on latest matching click event (`200`) |
+| `GET` | `/api/create/mine` | Required | — | Returns `{ urls, drafts }` for the authenticated user (`200`) |
+| `GET` | `/api/create/archived` | Required | — | Returns `{ urls }` of archived links (`200`) |
+| `GET` | `/api/create/tags` | Required | — | Returns `{ tags: [{ tag, count }] }` (`200`) |
+| `GET` | `/api/create/tags/:tag` | Required | — | Returns `{ urls }` matching `:tag` (`200`) |
+| `GET` | `/api/create/analytics` | Required | — | Returns aggregated click, geo, device, browser, referrer, and 24h timeline metrics (`200`) |
+| `GET` | `/api/create/analytics/:shortUrl` | Required | — | Returns analytics scoped to a single owned short code (`200` or `404`) |
+| `PATCH` | `/api/create/:id` | Required | — | Updates allowed fields (`originalUrl`, `alias`, `title`, `description`, `folder`, `tags`, `comments`, `qrCodeUrl`, `archived`, `isDraft`) (`200`) |
+| `DELETE` | `/api/create/:id` | Required | — | Deletes owned link and syncs folder membership (`200`) |
+| `POST` | `/api/create/:id/transfer` | Required | — | `{ email }` → transfers link ownership to target user (`200`) |
+| `GET` | `/:id` | Public | — | Records click metadata (`hoopit_visitor_id`, geo, UA, referrer) and redirects `302` to `originalUrl` |
