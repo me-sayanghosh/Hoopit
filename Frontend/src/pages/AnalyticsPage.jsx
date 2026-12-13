@@ -602,22 +602,22 @@ function AnalyticsPage() {
             </div>
 
             {/* Referrers */}
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
-              <div className="mb-5">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Traffic Sources</p>
-                <h3 className="mt-1.5 text-xl font-bold tracking-tight text-slate-900">Top referrers</h3>
+            <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+              <div className="border-b border-slate-200 px-5 py-3.5">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">Traffic Sources</p>
+                <h3 className="mt-0.5 text-base font-semibold tracking-tight text-slate-900">Top referrers</h3>
               </div>
               {analytics.topReferrers.length ? (
-                <div className="grid gap-2">
+                <div className="divide-y divide-slate-100">
                   {analytics.topReferrers.slice(0, 6).map((item) => (
-                    <div key={item.label} className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/50 px-4 py-2.5">
-                      <span className="truncate text-sm font-semibold text-slate-800">{item.label}</span>
-                      <span className="text-sm font-bold text-slate-700">{item.value}</span>
+                    <div key={item.label} className="flex items-center justify-between gap-4 px-5 py-2.5">
+                      <span className="truncate text-xs font-medium text-slate-800">{item.label}</span>
+                      <span className="tabular-nums text-xs font-semibold text-slate-700">{item.value}</span>
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-sm font-medium text-slate-500">No referrer data yet.</p>
+                <p className="p-5 text-xs text-slate-500">No referrer data yet.</p>
               )}
             </div>
           </div>
