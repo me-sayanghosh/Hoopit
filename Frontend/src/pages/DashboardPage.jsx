@@ -266,6 +266,7 @@ export default function DashboardPage() {
   const [isMoving, setIsMoving] = useState(false);
 
   const [activeTab, setActiveTab] = useState('links');
+  const [rowDensity, setRowDensity] = useState('comfortable');
   const [orderBy, setOrderBy] = useState('createdAt');
   const [showDisplayPopover, setShowDisplayPopover] = useState(false);
   const [showFilterPopover, setShowFilterPopover] = useState(false);
@@ -808,24 +809,43 @@ export default function DashboardPage() {
               {showDisplayPopover && (
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => setShowDisplayPopover(false)} />
-                  <div className="absolute right-[-16px] top-12 z-50 w-72 rounded-3xl border border-slate-200 bg-white p-5 shadow-2xl sm:right-0 sm:w-80">
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between text-sm font-medium text-slate-700">
-                        <span className="flex items-center gap-2">
-                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-4.5 w-4.5 text-slate-400">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M3 7.5 7.5 3m0 0L12 7.5M7.5 3v13.5m13.5 0L16.5 21m0 0L12 16.5m4.5 4.5V7.5" />
-                          </svg>
-                          Ordering
-                        </span>
-                        <div className="flex gap-1 rounded-full border border-slate-200/40 bg-slate-100 p-1">
+                  <div className="absolute right-0 top-11 z-50 w-64 rounded-lg border border-slate-200 bg-white p-3.5 shadow-lg">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between text-xs font-medium text-slate-700">
+                        <span>Row density</span>
+                        <div className="flex gap-0.5 rounded-md border border-slate-200 bg-slate-50 p-0.5">
+                          <button
+                            type="button"
+                            onClick={() => setRowDensity('comfortable')}
+                            className={`cursor-pointer rounded px-2 py-1 text-[11px] font-medium transition-colors ${
+                              rowDensity === 'comfortable' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                            }`}
+                          >
+                            Comfortable
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setRowDensity('compact')}
+                            className={`cursor-pointer rounded px-2 py-1 text-[11px] font-medium transition-colors ${
+                              rowDensity === 'compact' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                            }`}
+                          >
+                            Compact
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-medium text-slate-700">
+                        <span>Sort by</span>
+                        <div className="flex gap-0.5 rounded-md border border-slate-200 bg-slate-50 p-0.5">
                           <button
                             type="button"
                             onClick={() => {
                               setOrderBy('createdAt');
                               setCurrentPage(1);
                             }}
-                            className={`cursor-pointer rounded-full px-2.5 py-1 text-xs font-bold transition-all duration-150 ${
-                              orderBy === 'createdAt' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+                            className={`cursor-pointer rounded px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                              orderBy === 'createdAt' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
                             }`}
                           >
                             Date
@@ -836,8 +856,8 @@ export default function DashboardPage() {
                               setOrderBy('clicks');
                               setCurrentPage(1);
                             }}
-                            className={`cursor-pointer rounded-full px-2.5 py-1 text-xs font-bold transition-all duration-150 ${
-                              orderBy === 'clicks' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+                            className={`cursor-pointer rounded px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                              orderBy === 'clicks' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
                             }`}
                           >
                             Clicks
@@ -1005,7 +1025,7 @@ export default function DashboardPage() {
         {activeTab === 'links' ? (
         <div className={filteredUrls.length ? 'pb-16' : ''}>
           {filteredUrls.length ? (
-            <DataTable columns={linkColumns} rows={paginatedUrls} rowKey="id" />
+            <DataTable columns={linkColumns} rows={paginatedUrls} rowKey="id" density={rowDensity} />
           ) : (
             <div className="rounded-2xl border-2 border-dashed border-slate-300 bg-white px-6 py-16 text-center shadow-sm">
               <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-slate-50 text-slate-400">
