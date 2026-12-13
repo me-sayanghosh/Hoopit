@@ -34,25 +34,25 @@ export default function GeoMapView({ points = [] }) {
   const maxClicksAtLocation = Math.max(...validPoints.map((point) => point.clicks || 1), 1)
 
   return (
-    <div className="rounded-[26px] border border-slate-200 bg-white p-4 shadow-sm lg:p-5">
-      <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+    <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+      <div className="flex flex-col gap-1 border-b border-slate-200 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">Live click map</p>
-          <h3 className="mt-2 text-xl font-bold tracking-tight text-slate-900">Exact click locations</h3>
+          <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">Live click map</p>
+          <h3 className="mt-0.5 text-sm font-semibold text-slate-900">Exact click locations</h3>
         </div>
-        <p className="text-sm text-slate-500">
-          {validPoints.length ? `${validPoints.length} recorded click locations` : 'No coordinates available yet'}
+        <p className="tabular-nums text-xs text-slate-500">
+          {validPoints.length ? `${validPoints.length} recorded locations` : 'No coordinates available yet'}
         </p>
       </div>
 
       {validPoints.length ? (
-        <div className="grid gap-4 lg:grid-cols-[1.25fr_0.75fr] lg:items-start">
-          <div className="overflow-hidden rounded-3xl border border-slate-200">
+        <div className="grid divide-y divide-slate-200 lg:grid-cols-[1.25fr_0.75fr] lg:divide-x lg:divide-y-0">
+          <div className="overflow-hidden">
             <MapContainer
               center={center}
               zoom={2}
               scrollWheelZoom
-              className="h-80 w-full lg:h-90"
+              className="h-72 w-full lg:h-80"
               worldCopyJump
             >
               <TileLayer
@@ -78,7 +78,7 @@ export default function GeoMapView({ points = [] }) {
                     }}
                   >
                     <Popup>
-                      <div className="grid gap-1 text-sm">
+                      <div className="grid gap-1 text-xs">
                         <div className="font-semibold text-slate-900">{point.city || 'Unknown city'}</div>
                         <div className="text-slate-600">{point.region || 'Unknown region'}, {point.country || 'Unknown country'}</div>
                         <div className="text-slate-600">{point.device || 'Unknown device'}</div>
@@ -91,21 +91,21 @@ export default function GeoMapView({ points = [] }) {
             </MapContainer>
           </div>
 
-          <div className="max-h-80 overflow-y-auto pr-1 grid gap-3 lg:max-h-90">
+          <div className="scrollbar-thin max-h-72 divide-y divide-slate-100 overflow-y-auto lg:max-h-80">
             {validPoints.map((point, index) => (
-              <div key={`${point.latitude}-${point.longitude}-${index}`} className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-sm font-medium text-slate-900">
+              <div key={`${point.latitude}-${point.longitude}-${index}`} className="px-4 py-2.5 transition-colors hover:bg-slate-50/70">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="truncate text-xs font-medium text-slate-900">
                     {point.city || 'Unknown city'}
                   </span>
-                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+                  <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600">
                     {point.device || 'Device'}
                   </span>
                 </div>
-                <div className="mt-1 text-sm text-slate-600">
+                <div className="mt-0.5 truncate text-xs text-slate-500">
                   {point.region || 'Unknown region'}, {point.country || 'Unknown country'}
                 </div>
-                <div className="mt-2 text-xs text-slate-500">
+                <div className="mt-1 tabular-nums text-[11px] text-slate-400">
                   {point.latitude.toFixed(3)}, {point.longitude.toFixed(3)}
                 </div>
               </div>
@@ -113,7 +113,7 @@ export default function GeoMapView({ points = [] }) {
           </div>
         </div>
       ) : (
-        <div className="rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-6 text-sm text-slate-500">
+        <div className="p-6 text-center text-xs text-slate-500">
           No coordinate data is available yet for the map.
         </div>
       )}
