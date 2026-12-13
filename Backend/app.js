@@ -30,9 +30,12 @@ const devOrigins = [
     'http://127.0.0.1:4173',
 ];
 
-const configuredFrontend = normalizeOrigin(process.env.FRONTEND_URL);
+const configuredFrontends = (process.env.FRONTEND_URL || '')
+    .split(',')
+    .map(normalizeOrigin)
+    .filter(Boolean);
 const allowedOrigins = new Set([
-    ...(configuredFrontend ? [configuredFrontend] : []),
+    ...configuredFrontends,
     ...(process.env.NODE_ENV !== 'production' ? devOrigins : []),
 ]);
 
@@ -44,6 +47,8 @@ app.use(cors({
         return callback(new Error('Not allowed by CORS'));
     },
     credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
 }));
 
 app.use(express.json());

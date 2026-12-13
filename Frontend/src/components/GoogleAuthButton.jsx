@@ -1,5 +1,14 @@
 import { useRef, useLayoutEffect, useState, useEffect } from 'react';
-import { GoogleLogin } from '@react-oauth/google';
+import { useGoogleOAuth } from '@react-oauth/google';
+
+// Google Identity Services warns if accounts.id.initialize() runs more than once per page load.
+let initializedClientId = null;
+let latestOnSuccess = null;
+let latestOnError = null;
+
+function extractClientId(credentialResponse) {
+  return credentialResponse?.clientId ?? credentialResponse?.client_id;
+}
 
 function GoogleAuthButton({
   onSuccess,
@@ -9,14 +18,27 @@ function GoogleAuthButton({
   disabled = false,
 }) {
   const containerRef = useRef(null);
-  const [btnWidth, setBtnWidth] = useState(400);
+  const gsiHostRef = useRef(null);
+  const { clientId, locale, scriptLoadedSuccessfully } = useGoogleOAuth();
+  const [btnWidth, setBtnWidth] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [isPressed, setIsPressed] = useState(false);
+
+  useEffect(() => {
+    latestOnSuccess = onSuccess;
+    latestOnError = onError;
+  }, [onSuccess, onError]);
 
   useLayoutEffect(() => {
     const el = containerRef.current;
     if (!el) return;
-    const sync = () => setBtnWidth(el.offsetWidth || 400);
+
+    const sync = () => {
+      const measured = Math.round(el.offsetWidth || 320);
+      const clamped = Math.min(400, Math.max(200, measured));
+      setBtnWidth((prev) => (prev === clamped ? prev : clamped));
+    };
+
     sync();
     if (typeof ResizeObserver !== 'undefined') {
       const ro = new ResizeObserver(sync);
@@ -24,6 +46,43 @@ function GoogleAuthButton({
       return () => ro.disconnect();
     }
   }, []);
+
+  useEffect(() => {
+    const gsiId = window?.google?.accounts?.id;
+    if (!scriptLoadedSuccessfully || !gsiId || !clientId || !gsiHostRef.current || !btnWidth) {
+      return;
+    }
+
+    if (initializedClientId !== clientId) {
+      gsiId.initialize({
+        client_id: clientId,
+        callback: (credentialResponse) => {
+          if (!credentialResponse?.credential) {
+            latestOnError?.();
+            return;
+          }
+          latestOnSuccess?.({
+            credential: credentialResponse.credential,
+            clientId: extractClientId(credentialResponse),
+            select_by: credentialResponse.select_by,
+          });
+        },
+      });
+      initializedClientId = clientId;
+    }
+
+    gsiHostRef.current.innerHTML = '';
+    gsiId.renderButton(gsiHostRef.current, {
+      type: 'standard',
+      theme: 'outline',
+      size: 'large',
+      text: 'continue_with',
+      shape: 'rectangular',
+      logo_alignment: 'left',
+      width: btnWidth,
+      ...(locale ? { locale } : {}),
+    });
+  }, [scriptLoadedSuccessfully, clientId, locale, btnWidth]);
 
   // Capture pointerdown on document because cross-origin iframe events do not bubble.
   useEffect(() => {
@@ -79,19 +138,10 @@ function GoogleAuthButton({
 
       {!disabled && (
         <div
-          aria-label="Continue with Google"
-          className="absolute inset-0 z-[1] flex items-stretch overflow-hidden opacity-0"
-        >
-          <GoogleLogin
-            onSuccess={onSuccess}
-            onError={onError}
-            width={btnWidth}
-            size="large"
-            shape="rectangular"
-            text="continue_with"
-            logo_alignment="left"
-          />
-        </div>
+          ref={gsiHostRef}
+          aria-label={label}
+          className="absolute inset-0 z-[1] flex items-center justify-center overflow-hidden opacity-0"
+        />
       )}
     </div>
   );

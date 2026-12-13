@@ -20,26 +20,26 @@ const serializeUser = (user) => ({
 
 export const registerUser = asyncHandler(async (req, res) => {
     const { name, email, password } = req.body || {};
-    const token = await registerUserService(name, email, password);
+    const { token, user } = await registerUserService(name, email, password);
 
     res.cookie('token', token, cookieOptions);
-    res.status(201).json({ message: 'User registered successfully', token });
+    res.status(201).json({ message: 'User registered successfully', token, user: serializeUser(user) });
 });
 
 export const loginUser = asyncHandler(async (req, res) => {
     const { email, password } = req.body || {};
-    const token = await loginUserService(email, password);
+    const { token, user } = await loginUserService(email, password);
 
     res.cookie('token', token, cookieOptions);
-    res.status(200).json({ message: 'User logged in successfully', token });
+    res.status(200).json({ message: 'User logged in successfully', token, user: serializeUser(user) });
 });
 
 export const googleLoginUser = asyncHandler(async (req, res) => {
     const { credential } = req.body || {};
-    const token = await googleLoginUserService(credential);
+    const { token, user } = await googleLoginUserService(credential);
 
     res.cookie('token', token, cookieOptions);
-    res.status(200).json({ message: 'Google login successful', token });
+    res.status(200).json({ message: 'Google login successful', token, user: serializeUser(user) });
 });
 
 export const logoutUser = asyncHandler(async (req, res) => {

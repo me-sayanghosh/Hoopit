@@ -55,7 +55,7 @@ export const registerUser = async (name, email, password) => {
     }
 
     const newUser = await createUser(cleanName, normalizedEmail, password);
-    return signToken({ id: newUser._id });
+    return { token: signToken({ id: newUser._id }), user: newUser };
 };
 
 export const loginUser = async (email, password) => {
@@ -79,7 +79,7 @@ export const loginUser = async (email, password) => {
         await user.save();
     }
 
-    return signToken({ id: user._id });
+    return { token: signToken({ id: user._id }), user };
 };
 
 export const googleLoginUser = async (credential) => {
@@ -135,7 +135,7 @@ export const googleLoginUser = async (credential) => {
         await user.save();
     }
 
-    return signToken({ id: user._id });
+    return { token: signToken({ id: user._id }), user };
 };
 
 export const updateUserProfile = async (userId, name) => {

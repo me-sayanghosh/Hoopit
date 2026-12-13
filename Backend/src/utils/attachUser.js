@@ -2,15 +2,17 @@ import { verifyToken } from './helper.js';
 import { findUserById } from '../dao/user.dao.js';
 import { AppError } from './httpError.js';
 
-export const extractToken = (req) => {
-    if (req.cookies?.token) return req.cookies.token;
-
-    const authHeader = req.headers.authorization || req.headers.Authorization;
+const extractBearerToken = (req) => {
+    const authHeader = req.headers?.authorization || req.headers?.Authorization;
     if (typeof authHeader === 'string' && authHeader.startsWith('Bearer ')) {
         return authHeader.slice(7).trim() || null;
     }
-
     return null;
+};
+
+export const extractToken = (req) => {
+    if (req.cookies?.token) return req.cookies.token;
+    return extractBearerToken(req);
 };
 
 const isJwtError = (error) =>
@@ -18,12 +20,7 @@ const isJwtError = (error) =>
     error?.name === 'TokenExpiredError' ||
     error?.name === 'NotBeforeError';
 
-export const resolveUserFromRequest = async (req) => {
-    const token = extractToken(req);
-    if (!token) {
-        return { user: null, authError: new AppError('Unauthorized: No token provided', 401) };
-    }
-
+const verifyCandidateToken = async (token) => {
     let decoded;
     try {
         decoded = verifyToken(token);
@@ -40,6 +37,24 @@ export const resolveUserFromRequest = async (req) => {
     }
 
     return { user, authError: null };
+};
+
+export const resolveUserFromRequest = async (req) => {
+    const cookieToken = req.cookies?.token || null;
+    const bearerToken = extractBearerToken(req);
+
+    if (!cookieToken && !bearerToken) {
+        return { user: null, authError: new AppError('Unauthorized: No token provided', 401) };
+    }
+
+    if (cookieToken) {
+        const cookieResult = await verifyCandidateToken(cookieToken);
+        if (cookieResult.user || !bearerToken || bearerToken === cookieToken) {
+            return cookieResult;
+        }
+    }
+
+    return verifyCandidateToken(bearerToken);
 };
 
 export const attachUser = async (req, res, next) => {

@@ -29,6 +29,10 @@ export const getCachedCurrentUser = () => {
 export const loginUser = async (email, password) => {
     const response = await axiosInstance.post(`${AUTH_BASE_PATH}/login`, { email, password });
     if (response.data?.token) saveToken(response.data.token);
+    if (response.data?.user) {
+        cacheCurrentUser(response.data.user);
+        return response.data;
+    }
     const currentUser = await getCurrentUser();
     return { ...response.data, user: currentUser?.user };
 }
@@ -36,6 +40,10 @@ export const loginUser = async (email, password) => {
 export const registerUser = async (name, email, password) => {
     const response = await axiosInstance.post(`${AUTH_BASE_PATH}/register`, { name, email, password });
     if (response.data?.token) saveToken(response.data.token);
+    if (response.data?.user) {
+        cacheCurrentUser(response.data.user);
+        return response.data;
+    }
     const currentUser = await getCurrentUser();
     return { ...response.data, user: currentUser?.user };
 }
@@ -43,6 +51,10 @@ export const registerUser = async (name, email, password) => {
 export const googleLoginUser = async (credential) => {
     const response = await axiosInstance.post(`${AUTH_BASE_PATH}/google`, { credential });
     if (response.data?.token) saveToken(response.data.token);
+    if (response.data?.user) {
+        cacheCurrentUser(response.data.user);
+        return response.data;
+    }
     const currentUser = await getCurrentUser();
     return { ...response.data, user: currentUser?.user };
 }

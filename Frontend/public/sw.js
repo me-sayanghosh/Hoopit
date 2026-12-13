@@ -1,11 +1,11 @@
-const CACHE_NAME = 'hoopit-v1';
+const CACHE_NAME = 'hoopit-v2';
 const PRECACHE_URLS = [
   '/',
   '/favicon.svg',
   '/manifest.json'
 ];
 
-// Install: precache essential assets
+// Install: precache essential static shell assets
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS))
@@ -23,30 +23,46 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Fetch: network-first strategy for API, cache-first for static assets
+// Fetch: bypass non-GET, non-HTTP(S), cross-origin, and API requests
 self.addEventListener('fetch', (event) => {
   const { request } = event;
-  const url = new URL(request.url);
-
-  // Skip non-GET requests
   if (request.method !== 'GET') return;
 
-  // Network-first for API calls
-  if (url.pathname.startsWith('/api')) {
+  let url;
+  try {
+    url = new URL(request.url);
+  } catch {
+    return;
+  }
+
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/api')) return;
+
+  // Network-first for HTML navigations so deploys never serve stale index.html
+  if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request).catch(() => caches.match(request))
+      fetch(request)
+        .then((response) => {
+          if (response.ok && response.type === 'basic') {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});
+          }
+          return response;
+        })
+        .catch(() => caches.match(request).then((cached) => cached || caches.match('/') || Response.error()))
     );
     return;
   }
 
-  // Cache-first for static assets
+  // Cache-first for same-origin static assets only
   event.respondWith(
     caches.match(request).then((cached) => {
       const fetched = fetch(request)
         .then((response) => {
-          if (response.ok) {
+          if (response.ok && response.type === 'basic') {
             const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});
           }
           return response;
         })

@@ -14,19 +14,30 @@ const AUTH_TIMEOUT_MESSAGE = "Signing in is taking longer than usual. Please wai
  * Called after every successful login / register / google-auth response.
  */
 export const saveToken = (token) => {
-    if (token) {
+    if (!token) return;
+    try {
         localStorage.setItem(TOKEN_STORAGE_KEY, token);
+    } catch {
+        // ignore storage restrictions
     }
 };
 
 /** Remove the stored JWT (used on logout). */
 export const clearToken = () => {
-    localStorage.removeItem(TOKEN_STORAGE_KEY);
+    try {
+        localStorage.removeItem(TOKEN_STORAGE_KEY);
+    } catch {
+        // ignore storage restrictions
+    }
 };
 
 /** Read the stored JWT (may return null). */
 export const getToken = () => {
-    return localStorage.getItem(TOKEN_STORAGE_KEY);
+    try {
+        return localStorage.getItem(TOKEN_STORAGE_KEY);
+    } catch {
+        return null;
+    }
 };
 
 const axiosInstance = axios.create({
@@ -68,12 +79,21 @@ axiosInstance.interceptors.response.use(
 
             if (!isAuthEndpoint) {
                 clearToken();
-                localStorage.removeItem("hoopit.currentUser");
+                try {
+                    localStorage.removeItem("hoopit.currentUser");
+                } catch {
+                    // ignore storage restrictions
+                }
 
-                // Only redirect if we're not already on the login page
+                const publicPaths = ["/", "/try-now", "/login", "/register", "/forgot-password"];
+                const isPublicRoute =
+                    typeof window !== "undefined" &&
+                    publicPaths.some((p) => (p === "/" ? window.location.pathname === "/" : window.location.pathname.startsWith(p)));
+
                 if (
                     typeof window !== "undefined" &&
-                    !window.location.pathname.startsWith("/login")
+                    !url.includes("/auth/me") &&
+                    !isPublicRoute
                 ) {
                     window.location.replace("/login");
                 }
