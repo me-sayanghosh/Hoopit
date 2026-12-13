@@ -62,3 +62,7 @@ Hoopit pairs a **Node.js + Express 5 + MongoDB** backend with a **React 19 + Vit
 - **Device, Browser & Referrer Parsing**: Extracts device category (`Desktop`, `Mobile`, `Tablet`, `Other`) and browser via `ua-parser-js`, plus normalized referrer hostnames.
 - **Atomic Click Recording**: Uses `hoopit_visitor_id` HTTP-only cookies and atomic MongoDB updates (`$addToSet` + conditional `$inc` for `uniqueClicks`, plus `$slice: -5000` on `clickEvents`) to prevent concurrent race conditions and unbounded document growth.
 - **Visualizations (`/analytics` & `/analytics/:shortUrl`)**: Rolling 24-hour chronological click timeline, creation growth bar chart (Day / Calendar Week views via `GrowthBarChart`), top country gauge (`ChannelGauge`), city/device/browser/referrer breakdowns, and an interactive Leaflet click map (`GeoMapView`).
+
+### AI Metadata Suggestions
+- **Supported Fields**: `POST /api/create/suggest` uses `@google/generative-ai` (`gemini-2.5-flash-lite`) to suggest values for `alias`, `tags`, `comments`, `title`, and `description` from a validated `http://`/`https://` destination URL.
+- **Abuse & Rate-Limit Protection**: Protected by `authMiddleware` and a `10 requests / minute` per-user limiter; the frontend queues multi-field generation requests sequentially to avoid rate-limit spikes.
