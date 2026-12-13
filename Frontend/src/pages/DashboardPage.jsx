@@ -200,7 +200,7 @@ function NewLinkModal({ urlData, onClose }) {
 
 function ShareIcon({ children }) {
   return (
-    <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50">
+    <span className="flex h-9 w-9 items-center justify-center rounded-md border border-slate-200 bg-slate-50 text-slate-700">
       {children}
     </span>
   );
@@ -1217,41 +1217,41 @@ export default function DashboardPage() {
       </ConfirmModal>
 
       {showShareModal && shareTarget ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-sm overflow-hidden rounded-3xl border border-slate-100 bg-white text-left shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
-              <h3 className="text-lg font-bold text-slate-900">Share</h3>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 p-4 backdrop-blur-[2px]">
+          <div className="w-full max-w-sm overflow-hidden rounded-xl border border-slate-200 bg-white text-left shadow-lg">
+            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
+              <h3 className="text-sm font-semibold text-slate-900">Share link</h3>
               <button
                 type="button"
                 onClick={() => setShowShareModal(false)}
-                className="rounded-full p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
                 aria-label="Close share dialog"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-4.5 w-4.5">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-4 w-4">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
                 </svg>
               </button>
             </div>
-            <div className="px-5 py-5">
-              <div className="mb-4 flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
-                <span className="max-w-45 truncate text-sm font-semibold text-slate-600">{shareTarget.shortUrl}</span>
+            <div className="p-5">
+              <div className="mb-4 flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+                <span className="min-w-0 flex-1 truncate text-xs font-medium text-slate-700">{shareTarget.shortUrl}</span>
                 <button
                   type="button"
                   onClick={async () => {
                     const success = await copy(shareTarget.shortUrl);
                     if (success) setShowShareModal(false);
                   }}
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-2 text-sm font-bold text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:bg-slate-50"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100"
                   aria-label="Copy link"
                   title="Copy link"
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-4.5 w-4.5">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.75} stroke="currentColor" className="h-3.5 w-3.5">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 17.25v2.25a2.25 2.25 0 0 1-2.25 2.25H6.75a2.25 2.25 0 0 1-2.25-2.25V8.25a2.25 2.25 0 0 1 2.25-2.25H9m6.75 6v-6a2.25 2.25 0 0 0-2.25-2.25h-6a2.25 2.25 0 0 0-2.25 2.25v6a2.25 2.25 0 0 0 2.25 2.25h6a2.25 2.25 0 0 0 2.25-2.25z" />
                   </svg>
-                  <span className="sr-only">Copy</span>
+                  <span>Copy</span>
                 </button>
               </div>
-              <div className="grid grid-cols-4 gap-3">
+              <div className="grid grid-cols-4 gap-2.5">
                 <button
                   type="button"
                   onClick={async () => {
@@ -1261,12 +1261,12 @@ export default function DashboardPage() {
                       showToast(err?.message || 'Sharing failed', 'error');
                     }
                   }}
-                  className="flex flex-col items-center gap-2 rounded-2xl border border-slate-200 bg-white px-3 py-4 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
+                  className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-white py-3 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50"
                   aria-label="Share on device"
                   title="Share on device"
                 >
                   <ShareIcon>
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-5 w-5">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.75} stroke="currentColor" className="h-4 w-4">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M6 12.75 3.75 15 6 17.25M6 12.75V7.5A2.25 2.25 0 0 1 8.25 5.25h7.5A2.25 2.25 0 0 1 18 7.5v5.25M6 12.75h12M18 12.75 20.25 15 18 17.25" />
                     </svg>
                   </ShareIcon>
@@ -1278,7 +1278,7 @@ export default function DashboardPage() {
                     href={platform.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex flex-col items-center gap-2 rounded-2xl border border-slate-200 bg-white px-3 py-4 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
+                    className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-white py-3 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50"
                     aria-label={platform.label}
                     title={platform.label}
                   >
