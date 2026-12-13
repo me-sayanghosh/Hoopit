@@ -131,62 +131,66 @@ function LinkActionMenu({
 function NewLinkModal({ urlData, onClose }) {
   if (!urlData) return null;
   const isNew = urlData.isNew !== false;
-  const themeBg = isNew ? 'bg-emerald-50/80' : 'bg-blue-50/80';
-  const themeIconContainer = isNew ? 'bg-emerald-100 text-emerald-600' : 'bg-blue-100 text-blue-600';
-  const themeSubtitleText = isNew ? 'text-emerald-700' : 'text-blue-700';
-  const themeBackButton = isNew
-    ? 'bg-emerald-100/70 text-emerald-800 hover:bg-emerald-200/90'
-    : 'bg-blue-100/70 text-blue-800 hover:bg-blue-200/90';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-sm">
-      <div className="relative w-full max-w-sm overflow-hidden rounded-3xl border border-slate-100 bg-white text-center shadow-2xl">
-        <button
-          type="button"
-          onClick={onClose}
-          className={`absolute left-4 top-4 z-10 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full shadow-sm transition-all hover:scale-105 active:scale-95 ${themeBackButton}`}
-          title="Go back"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="h-4 w-4">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
-          </svg>
-        </button>
-
-        <div className={`px-6 py-6 transition-colors duration-200 ${themeBg}`}>
-          <div className={`mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full transition-colors duration-200 ${themeIconContainer}`}>
-            {isNew ? (
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="h-6 w-6">
-                <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
-              </svg>
-            ) : (
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-6 w-6">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 3.75 9.375v-4.5ZM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5ZM13.5 15.75a.75.75 0 0 1 .75-.75h2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-.75.75h-2.25a.75.75 0 0 1-.75-.75v-2.25Zm0-10.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 13.5 9.375v-4.5Z" />
-                <path strokeLinecap="round" strokeLinejoin="round" d="M15 12h.008v.008H15V12Zm3 0h.008v.008H18V12Zm-3 3h.008v.008H15V15Zm6-3h.008v.008H21V12Zm-3 3h.008v.008H18V15Zm3 3h.008v.008H21V18Zm-3 3h.008v.008H18V21Zm-3-3h.008v.008H15V18ZM12 12h.008v.008H12V12Z" />
-              </svg>
-            )}
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 p-4 backdrop-blur-[2px]">
+      <div className="relative w-full max-w-sm overflow-hidden rounded-xl border border-slate-200 bg-white text-center shadow-lg">
+        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5 text-left">
+          <div className="flex items-center gap-2">
+            <span
+              className={`flex h-6 w-6 items-center justify-center rounded-md border ${
+                isNew
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-600'
+                  : 'border-blue-200 bg-blue-50 text-blue-600'
+              }`}
+            >
+              {isNew ? (
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-3.5 w-3.5">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                </svg>
+              ) : (
+                <QrCode className="h-3.5 w-3.5" strokeWidth={2} />
+              )}
+            </span>
+            <h2 className="text-sm font-semibold text-slate-900">{isNew ? 'Link created' : 'QR Code'}</h2>
           </div>
-          <h2 className="text-xl font-bold text-slate-900">{isNew ? 'Link created!' : 'QR Code'}</h2>
-          <p className={`mt-2 text-sm font-medium transition-colors duration-200 ${themeSubtitleText}`}>
-            {isNew ? 'Short URL successfully copied to clipboard' : 'Scan to instantly access your link'}
-          </p>
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+            aria-label="Close modal"
+            title="Close"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-4 w-4">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+          </button>
         </div>
 
-        <div className="p-6">
+        <div className="p-5">
+          <p className="mb-4 text-xs text-slate-500">
+            {isNew ? 'Short URL copied to your clipboard.' : 'Scan this code to open your short link.'}
+          </p>
+
           {urlData.qr && (
-            <div className="mb-5 flex flex-col items-center">
-              <img src={urlData.qr} alt="QR Code" className="h-40 w-40 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm" />
-              <div className="mt-2 text-xs font-semibold text-slate-500">Real-time QR Code generated</div>
+            <div className="mb-4 flex flex-col items-center">
+              <img src={urlData.qr} alt="QR Code" className="h-40 w-40 rounded-lg border border-slate-200 bg-white p-2" />
+              <div className="mt-2 text-[11px] font-medium text-slate-400">Generated QR Code</div>
             </div>
           )}
 
-          <div className="mb-6 truncate rounded-xl border border-slate-100 bg-slate-50 px-4 py-3.5 text-sm font-bold text-blue-600">
+          <div className="mb-4 truncate rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-medium text-blue-600">
             <a href={urlData.url} target="_blank" rel="noreferrer" className="hover:underline">
               {urlData.url}
             </a>
           </div>
 
-          <button type="button" onClick={onClose} className="w-full rounded-full bg-slate-900 py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-black">
-            Got it, thanks!
+          <button
+            type="button"
+            onClick={onClose}
+            className="w-full rounded-lg bg-slate-900 py-2.5 text-xs font-medium text-white transition-colors hover:bg-slate-800"
+          >
+            Done
           </button>
         </div>
       </div>
