@@ -3,8 +3,21 @@ import { createShortUrl, createCustomShortUrl, getMyShortUrls, getMyShortUrlAnal
 import { generateSuggestion } from '../controller/ai.controller.js';
 import { AppError } from '../utils/httpError.js';
 import { authMiddleware } from '../middleware/auth.middleware.js';
+import { createRateLimiter } from '../middleware/rateLimit.middleware.js';
 
 const router = express.Router();
+
+const aiSuggestLimiter = createRateLimiter({
+	windowMs: 60 * 1000,
+	max: 10,
+	message: 'AI rate limit exceeded. Please wait a few seconds and try again.',
+});
+
+const trackLocationLimiter = createRateLimiter({
+	windowMs: 60 * 1000,
+	max: 30,
+	message: 'Too many location updates. Please try again later.',
+});
 
 const validateCreateShortUrl = (req, res, next) => {
 	const { url } = req.body || {};
@@ -34,8 +47,8 @@ const validateCreateCustomShortUrl = (req, res, next) => {
 
 router.post("/", validateCreateShortUrl, createShortUrl);
 router.post("/custom", validateCreateCustomShortUrl, authMiddleware, createCustomShortUrl);
-router.post("/suggest", generateSuggestion);
-router.post("/track-location", recordLocationForClick);
+router.post("/suggest", authMiddleware, aiSuggestLimiter, generateSuggestion);
+router.post("/track-location", trackLocationLimiter, recordLocationForClick);
 router.get('/mine', authMiddleware, getMyShortUrls);
 router.get('/analytics', authMiddleware, getMyShortUrlAnalytics);
 router.get('/analytics/:shortUrl', authMiddleware, getSingleShortUrlAnalytics);
