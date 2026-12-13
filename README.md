@@ -113,3 +113,18 @@ flowchart LR
 ```
 
 ---
+
+## Tech Stack
+
+| Layer | Technology / Package | Role |
+|---|---|---|
+| **Backend Runtime & API** | Node.js (ESM), Express `^5.2.1` | HTTP server, routing, middleware, redirects |
+| **Database & ODM** | MongoDB, Mongoose `^9.5.0` | Schemas, indexes, atomic click & folder updates |
+| **Auth & Email** | `jsonwebtoken`, `google-auth-library`, `nodemailer`, Node `crypto` | JWT cookies, Google OAuth, SMTP reset codes, `scrypt` hashing |
+| **Analytics & Utilities** | `geoip-lite`, `ua-parser-js`, `qrcode`, `nanoid` | IP geolocation, device/browser parsing, QR data URLs, short IDs |
+| **AI Suggestions** | `@google/generative-ai` (`gemini-2.5-flash-lite`) | Metadata suggestions for links |
+| **Frontend UI & Routing** | React `^19.2.5`, React Router `^7.15.1`, Vite `^8.0.10` | Lazy-loaded SPA views & bundling |
+| **Styling & Motion** | Tailwind CSS `v4` (`@tailwindcss/vite`), GSAP `^3.15.0`, `lucide-react` | Responsive UI, hero timeline, toast springs, icons |
+| **Maps & HTTP** | `leaflet` `^1.9.4`, `react-leaflet` `^5.0.0`, `axios` `^1.15.2` | Interactive click map and JWT/401 request interceptor |
+
+---
