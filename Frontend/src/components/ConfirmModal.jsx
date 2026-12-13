@@ -29,7 +29,7 @@ export default function ConfirmModal({
             type="button"
             disabled={loading}
             onClick={onCancel}
-            className="rounded-full border border-slate-200/80 bg-white px-5 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+            className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-50"
           >
             {cancelLabel}
           </button>
@@ -37,10 +37,10 @@ export default function ConfirmModal({
             type="button"
             disabled={disabled || loading}
             onClick={onConfirm}
-            className={`flex items-center gap-2 rounded-full px-5 py-2 text-sm font-bold text-white transition disabled:opacity-50 ${
+            className={`flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white transition-colors disabled:opacity-50 ${
               danger
-                ? 'bg-rose-600 shadow-[0_4px_12px_rgba(225,29,72,0.25)] hover:bg-rose-700'
-                : 'bg-[#2563EB] shadow-[0_4px_12px_rgba(37,99,235,0.25)] hover:bg-[#1d4ed8]'
+                ? 'bg-rose-600 hover:bg-rose-700'
+                : 'bg-slate-900 hover:bg-slate-800'
             }`}
           >
             {loading && (
