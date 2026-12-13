@@ -254,3 +254,24 @@ Open `http://localhost:5173` in your browser.
 > **Local Dev Proxy:** `Frontend/vite.config.js` proxies `/api` requests to `http://localhost:3000` when running `npm run dev`. In local development, you can point `VITE_API_BASE_URL` at `http://localhost:3000` (matching `APP_URL` and `FRONTEND_URL`).
 
 ---
+
+## Scripts & Testing
+
+| Workspace | Command | Description |
+|---|---|---|
+| `Backend/` | `npm start` | Start the Express server (`node app.js`) |
+| `Backend/` | `npm run dev` | Start the Express server with `nodemon` auto-reload |
+| `Backend/` | `npm test` | Run backend unit tests via Node's built-in test runner (`node --test`) |
+| `Backend/` | `npm run check` | Syntax-check `app.js` and every file under `Backend/src/` |
+| `Frontend/` | `npm run dev` | Start Vite development server (`http://localhost:5173`) |
+| `Frontend/` | `npm run build` | Build optimized production bundle to `Frontend/dist/` |
+| `Frontend/` | `npm run preview` | Serve the production build locally |
+| `Frontend/` | `npm run lint` | Run ESLint across `Frontend/` |
+
+### Backend Test Coverage (`Backend/tests/`)
+
+- **`auth.test.js`**: `scrypt` password hashing & verification, OAuth passwordless-login rejection, legacy plaintext password upgrade flag, cookie/`Bearer` token extraction, and single-lookup `authMiddleware` reuse.
+- **`shortUrl.test.js`**: `http:`/`https:` URL validation, slug format and reserved-path checks, `buildFullShortUrl` slash normalization, and `buildAnalytics` 24-hour rolling bucket aggregation.
+- **`errorHandler.test.js`**: Normalization of Mongoose `CastError`, `ValidationError`, duplicate key (`11000`), and production `5xx` message sanitization.
+
+---
