@@ -271,17 +271,21 @@ function AnalyticsPage() {
         title={`Analytics for /${shortUrl}`}
         subtitle="Overview of your link and click activity."
         rightSlot={(
-          <button onClick={() => navigate('/analytics')} className="rounded-full border border-slate-200 bg-white hover:bg-slate-50 px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition">
+          <button
+            type="button"
+            onClick={() => navigate('/analytics')}
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
+          >
             &larr; Back to All Analytics
           </button>
         )}
       >
-        <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center">
-          <p className="text-sm font-semibold text-red-700">{pageError}</p>
+        <div className="rounded-lg border border-red-200 bg-red-50 p-6 text-center">
+          <p className="text-sm font-medium text-red-700">{pageError}</p>
           <button
             type="button"
             onClick={() => navigate('/analytics')}
-            className="mt-4 rounded-full bg-slate-900 px-5 py-2 text-xs font-bold text-white hover:bg-black transition"
+            className="mt-4 rounded-lg bg-slate-900 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-slate-800"
           >
             View All Analytics
           </button>
@@ -295,14 +299,18 @@ function AnalyticsPage() {
       title={shortUrl ? `Analytics for /${shortUrl}` : 'Analytics'}
       subtitle="Overview of your links and click activity."
       rightSlot={shortUrl ? (
-        <button onClick={() => navigate('/analytics')} className="rounded-full border border-slate-200 bg-white hover:bg-slate-50 px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition">
+        <button
+          type="button"
+          onClick={() => navigate('/analytics')}
+          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
+        >
           &larr; Back to All Analytics
         </button>
       ) : null}
     >
       <div className="space-y-6">
         {pageError ? (
-          <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
             {pageError}
           </div>
         ) : null}
