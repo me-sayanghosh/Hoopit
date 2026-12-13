@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { Copy, MousePointerClick, QrCode } from 'lucide-react';
 import AppShell from '../components/AppShell.jsx';
 import ConfirmModal from '../components/ConfirmModal.jsx';
+import DataTable from '../components/DataTable.jsx';
 import { useToast } from '../hooks/useToast.js';
 import { getMyShortUrls, updateShortUrl, deleteShortUrl } from '../api/shortUrl.api.js';
 import { formatDate, getDomainFavicon } from '../utils/formatters.js';
@@ -460,6 +461,73 @@ export default function DashboardPage() {
   const totalPages = Math.ceil(filteredUrls.length / 10) || 1;
   const paginatedUrls = filteredUrls.slice((currentPage - 1) * 10, currentPage * 10);
 
+  const linkColumns = [
+    {
+      key: 'link',
+      header: 'Link',
+      cellClassName: 'max-w-[260px]',
+      render: (item) => (
+        <a
+          href={item.shortUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="block truncate font-medium text-slate-900 hover:text-blue-600"
+        >
+          {item.shortUrl.replace(/^https?:\/\//, '')}
+        </a>
+      ),
+    },
+    {
+      key: 'destination',
+      header: 'Destination',
+      cellClassName: 'max-w-[280px]',
+      render: (item) => (
+        <span className="block truncate text-xs text-slate-500">{item.originalUrl}</span>
+      ),
+    },
+    {
+      key: 'organization',
+      header: 'Folder / Tags',
+      render: (item) => (
+        <span className="text-xs text-slate-500">{item.folder || '—'}</span>
+      ),
+    },
+    {
+      key: 'clicks',
+      header: 'Clicks',
+      align: 'right',
+      render: (item) => (
+        <span className="tabular-nums text-xs font-medium text-slate-700">{item.clicks || 0}</span>
+      ),
+    },
+    {
+      key: 'createdAt',
+      header: 'Created',
+      render: (item) => (
+        <span className="whitespace-nowrap tabular-nums text-xs text-slate-500">
+          {formatDate(item.createdAt)}
+        </span>
+      ),
+    },
+    {
+      key: 'actions',
+      header: 'Actions',
+      align: 'right',
+      render: (item) => (
+        <div className="flex justify-end">
+          <LinkActionMenu
+            item={item}
+            isOpen={openMenuId === item.id}
+            onToggle={() => setOpenMenuId(openMenuId === item.id ? null : item.id)}
+            onClose={() => setOpenMenuId(null)}
+            placement="bottom"
+            {...menuHandlers}
+          />
+        </div>
+      ),
+    },
+  ];
+
   if (loading) {
     return (
       <AppShell
@@ -877,88 +945,15 @@ export default function DashboardPage() {
           className={
             layoutMode === 'cards'
               ? `grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3 ${filteredUrls.length ? 'pb-72' : ''}`
-              : `space-y-3.5 ${filteredUrls.length ? 'pb-72' : ''}`
+              : `${filteredUrls.length ? 'pb-72' : ''}`
           }
         >
           {filteredUrls.length ? (
+            layoutMode === 'rows' ? (
+              <DataTable columns={linkColumns} rows={paginatedUrls} rowKey="id" />
+            ) : (
             paginatedUrls.map((item) => {
               const shortCode = item.shortUrl.split('/').pop() || '';
-
-              if (layoutMode === 'rows') {
-                return (
-                  <div
-                    key={item.id}
-                    className="relative flex w-full flex-col gap-4 rounded-2xl border border-slate-200/60 bg-white px-5 py-4 shadow-sm transition duration-150 hover:border-slate-300 hover:shadow-[0_4px_16px_rgba(0,0,0,0.02)] md:flex-row md:items-center md:justify-between"
-                  >
-                    <div className="flex min-w-0 flex-1 items-center gap-4">
-                      <LinkFavicon url={item.originalUrl} shortUrl={item.shortUrl} variant="row" />
-
-                      <div className="flex min-w-0 flex-1 flex-col justify-between gap-4 md:flex-row md:items-center">
-                        <div className="min-w-0 md:w-1/3">
-                          {item.title && (
-                            <div className="mb-0.5 truncate text-[10px] font-bold uppercase tracking-wide text-slate-400">
-                              {item.title}
-                            </div>
-                          )}
-                          <div className="flex min-w-0 items-center gap-2 pr-24 md:pr-0">
-                            <a href={item.shortUrl} target="_blank" rel="noreferrer" className="block min-w-0 truncate text-sm font-bold text-slate-900 transition hover:text-blue-600">
-                              {item.shortUrl.replace(/^https?:\/\//, '')}
-                            </a>
-                          </div>
-                        </div>
-
-                        <div className="min-w-0 md:w-2/5">
-                          <span className="block truncate text-xs font-semibold text-slate-500">↳ {item.originalUrl}</span>
-                          {item.description && (
-                            <span className="mt-0.5 block truncate text-[11px] font-medium text-slate-400">{item.description}</span>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex shrink-0 items-center justify-between gap-2 border-t border-slate-100 pt-2.5 md:justify-end md:border-t-0 md:pt-0">
-                      <button
-                        type="button"
-                        onClick={() => copy(item.shortUrl)}
-                        aria-label="Copy short link"
-                        className="shrink-0 cursor-pointer rounded-full border border-slate-200 bg-white p-2 text-slate-500 shadow-sm transition hover:bg-slate-50 hover:text-slate-800"
-                      >
-                        <Copy className="h-4 w-4" strokeWidth={1.9} />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => menuHandlers.onShowQr(item)}
-                        aria-label="Show QR code"
-                        className="shrink-0 cursor-pointer rounded-full border border-slate-200 bg-white p-2 text-slate-500 shadow-sm transition hover:bg-slate-50 hover:text-slate-800"
-                      >
-                        <QrCode className="h-4 w-4" strokeWidth={1.9} />
-                      </button>
-                      <div className="flex items-center gap-2">
-                        <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-100/50 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700">
-                          <MousePointerClick className="h-3.5 w-3.5" strokeWidth={2} />
-                          {item.clicks || 0}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => navigate(`/analytics/${shortCode}`)}
-                          className="cursor-pointer rounded-full border border-blue-100 bg-blue-50/50 px-2.5 py-1 text-[11px] font-bold text-[#2563EB] transition hover:bg-blue-100/80"
-                        >
-                          Stats
-                        </button>
-                      </div>
-
-                      <LinkActionMenu
-                        item={item}
-                        isOpen={openMenuId === item.id}
-                        onToggle={() => setOpenMenuId(openMenuId === item.id ? null : item.id)}
-                        onClose={() => setOpenMenuId(null)}
-                        placement="bottom"
-                        {...menuHandlers}
-                      />
-                    </div>
-                  </div>
-                );
-              }
 
               return (
                 <div
@@ -1049,6 +1044,7 @@ export default function DashboardPage() {
                 </div>
               );
             })
+            )
           ) : (
             <div className="rounded-2xl border-2 border-dashed border-slate-300 bg-white px-6 py-16 text-center shadow-sm">
               <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-slate-50 text-slate-400">
