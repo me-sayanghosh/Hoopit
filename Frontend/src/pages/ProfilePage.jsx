@@ -77,19 +77,21 @@ export default function ProfilePage() {
     return (
       <AppShell title="Profile Settings" subtitle="Manage your personal details and account preferences.">
         <div className="max-w-2xl animate-pulse space-y-6">
-          <div className="h-9 w-40 rounded-full bg-slate-200" />
-          <div className="space-y-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
-            <div className="h-5 w-32 rounded-lg bg-slate-200" />
-            <div className="flex items-center gap-4 rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
-              <div className="h-16 w-16 rounded-full bg-slate-200 shadow-sm ring-4 ring-white" />
-              <div className="flex-1 space-y-2">
-                <div className="h-4 w-28 rounded bg-slate-200" />
-                <div className="h-3.5 w-44 rounded bg-slate-200" />
+          <div className="h-9 w-36 rounded-lg bg-slate-200" />
+          <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+            <div className="border-b border-slate-200 px-5 py-3.5">
+              <div className="h-4 w-28 rounded bg-slate-200" />
+            </div>
+            <div className="flex items-center gap-3.5 border-b border-slate-100 px-5 py-4">
+              <div className="h-12 w-12 rounded-full bg-slate-200" />
+              <div className="flex-1 space-y-1.5">
+                <div className="h-3.5 w-28 rounded bg-slate-200" />
+                <div className="h-3 w-44 rounded bg-slate-200" />
               </div>
             </div>
-            <div className="space-y-4">
-              <div className="h-12 w-full rounded-2xl bg-slate-200" />
-              <div className="h-12 w-full rounded-2xl bg-slate-200" />
+            <div className="space-y-4 p-5">
+              <div className="h-10 w-full rounded-lg bg-slate-200" />
+              <div className="h-10 w-full rounded-lg bg-slate-200" />
             </div>
           </div>
         </div>
@@ -242,15 +244,15 @@ export default function ProfilePage() {
         onCancel={() => setShowDeleteModal(false)}
         onConfirm={handleDelete}
       >
-        <p className="mb-4 text-xs font-semibold leading-relaxed text-slate-500">
-          To confirm deletion, please enter your email address (<strong className="text-slate-700">{profile?.email}</strong>) below:
+        <p className="mb-3 text-xs leading-relaxed text-slate-500">
+          To confirm deletion, please enter your email address (<strong className="text-slate-800">{profile?.email}</strong>) below:
         </p>
         <input
           type="text"
           placeholder={profile?.email}
           value={deleteConfirm}
           onChange={(e) => setDeleteConfirm(e.target.value)}
-          className="w-full rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold outline-none transition focus:border-rose-500 focus:ring-2 focus:ring-rose-100"
+          className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none transition-colors focus:border-rose-500"
         />
       </ConfirmModal>
 
