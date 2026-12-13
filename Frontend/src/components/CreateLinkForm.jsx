@@ -223,7 +223,7 @@ export default function CreateLinkForm() {
   };
 
   return (
-    <form onSubmit={handleCreate} className="grid grid-cols-12 gap-6 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-[0_4px_30px_rgba(0,0,0,0.03)] sm:p-8">
+    <form onSubmit={handleCreate} className="grid grid-cols-12 gap-6 rounded-lg border border-slate-200 bg-white p-6">
       <div className="col-span-12 space-y-5 lg:col-span-8">
         <div>
           <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-500">Destination URL</label>
