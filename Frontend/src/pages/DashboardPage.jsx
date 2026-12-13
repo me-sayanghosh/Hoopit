@@ -496,7 +496,22 @@ export default function DashboardPage() {
       header: 'Destination',
       cellClassName: 'max-w-[280px]',
       render: (item) => (
-        <span className="block truncate text-xs text-slate-500">{item.originalUrl}</span>
+        <div className="min-w-0">
+          <a
+            href={item.originalUrl}
+            target="_blank"
+            rel="noreferrer"
+            title={item.originalUrl}
+            className="block truncate text-xs text-slate-600 transition-colors hover:text-slate-900"
+          >
+            {item.originalUrl}
+          </a>
+          {item.description ? (
+            <p title={item.description} className="mt-0.5 truncate text-[11px] text-slate-400">
+              {item.description}
+            </p>
+          ) : null}
+        </div>
       ),
     },
     {
