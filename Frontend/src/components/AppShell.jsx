@@ -137,7 +137,7 @@ export default function AppShell({ title, subtitle, children, profile, onLogout,
   const sidebarContent = (
     <>
       <div className="flex-1 overflow-y-auto pr-1 scrollbar-thin">
-        <div className="rounded-2xl bg-slate-50/60 p-3 ring-1 ring-slate-100">
+        <div>
           <div className="px-3 text-xs font-bold uppercase tracking-[0.15em] text-slate-400">Short Links</div>
           <nav className="mt-3 space-y-1.5">
             {shortLinksNav.map((item) => (
@@ -146,7 +146,7 @@ export default function AppShell({ title, subtitle, children, profile, onLogout,
           </nav>
         </div>
 
-        <div className="mt-5 rounded-2xl bg-slate-50/60 p-3 ring-1 ring-slate-100">
+        <div className="mt-5">
           <div className="px-3 text-xs font-bold uppercase tracking-[0.15em] text-slate-400">Insights</div>
           <nav className="mt-3 space-y-1.5">
             {insightsNav.map((item) => (
@@ -155,7 +155,7 @@ export default function AppShell({ title, subtitle, children, profile, onLogout,
           </nav>
         </div>
 
-        <div className="mt-5 rounded-2xl bg-slate-50/60 p-3 ring-1 ring-slate-100">
+        <div className="mt-5">
           <div className="px-3 text-xs font-bold uppercase tracking-[0.15em] text-slate-400">Account</div>
           <nav className="mt-3 space-y-1.5">
             {accountNav.map((item) => (
