@@ -369,20 +369,20 @@ function AnalyticsPage() {
         {/* Charts & Map split */}
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Click share Pie Chart */}
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
-            <div className="mb-6 flex items-center justify-between gap-3">
+          <div className="rounded-lg border border-slate-200 bg-white p-5">
+            <div className="mb-5 flex items-center justify-between gap-3 border-b border-slate-100 pb-3">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Click Share</p>
-                <h3 className="mt-1.5 text-xl font-bold tracking-tight text-slate-900">Link click distribution</h3>
+                <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">Click Share</p>
+                <h3 className="mt-0.5 text-base font-semibold tracking-tight text-slate-900">Link click distribution</h3>
               </div>
-              <div className="rounded-full bg-slate-50 border border-slate-200 px-3.5 py-1 text-xs font-bold text-slate-500">
+              <span className="tabular-nums text-xs font-medium text-slate-500">
                 {chartTotal || 0} total
-              </div>
+              </span>
             </div>
 
             {chartSegments.length ? (
-              <div className="grid gap-6 md:grid-cols-[200px_1fr] md:items-center">
-                <div className="relative mx-auto flex h-48 w-48 items-center justify-center">
+              <div className="grid gap-6 md:grid-cols-[180px_1fr] md:items-center">
+                <div className="relative mx-auto flex h-44 w-44 items-center justify-center">
                   <svg viewBox="0 0 240 240" className="h-full w-full -rotate-90">
                     {chartTotal > 0 ? (
                       (() => {
@@ -397,39 +397,39 @@ function AnalyticsPage() {
                               d={describeArc(120, 120, 86, startAngle, endAngle)}
                               fill="none"
                               stroke={segment.color}
-                              strokeWidth="28"
+                              strokeWidth="24"
                               strokeLinecap="round"
                             />
                           )
                         })
                       })()
                     ) : (
-                      <circle cx="120" cy="120" r="86" fill="none" stroke="#e2e8f0" strokeWidth="28" />
+                      <circle cx="120" cy="120" r="86" fill="none" stroke="#e2e8f0" strokeWidth="24" />
                     )}
                   </svg>
                   <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Clicks</span>
-                    <span className="text-3xl font-extrabold tracking-tight text-slate-900">{analytics.totalClicks}</span>
+                    <span className="text-[10px] font-medium uppercase tracking-wider text-slate-400">Clicks</span>
+                    <span className="tabular-nums text-2xl font-semibold tracking-tight text-slate-900">{analytics.totalClicks}</span>
                   </div>
                 </div>
 
-                <div className="grid gap-2">
+                <div className="divide-y divide-slate-100 border-t border-slate-100">
                   {chartSegments.map((segment) => (
-                    <div key={segment.id} className="flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50/50 px-4 py-2.5 shadow-sm">
-                      <span className="h-3 w-3 rounded-full shrink-0" style={{ backgroundColor: segment.color }} />
+                    <div key={segment.id} className="flex items-center gap-3 py-2.5">
+                      <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: segment.color }} />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-semibold text-slate-900">{segment.label}</p>
-                        <p className="text-xs font-medium text-slate-400">
+                        <p className="truncate text-xs font-medium text-slate-900">{segment.label}</p>
+                        <p className="text-[11px] text-slate-400">
                           {chartTotal > 0 ? `${Math.round((segment.value / chartTotal) * 100)}% of clicks` : 'Created link'}
                         </p>
                       </div>
-                      <span className="text-sm font-bold text-slate-700">{segment.value}</span>
+                      <span className="tabular-nums text-xs font-semibold text-slate-700">{segment.value}</span>
                     </div>
                   ))}
                 </div>
               </div>
             ) : (
-              <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-sm font-medium text-slate-500">
+              <div className="rounded-lg border border-dashed border-slate-200 p-6 text-xs text-slate-500">
                 Create a few URLs first and the pie chart will show click distribution.
               </div>
             )}
