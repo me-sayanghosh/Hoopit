@@ -1,116 +1,22 @@
-<div align="center">
+# Hoopit
 
-# 🔗 Hoopit
+A full-stack URL shortener with click analytics, QR code generation, folder/tag organization, and IP geolocation mapping.
 
-**A full-stack URL shortener with real-time analytics, folder organization, and geolocation tracking.**
+![Hoopit preview](./hoopit.png)
 
-Shorten links, understand your audience, and see exactly who's clicking — from where, on what device, and when.
+## Features
 
-[![Node.js](https://img.shields.io/badge/Node.js-Express-339933?logo=node.js&logoColor=white)](#tech-stack)
-[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](#tech-stack)
-[![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?logo=mongodb&logoColor=white)](#tech-stack)
-[![Vite](https://img.shields.io/badge/Vite-Frontend-646CFF?logo=vite&logoColor=white)](#tech-stack)
-[![License](https://img.shields.io/badge/license-unspecified-lightgrey)](#license)
+- **URL Management**: Shorten long URLs, set custom aliases, save drafts, archive links, and generate QR codes.
+- **Organization**: Group links into folders and filter by tags.
+- **Analytics**: Track total and unique clicks, device/browser/referrer breakdowns, hourly trends, and geographic click maps via Leaflet.
+- **Authentication**: Email/password registration and login, Google OAuth, password reset via email code, and HTTP-only JWT cookies.
 
-[Features](#-core-features) • [Tech Stack](#-tech-stack) • [Getting Started](#-getting-started) • [API Reference](#-api-overview) • [Deployment](#-deployment-notes)
+## Tech Stack
 
-</div>
+- **Backend**: Node.js, Express 5, MongoDB, Mongoose, `jsonwebtoken`, `geoip-lite`, `ua-parser-js`, `qrcode`, `nodemailer`, `google-auth-library`, `@google/generative-ai`
+- **Frontend**: React 19, Vite, React Router 7, Tailwind CSS v4, Axios, `react-leaflet` / Leaflet, GSAP, `lucide-react`
 
----
-
-## 📸 Preview
-
-<div align="center">
-
-<img src="./hoopit.png" alt="Hoopit landing page — paste, short, and track all in one place" width="800"/>
-
-</div>
-
----
-
-## ✨ Overview
-
-Hoopit combines a **Node.js + Express** backend with a **React + Vite** frontend to turn long, unwieldy URLs into clean, shareable links — while giving you a full analytics dashboard to track clicks, devices, browsers, referrers, and geolocation in real time.
-
-|  |  |
-|---|---|
-| 🔗 **Shorten** | Turn long URLs into clean, shareable links with optional custom aliases |
-| 📁 **Organize** | Group links into folders for easy management |
-| 📊 **Analyze** | Track clicks by device, browser, country, city, referrer, and timestamp |
-| 🗺️ **Visualize** | See where your clicks come from on an interactive map |
-| 🔐 **Secure** | JWT-based authentication with protected dashboard routes |
-
----
-
-## 🚀 Core Features
-
-### URL Management
-- Create short URLs from long links
-- Add optional custom aliases
-- Organize links into folders
-- Manage active and archived links
-
-### 📊 Analytics
-- Total click counts at a glance
-- Traffic breakdowns by country, city, device, and browser
-- Recent click history log
-- Interactive location map powered by Leaflet
-- Growth trends and summary charts
-
-### 🌍 Location Tracking
-- IP-based geolocation via edge headers or `geoip-lite`
-- Optional browser geolocation for higher precision
-- Visitor ID tracking to match location updates with click events
-
-### 🔐 Authentication
-- User registration and login
-- Protected dashboard routes
-- Cookie-based session handling with JWT
-
----
-
-## 🛠 Tech Stack
-
-<table>
-<tr>
-<td valign="top" width="50%">
-
-**Backend**
-- Node.js + Express
-- MongoDB + Mongoose
-- JWT + `cookie-parser`
-
-</td>
-<td valign="top" width="50%">
-
-**Frontend**
-- React 19 + Vite
-- React Router + Axios
-- Tailwind CSS
-
-</td>
-</tr>
-<tr>
-<td valign="top" width="50%">
-
-**Analytics & Location**
-- `geoip-lite`
-- `UAParser`
-- Leaflet / `react-leaflet`
-
-</td>
-<td valign="top" width="50%">
-
-**Styling**
-- CSS + Tailwind CSS
-
-</td>
-</tr>
-</table>
-
----
-
-## 📂 Project Structure
+## Project Structure
 
 ```text
 Hoopit/
@@ -126,18 +32,15 @@ Hoopit/
 │       ├── services/
 │       └── utils/
 └── Frontend/
-    ├── src/
-    │   ├── api/
-    │   ├── components/
-    │   ├── pages/
-    │   ├── routings/
-    │   └── utils/
-    └── public/
+    ├── public/
+    └── src/
+        ├── api/
+        ├── components/
+        ├── pages/
+        └── utils/
 ```
 
----
-
-## ⚡ Getting Started
+## Getting Started
 
 ### 1. Clone the repository
 
@@ -146,29 +49,39 @@ git clone https://github.com/me-sayanghosh/Hoopit
 cd Hoopit
 ```
 
-### 2. Configure the backend
+### 2. Configure and start the backend
 
 ```bash
 cd Backend
 npm install
 ```
 
-Create a `.env` file in `Backend/` with the following:
+Create `Backend/.env` based on `Backend/.env.example`:
 
 ```bash
-PORT=5000
+NODE_ENV=development
+PORT=3000
 MONGO_URI=your_mongodb_connection_string
+APP_URL=http://localhost:3000
+FRONTEND_URL=http://localhost:5173
 JWT_SECRET=your_jwt_secret
-CLIENT_URL=http://localhost:5173
+GOOGLE_CLIENT_ID=your_google_client_id
+GEMINI_API_KEY=your_gemini_api_key
+MAIL_FROM="Hoopit <no-reply@example.com>"
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=your_email
+SMTP_PASS=your_app_password
 ```
 
-Start the backend:
+Start the backend server:
 
 ```bash
 npm run dev
 ```
 
-### 3. Configure the frontend
+### 3. Configure and start the frontend
 
 ```bash
 cd ../Frontend
@@ -176,98 +89,65 @@ npm install
 npm run dev
 ```
 
-Your app should now be running at `http://localhost:5173` 🎉
+Open `http://localhost:5173` in your browser.
 
----
+## Available Scripts
 
-## 📜 Available Scripts
+| Workspace | Script | Description |
+|---|---|---|
+| Backend | `npm start` | Start Express server with Node.js |
+| Backend | `npm run dev` | Start Express server with nodemon |
+| Backend | `npm test` | Run backend tests |
+| Frontend | `npm run dev` | Start Vite dev server |
+| Frontend | `npm run build` | Build production bundle |
+| Frontend | `npm run preview` | Preview production bundle |
+| Frontend | `npm run lint` | Run ESLint |
 
-<table>
-<tr>
-<td valign="top" width="50%">
+## API Overview
 
-**Backend**
-| Script | Description |
-|---|---|
-| `npm start` | Start the server with Node.js |
-| `npm run dev` | Start the server with nodemon |
-| `npm test` | Placeholder test script |
+### Authentication (`/api/auth`)
 
-</td>
-<td valign="top" width="50%">
-
-**Frontend**
-| Script | Description |
-|---|---|
-| `npm run dev` | Start the Vite dev server |
-| `npm run build` | Create a production build |
-| `npm run preview` | Preview the production build |
-| `npm run lint` | Run ESLint |
-
-</td>
-</tr>
-</table>
-
----
-
-## 🔌 API Overview
-
-### Authentication
 | Method | Endpoint | Description |
 |---|---|---|
 | `POST` | `/api/auth/register` | Register a new user |
-| `POST` | `/api/auth/login` | Log in a user |
-| `POST` | `/api/auth/logout` | Log out the current user |
-| `POST` | `/api/auth/refresh` | Refresh the auth token |
+| `POST` | `/api/auth/login` | Log in with email and password |
+| `POST` | `/api/auth/google` | Sign in with Google OAuth |
+| `POST` | `/api/auth/logout` | Clear auth cookie |
+| `POST` | `/api/auth/forgot-password` | Request a password reset code |
+| `POST` | `/api/auth/verify-reset-code` | Verify a password reset code |
+| `POST` | `/api/auth/reset-password` | Reset password with verified code |
+| `GET` | `/api/auth/me` | Get authenticated user profile |
+| `PUT` | `/api/auth/me` | Update authenticated user profile |
+| `DELETE` | `/api/auth/me` | Delete authenticated account |
 
-### Short URLs
+### Short URLs & Analytics (`/api/create` and `/:id`)
+
 | Method | Endpoint | Description |
 |---|---|---|
-| `POST` | `/api/create` | Create a new short URL |
-| `GET` | `/r/:shortCode` | Redirect to the original URL |
-| `GET` | `/api/user/all-urls` | Get all URLs for the current user |
-| `GET` | `/api/user/analytics/:shortUrl` | Get analytics for a specific URL |
-| `POST` | `/api/create/track-location` | Track visitor location for a click |
-| `PUT` | `/api/:id` | Update a short URL |
-| `DELETE` | `/api/:id` | Delete a short URL |
+| `POST` | `/api/create` | Create a short URL (optional custom alias, folder, tags, draft) |
+| `POST` | `/api/create/suggest` | Generate AI metadata suggestions for a URL |
+| `POST` | `/api/create/track-location` | Update coordinates on a recorded click event |
+| `GET` | `/api/create/mine` | List active and draft links for current user |
+| `GET` | `/api/create/archived` | List archived links for current user |
+| `GET` | `/api/create/tags` | List tags and counts for current user |
+| `GET` | `/api/create/tags/:tag` | List links matching a tag |
+| `GET` | `/api/create/analytics` | Get aggregated analytics for current user |
+| `GET` | `/api/create/analytics/:shortUrl` | Get analytics for a specific short code |
+| `PATCH` | `/api/create/:id` | Update a short URL |
+| `DELETE` | `/api/create/:id` | Delete a short URL |
+| `POST` | `/api/create/:id/transfer` | Transfer link ownership |
+| `GET` | `/:id` | Redirect to original URL and record click |
 
-### Folders
+### Folders (`/api/folders`)
+
 | Method | Endpoint | Description |
 |---|---|---|
-| `POST` | `/api/folder` | Create a new folder |
-| `GET` | `/api/folder` | Get all folders |
-| `PUT` | `/api/folder/:id` | Update a folder |
-| `DELETE` | `/api/folder/:id` | Delete a folder |
+| `GET` | `/api/folders` | List folders for current user |
+| `POST` | `/api/folders` | Create a new folder |
+| `PUT` | `/api/folders/:id` | Update a folder |
+| `DELETE` | `/api/folders/:id` | Delete a folder |
 
----
+## Deployment Notes
 
-## 🚢 Deployment Notes
-
-- ✅ Use **HTTPS** in production so browser geolocation works correctly
-- ✅ Set all backend environment variables before deploying
-- ✅ Ensure the frontend API base URL points to the deployed backend
-- ✅ Verify MongoDB access and CORS settings in production
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! To keep the codebase consistent:
-
-- Follow the existing backend **controller → DAO → service** structure
-- Match the existing frontend component layout and styling conventions
-- Keep pull requests focused and well-scoped
-
----
-
-## 📄 License
-
-No license has been specified yet.
-
----
-
-<div align="center">
-
-Built with ❤️ by [Sayan Ghosh](https://github.com/me-sayanghosh)
-
-</div>
+- Set `NODE_ENV=production`, `APP_URL`, `FRONTEND_URL`, `MONGO_URI`, and `JWT_SECRET` in production.
+- Configure `VITE_API_BASE_URL` and `VITE_GOOGLE_CLIENT_ID` in `Frontend/.env`.
