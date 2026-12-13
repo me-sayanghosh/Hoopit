@@ -8,27 +8,22 @@ import { useToast } from '../hooks/useToast.js';
 import { getMyShortUrls, updateShortUrl, deleteShortUrl } from '../api/shortUrl.api.js';
 import { formatDate, getDomainFavicon } from '../utils/formatters.js';
 
-function LinkFavicon({ url, shortUrl, variant = 'card' }) {
+function LinkFavicon({ url, shortUrl }) {
   const [imgFailed, setImgFailed] = useState(false);
   const faviconUrl = url ? getDomainFavicon(url) : '';
   const initial = ((shortUrl || 'L').replace(/^https?:\/\//, '').charAt(0) || 'L').toUpperCase();
 
-  const containerClass =
-    variant === 'row'
-      ? 'flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-200 bg-slate-50 p-1 shadow-sm'
-      : 'flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200/80 bg-slate-50 p-1 shadow-sm';
-
   return (
-    <div className={containerClass}>
+    <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-slate-50">
       {faviconUrl && !imgFailed ? (
         <img
           src={faviconUrl}
           alt="Logo"
-          className="h-5 w-5 object-contain"
+          className="h-4 w-4 object-contain"
           onError={() => setImgFailed(true)}
         />
       ) : (
-        <span className="flex h-full w-full items-center justify-center text-xs font-extrabold text-blue-600">
+        <span className="flex h-full w-full items-center justify-center text-xs font-semibold text-blue-600">
           {initial}
         </span>
       )}
