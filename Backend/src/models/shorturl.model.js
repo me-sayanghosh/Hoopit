@@ -1,111 +1,103 @@
-import mongoose from "mongoose";
+import mongoose from 'mongoose';
 
+const clickEventSchema = new mongoose.Schema(
+    {
+        clickedAt: {
+            type: Date,
+            default: Date.now,
+        },
+        visitorId: String,
+        ip: String,
+        country: String,
+        region: String,
+        city: String,
+        referrer: String,
+        latitude: Number,
+        longitude: Number,
+        device: String,
+        browser: String,
+    },
+    { _id: false }
+);
 
 const shortUrlSchema = new mongoose.Schema({
     originalUrl: {
         type: String,
-        required: true
+        required: true,
     },
     shortUrl: {
         type: String,
         required: true,
         unique: true,
-        index: true
+        index: true,
     },
     createdAt: {
         type: Date,
-        default: Date.now
+        default: Date.now,
     },
     clicks: {
         type: Number,
-        default: 0
+        default: 0,
     },
     uniqueClicks: {
         type: Number,
-        default: 0
+        default: 0,
     },
     uniqueVisitors: {
         type: [String],
-        default: []
+        default: [],
     },
     lastClickedAt: {
         type: Date,
-        default: null
+        default: null,
     },
     clickEvents: {
-        type: [
-            new mongoose.Schema({
-                clickedAt: {
-                    type: Date,
-                    default: Date.now
-                },
-                visitorId: String,
-                ip: String,
-                country: String,
-                region: String,
-                city: String,
-                referrer: String,
-                latitude: Number,
-                longitude: Number,
-                device: String,
-                browser: String
-            }, { _id: false })
-        ],
-        default: []
+        type: [clickEventSchema],
+        default: [],
     },
     user: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'User'
-    }
-    ,
+        ref: 'User',
+    },
     alias: {
         type: String,
-        default: ''
-    },
-    domain: {
-        type: String,
-        default: ''
+        default: '',
     },
     tags: {
         type: [String],
-        default: []
+        default: [],
     },
     comments: {
         type: String,
-        default: ''
+        default: '',
     },
     title: {
         type: String,
-        default: ''
+        default: '',
     },
     description: {
         type: String,
-        default: ''
+        default: '',
     },
     folder: {
         type: String,
-        default: ''
-    },
-    conversionTracking: {
-        type: Boolean,
-        default: false
+        default: '',
     },
     qrCodeUrl: {
         type: String,
-        default: ''
-    }
-    ,
+        default: '',
+    },
     archived: {
         type: Boolean,
-        default: false
+        default: false,
     },
     isDraft: {
         type: Boolean,
-        default: false
-    }
+        default: false,
+    },
 });
 
-
+shortUrlSchema.index({ user: 1, archived: 1, isDraft: 1, createdAt: -1 });
 
 const urlSchema = mongoose.model('shortUrl', shortUrlSchema);
 export default urlSchema;
