@@ -128,3 +128,36 @@ flowchart LR
 | **Maps & HTTP** | `leaflet` `^1.9.4`, `react-leaflet` `^5.0.0`, `axios` `^1.15.2` | Interactive click map and JWT/401 request interceptor |
 
 ---
+
+## Repository Structure
+
+```text
+Hoopit/
+├── Backend/
+│   ├── app.js                         # Express app, CORS, health checks, and /:id redirect
+│   ├── .env.example                   # Backend environment variable template
+│   ├── src/
+│   │   ├── config/                    # Cookie options (config.js) & MongoDB connection (mongo.config.js)
+│   │   ├── controller/                # HTTP controllers (auth, shortUrl, folder, ai)
+│   │   ├── dao/                       # MongoDB data access & atomic click tracking
+│   │   ├── middleware/                # authMiddleware & in-memory rateLimit middleware
+│   │   ├── models/                    # Mongoose schemas (User, ShortUrl, Folder)
+│   │   ├── routes/                    # Express routers (/api/auth, /api/create, /api/folders)
+│   │   ├── services/                  # Business logic, analytics aggregation & folder sync
+│   │   └── utils/                     # JWT/URL helpers, attachUser, Nodemailer, error handling
+│   └── tests/                         # Node test runner suites (auth, shortUrl, errorHandler)
+└── Frontend/
+    ├── index.html                     # Root HTML & service worker registration
+    ├── vercel.json                    # SPA rewrite rules for Vercel
+    ├── vite.config.js                 # Vite + React + Tailwind v4 + /api proxy config
+    ├── public/                        # PWA manifest.json, sw.js, and SVG icons
+    └── src/
+        ├── api/                       # Axios API clients (shortUrl.api.js, user.api.js)
+        ├── components/                # AppShell, forms, charts, Leaflet GeoMapView, modals, toast
+        ├── context/                   # AuthContext & ToastContext providers
+        ├── hooks/                     # useAuth, useToast, useGoogleAuthFlow
+        ├── pages/                     # Route-level lazy-loaded pages
+        └── utils/                     # axiosInstance, validation, formatters
+```
+
+---
