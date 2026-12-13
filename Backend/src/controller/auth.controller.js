@@ -1,4 +1,4 @@
-import wrapasync from "../utils/errorHandeler.js";
+import { asyncHandler } from "../utils/httpError.js";
 import { cookieOptions } from "../config/config.js";
 import {
     registerUser as registerUserService,
@@ -9,7 +9,7 @@ import {
     resetPassword as resetPasswordService,
 } from '../services/auth.service.js';
 
-export const registerUser = wrapasync(async (req, res) => {
+export const registerUser = asyncHandler(async (req, res) => {
     const { name, email, password } = req.body;
     const token = await registerUserService(name, email, password);
 
@@ -20,7 +20,7 @@ export const registerUser = wrapasync(async (req, res) => {
     res.status(201).json({ message: 'User registered successfully', token });
 });
 
-export const loginUser = wrapasync(async (req, res) => {
+export const loginUser = asyncHandler(async (req, res) => {
     const { email, password } = req.body;
     const token = await loginUserService(email, password);
 
@@ -29,7 +29,7 @@ export const loginUser = wrapasync(async (req, res) => {
     res.status(200).json({ message: 'User logged in successfully', token });
 });
 
-export const googleLoginUser = wrapasync(async (req, res) => {
+export const googleLoginUser = asyncHandler(async (req, res) => {
     const { credential } = req.body;
     const token = await googleLoginUserService(credential);
 
@@ -38,13 +38,13 @@ export const googleLoginUser = wrapasync(async (req, res) => {
     res.status(200).json({ message: 'Google login successful', token });
 });
 
-export const logoutUser = wrapasync(async (req, res) => {
+export const logoutUser = asyncHandler(async (req, res) => {
     res.clearCookie('token', cookieOptions);
 
     res.status(200).json({ message: 'User logged out successfully' });
 });
 
-export const requestPasswordReset = wrapasync(async (req, res) => {
+export const requestPasswordReset = asyncHandler(async (req, res) => {
     const { email } = req.body;
     const result = await requestPasswordResetService(email);
 
@@ -58,21 +58,21 @@ export const requestPasswordReset = wrapasync(async (req, res) => {
     res.status(200).json({ message: 'If an account exists for this email, a reset code has been sent.' });
 });
 
-export const verifyPasswordResetCode = wrapasync(async (req, res) => {
+export const verifyPasswordResetCode = asyncHandler(async (req, res) => {
     const { email, code } = req.body;
     await verifyPasswordResetCodeService(email, code);
 
     res.status(200).json({ message: 'Verification code confirmed.' });
 });
 
-export const resetPassword = wrapasync(async (req, res) => {
+export const resetPassword = asyncHandler(async (req, res) => {
     const { email, code, password } = req.body;
     await resetPasswordService(email, code, password);
 
     res.status(200).json({ message: 'Password reset successfully.' });
 });
 
-export const getCurrentUser = wrapasync(async (req, res) => {
+export const getCurrentUser = asyncHandler(async (req, res) => {
     const user = req.user;
 
     res.status(200).json({
@@ -87,7 +87,7 @@ export const getCurrentUser = wrapasync(async (req, res) => {
 
 import { updateUser as updateUserDao, deleteUser as deleteUserDao } from '../dao/user.dao.js';
 
-export const updateProfile = wrapasync(async (req, res) => {
+export const updateProfile = asyncHandler(async (req, res) => {
     const user = req.user;
     if (!user) {
         return res.status(401).json({ message: 'Unauthorized' });
@@ -108,7 +108,7 @@ export const updateProfile = wrapasync(async (req, res) => {
     });
 });
 
-export const deleteAccount = wrapasync(async (req, res) => {
+export const deleteAccount = asyncHandler(async (req, res) => {
     const user = req.user;
     if (!user) {
         return res.status(401).json({ message: 'Unauthorized' });

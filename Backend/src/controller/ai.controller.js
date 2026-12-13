@@ -1,12 +1,11 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
-import { AppError } from '../utils/httpError.js';
-import wrapasync from '../utils/errorHandeler.js';
+import { AppError, asyncHandler } from '../utils/httpError.js';
 import dotenv from 'dotenv';
 dotenv.config({ path: './.env' });
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
 
-export const generateSuggestion = wrapasync(async (req, res) => {
+export const generateSuggestion = asyncHandler(async (req, res) => {
     const { url, field } = req.body;
 
     if (!url) {

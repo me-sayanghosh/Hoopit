@@ -3,8 +3,7 @@ import { getCustomShortUrl, updateShortUrlById, deleteShortUrlById, transferShor
 import { getArchivedShortUrlsByUserId, getTagsForUser, getUrlsByTagForUser } from '../dao/shortUrl.js';
 import { recordShortUrlClick } from '../dao/shortUrl.js';
 import { findUserByEmail } from '../dao/user.dao.js';
-import { AppError } from '../utils/httpError.js';
-import wrapasync from '../utils/errorHandeler.js';
+import { AppError, asyncHandler } from '../utils/httpError.js';
 
 
 
@@ -12,7 +11,7 @@ import dotenv from 'dotenv';
 dotenv.config({ path: './.env' });
 
 
-export const createShortUrl = wrapasync(async (req, res) => {
+export const createShortUrl = asyncHandler(async (req, res) => {
     const { url, slug, customAlias, tags, comments, title, description, folder, conversionTracking, isDraft } = req.body;
     const shortAlias = slug || customAlias;
 
@@ -43,7 +42,7 @@ export const createShortUrl = wrapasync(async (req, res) => {
     });
 });
 
-export const createCustomShortUrl = wrapasync(async (req, res) => {
+export const createCustomShortUrl = asyncHandler(async (req, res) => {
     const { url, slug, customAlias } = req.body;
     const shortAlias = slug || customAlias;
     const result = await shortUrlServicewithUser(url, req.user._id, shortAlias);
@@ -54,7 +53,7 @@ export const createCustomShortUrl = wrapasync(async (req, res) => {
 });
 
 
-export const redirectfromShortUrl = wrapasync(async (req, res) => {
+export const redirectfromShortUrl = asyncHandler(async (req, res) => {
     const { id } = req.params;
     console.log(`[redirect] Started for id: ${id}`);
     const url = await recordShortUrlClick(id, req, res);
@@ -67,7 +66,7 @@ export const redirectfromShortUrl = wrapasync(async (req, res) => {
     res.redirect(url);
 });
 
-export const getMyShortUrls = wrapasync(async (req, res) => {
+export const getMyShortUrls = asyncHandler(async (req, res) => {
     const urls = await getUserShortUrls(req.user._id);
     const drafts = await getUserDraftUrls(req.user._id);
 
@@ -101,20 +100,20 @@ export const getMyShortUrls = wrapasync(async (req, res) => {
     });
 });
 
-export const getMyShortUrlAnalytics = wrapasync(async (req, res) => {
+export const getMyShortUrlAnalytics = asyncHandler(async (req, res) => {
     const analytics = await getUserUrlAnalytics(req.user._id);
 
     res.status(200).json(analytics);
 });
 
-export const getSingleShortUrlAnalytics = wrapasync(async (req, res) => {
+export const getSingleShortUrlAnalytics = asyncHandler(async (req, res) => {
     const { shortUrl } = req.params;
     const analytics = await getSingleUserUrlAnalytics(req.user._id, shortUrl);
 
     res.status(200).json(analytics);
 });
 
-export const recordLocationForClick = wrapasync(async (req, res) => {
+export const recordLocationForClick = asyncHandler(async (req, res) => {
     const { shortUrl, latitude, longitude, visitorId, timestamp } = req.body;
 
     if (!shortUrl || typeof shortUrl !== 'string') {
@@ -166,7 +165,7 @@ export const recordLocationForClick = wrapasync(async (req, res) => {
     });
 });
 
-export const updateShortUrl = wrapasync(async (req, res) => {
+export const updateShortUrl = asyncHandler(async (req, res) => {
     const { id } = req.params;
     if (!id) throw new AppError('URL id is required', 400);
     const updates = req.body || {};
@@ -184,7 +183,7 @@ export const updateShortUrl = wrapasync(async (req, res) => {
     }});
 });
 
-export const deleteShortUrl = wrapasync(async (req, res) => {
+export const deleteShortUrl = asyncHandler(async (req, res) => {
     const { id } = req.params;
     if (!id) throw new AppError('URL id is required', 400);
 
@@ -193,7 +192,7 @@ export const deleteShortUrl = wrapasync(async (req, res) => {
     res.status(200).json({ success: true });
 });
 
-export const transferShortUrl = wrapasync(async (req, res) => {
+export const transferShortUrl = asyncHandler(async (req, res) => {
     const { id } = req.params;
     const { email } = req.body || {};
     if (!id) throw new AppError('URL id is required', 400);
@@ -207,17 +206,17 @@ export const transferShortUrl = wrapasync(async (req, res) => {
     res.status(200).json({ success: true, url: { id: updated._id } });
 });
 
-export const getArchivedShortUrls = wrapasync(async (req, res) => {
+export const getArchivedShortUrls = asyncHandler(async (req, res) => {
     const list = await getArchivedShortUrlsByUserId(req.user._id);
     res.status(200).json({ urls: list.map(item => ({ id: item._id, originalUrl: item.originalUrl, shortUrl: process.env.APP_URL + item.shortUrl, folder: item.folder || '', clicks: item.clicks, createdAt: item.createdAt, qrCodeUrl: item.qrCodeUrl || '' })) });
 });
 
-export const getTags = wrapasync(async (req, res) => {
+export const getTags = asyncHandler(async (req, res) => {
     const tags = await getTagsForUser(req.user._id);
     res.status(200).json({ tags });
 });
 
-export const getUrlsByTag = wrapasync(async (req, res) => {
+export const getUrlsByTag = asyncHandler(async (req, res) => {
     const { tag } = req.params;
     if (!tag) throw new AppError('Tag is required', 400);
     const urls = await getUrlsByTagForUser(req.user._id, tag);

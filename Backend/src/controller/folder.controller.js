@@ -1,14 +1,13 @@
-import wrapasync from '../utils/errorHandeler.js';
 import { createFolder, listFoldersByOwner, updateFolder, deleteFolder as daoDeleteFolder } from '../dao/folder.js';
-import { AppError } from '../utils/httpError.js';
+import { AppError, asyncHandler } from '../utils/httpError.js';
 
-export const getFolders = wrapasync(async (req, res) => {
+export const getFolders = asyncHandler(async (req, res) => {
     const ownerId = req.user?._id;
     const folders = await listFoldersByOwner(ownerId);
     res.status(200).json({ folders });
 });
 
-export const postFolder = wrapasync(async (req, res) => {
+export const postFolder = asyncHandler(async (req, res) => {
     const { name, description, shortUrlIds } = req.body || {};
     if (!name || typeof name !== 'string') {
         throw new AppError('Folder name is required.', 400);
@@ -24,7 +23,7 @@ export const postFolder = wrapasync(async (req, res) => {
     res.status(201).json({ folder: created });
 });
 
-export const putFolder = wrapasync(async (req, res) => {
+export const putFolder = asyncHandler(async (req, res) => {
     const { id } = req.params;
     const { name, description, shortUrlIds } = req.body || {};
 
@@ -37,7 +36,7 @@ export const putFolder = wrapasync(async (req, res) => {
     res.status(200).json({ folder: updated });
 });
 
-export const deleteFolder = wrapasync(async (req, res) => {
+export const deleteFolder = asyncHandler(async (req, res) => {
     const { id } = req.params;
 
     await daoDeleteFolder(id, req.user?._id);
