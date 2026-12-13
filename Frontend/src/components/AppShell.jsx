@@ -219,9 +219,8 @@ export default function AppShell({ title, subtitle, children, profile, onLogout,
   );
 
   return (
-    <div className="relative h-screen overflow-hidden bg-[#f5f5f5] font-sans text-slate-900">
-      <div className="radial-dots-bg pointer-events-none fixed inset-0 z-0 opacity-100" />
-      <div className="relative z-10 mx-auto box-border flex h-full max-h-screen w-full gap-6 px-4 py-4 sm:px-6 lg:px-8 lg:py-8">
+    <div className="flex h-screen overflow-hidden bg-white font-sans text-slate-900">
+      <div className="flex h-full w-full">
         <aside className="hidden h-full w-72 shrink-0 overflow-hidden lg:block">
           {desktopSidebar}
         </aside>
@@ -313,7 +312,7 @@ export default function AppShell({ title, subtitle, children, profile, onLogout,
             </div>
           ) : null}
 
-          <div ref={containerRef} className="min-h-0 flex-1 overflow-y-auto pr-1 pb-2">
+          <div ref={containerRef} className="min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-6 lg:px-8">
             {children}
           </div>
         </div>
