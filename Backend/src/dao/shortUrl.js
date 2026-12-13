@@ -200,6 +200,9 @@ export const recordShortUrlClick = async (shortUrl, req, res) => {
 
 export const getCustomShortUrl = async (shortUrl) => urlSchema.findOne({ shortUrl });
 
+export const getUserShortUrlByAlias = async (userId, shortUrl) =>
+    urlSchema.findOne({ user: userId, shortUrl, isDraft: { $ne: true }, archived: { $ne: true } });
+
 export const getShortUrlsByUserId = async (userId) =>
     urlSchema
         .find({ user: userId, isDraft: { $ne: true }, archived: { $ne: true } })

@@ -1,4 +1,4 @@
-import { shortUrlServiceWithoutUser, shortUrlServicewithUser, getUserShortUrls, getUserDraftUrls, getUserUrlAnalytics, getSingleUserUrlAnalytics } from '../services/shortUrl.service.js';
+import { createShortUrl as createShortUrlService, buildFullShortUrl, getUserShortUrls, getUserDraftUrls, getUserUrlAnalytics, getSingleUserUrlAnalytics } from '../services/shortUrl.service.js';
 import { getCustomShortUrl, updateShortUrlById, deleteShortUrlById, transferShortUrlToUserId } from '../dao/shortUrl.js';
 import { getArchivedShortUrlsByUserId, getTagsForUser, getUrlsByTagForUser } from '../dao/shortUrl.js';
 import { recordShortUrlClick } from '../dao/shortUrl.js';
@@ -27,17 +27,15 @@ export const createShortUrl = asyncHandler(async (req, res) => {
         isDraft: !!isDraft
     };
 
-    let result;
-    if (req.user) {
-        // Authenticated: allow custom alias or generated
-        result = await shortUrlServicewithUser(url, req.user._id, shortAlias || null, opts);
-    } else {
-        // Unauthenticated: no user metadata is stored other than url
-        result = await shortUrlServiceWithoutUser(url, opts);
-    }
+    const result = await createShortUrlService({
+        url,
+        userId: req.user?._id || null,
+        slug: shortAlias || null,
+        opts,
+    });
 
     res.status(201).json({
-        shortUrl: process.env.APP_URL + result.shortUrl,
+        shortUrl: buildFullShortUrl(result.shortUrl),
         qrCodeUrl: result.qrCodeUrl || ''
     });
 });
@@ -45,9 +43,13 @@ export const createShortUrl = asyncHandler(async (req, res) => {
 export const createCustomShortUrl = asyncHandler(async (req, res) => {
     const { url, slug, customAlias } = req.body;
     const shortAlias = slug || customAlias;
-    const result = await shortUrlServicewithUser(url, req.user._id, shortAlias);
+    const result = await createShortUrlService({
+        url,
+        userId: req.user._id,
+        slug: shortAlias,
+    });
     res.status(201).json({
-        shortUrl: process.env.APP_URL + result.shortUrl,
+        shortUrl: buildFullShortUrl(result.shortUrl),
         qrCodeUrl: result.qrCodeUrl || ''
     });
 });
