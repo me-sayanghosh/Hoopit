@@ -266,7 +266,6 @@ export default function DashboardPage() {
   const [isMoving, setIsMoving] = useState(false);
 
   const [activeTab, setActiveTab] = useState('links');
-  const [layoutMode, setLayoutMode] = useState('cards');
   const [orderBy, setOrderBy] = useState('createdAt');
   const [showDisplayPopover, setShowDisplayPopover] = useState(false);
   const [showFilterPopover, setShowFilterPopover] = useState(false);
@@ -811,44 +810,7 @@ export default function DashboardPage() {
                   <div className="fixed inset-0 z-40" onClick={() => setShowDisplayPopover(false)} />
                   <div className="absolute right-[-16px] top-12 z-50 w-72 rounded-3xl border border-slate-200 bg-white p-5 shadow-2xl sm:right-0 sm:w-80">
                     <div className="space-y-4">
-                      <div className="grid grid-cols-2 gap-3">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setLayoutMode('cards');
-                            setCurrentPage(1);
-                          }}
-                          className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border p-4 text-center transition-all ${
-                            layoutMode === 'cards'
-                              ? 'border-slate-300 bg-slate-50/80 font-bold text-slate-900'
-                              : 'border-slate-100 bg-white text-slate-500 hover:bg-slate-50'
-                          }`}
-                        >
-                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-5 w-5">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V18ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25A2.25 2.25 0 0 1 13.5 8.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
-                          </svg>
-                          <span className="text-xs">Cards</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setLayoutMode('rows');
-                            setCurrentPage(1);
-                          }}
-                          className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border p-4 text-center transition-all ${
-                            layoutMode === 'rows'
-                              ? 'border-slate-300 bg-slate-50/80 font-bold text-slate-900'
-                              : 'border-slate-100 bg-white text-slate-500 hover:bg-slate-50'
-                          }`}
-                        >
-                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-5 w-5">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-3.75 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
-                          </svg>
-                          <span className="text-xs">Rows</span>
-                        </button>
-                      </div>
-
-                      <div className="flex items-center justify-between border-t border-slate-100 pt-4 text-sm font-medium text-slate-700">
+                      <div className="flex items-center justify-between text-sm font-medium text-slate-700">
                         <span className="flex items-center gap-2">
                           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-4.5 w-4.5 text-slate-400">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M3 7.5 7.5 3m0 0L12 7.5M7.5 3v13.5m13.5 0L16.5 21m0 0L12 16.5m4.5 4.5V7.5" />
@@ -1041,110 +1003,9 @@ export default function DashboardPage() {
         ) : null}
 
         {activeTab === 'links' ? (
-        <div
-          className={
-            layoutMode === 'cards'
-              ? `grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3 ${filteredUrls.length ? 'pb-72' : ''}`
-              : `${filteredUrls.length ? 'pb-72' : ''}`
-          }
-        >
+        <div className={filteredUrls.length ? 'pb-16' : ''}>
           {filteredUrls.length ? (
-            layoutMode === 'rows' ? (
-              <DataTable columns={linkColumns} rows={paginatedUrls} rowKey="id" />
-            ) : (
-            paginatedUrls.map((item) => {
-              const shortCode = item.shortUrl.split('/').pop() || '';
-
-              return (
-                <div
-                  key={item.id}
-                  className="relative flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300/80 hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)]"
-                >
-                  <div className="absolute right-5 top-5 z-10 flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-2 text-slate-500 shadow-sm" title="Clicks">
-                      <MousePointerClick className="h-4 w-4" strokeWidth={1.9} />
-                      <span className="text-[11px] font-bold leading-none text-slate-700">{item.clicks || 0}</span>
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => copy(item.shortUrl)}
-                      aria-label="Copy short link"
-                      className="shrink-0 cursor-pointer rounded-full border border-slate-200 bg-white p-2 text-slate-500 shadow-sm transition hover:bg-slate-50 hover:text-slate-800"
-                    >
-                      <Copy className="h-4 w-4" strokeWidth={1.9} />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => menuHandlers.onShowQr(item)}
-                      aria-label="Show QR code"
-                      className="shrink-0 cursor-pointer rounded-full border border-slate-200 bg-white p-2 text-slate-500 shadow-sm transition hover:bg-slate-50 hover:text-slate-800"
-                    >
-                      <QrCode className="h-4 w-4" strokeWidth={1.9} />
-                    </button>
-                  </div>
-
-                  <div className="flex w-full min-w-0 flex-col items-start gap-3">
-                    <div className="flex w-full items-center justify-between">
-                      <LinkFavicon url={item.originalUrl} shortUrl={item.shortUrl} variant="card" />
-                    </div>
-
-                    <div className="mt-1 w-full min-w-0">
-                      {item.title && (
-                        <div className="mb-1 w-full truncate text-[10px] font-bold uppercase tracking-wide text-slate-400">
-                          {item.title}
-                        </div>
-                      )}
-
-                      <div className="mt-0.5 flex w-full items-center gap-2">
-                        <a href={item.shortUrl} target="_blank" rel="noreferrer" className="min-w-0 flex-1 truncate pr-24 text-base font-bold text-slate-900 transition hover:text-blue-600">
-                          {item.shortUrl.replace(/^https?:\/\//, '')}
-                        </a>
-                      </div>
-
-                      <div className="mt-1.5 w-full truncate text-xs font-semibold text-slate-500">↳ {item.originalUrl}</div>
-                      {item.description && (
-                        <div className="mt-2 line-clamp-2 min-h-[2rem] w-full text-xs font-medium text-slate-400">
-                          {item.description}
-                        </div>
-                      )}
-                      {item.tags && (
-                        <div className="mt-3 flex flex-wrap gap-1">
-                          {item.tags.split(',').map((t, idx) => (
-                            <span key={idx} className="rounded-full border border-blue-100/60 bg-blue-50/50 px-2 py-0.5 text-[9px] font-bold text-[#2563EB]">
-                              #{t.trim()}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="mt-4 flex w-full items-start justify-between gap-3 border-t border-slate-100 pt-4">
-                    <button
-                      type="button"
-                      onClick={() => navigate(`/analytics/${shortCode}`)}
-                      className="flex cursor-pointer items-center gap-1 text-xs font-bold text-[#2563EB] hover:text-blue-700 hover:underline"
-                    >
-                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="h-3.5 w-3.5">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M3 3v18h18" />
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M7 14l3-3 3 2 4-5" />
-                      </svg>
-                      View Stats
-                    </button>
-
-                    <LinkActionMenu
-                      item={item}
-                      isOpen={openMenuId === item.id}
-                      onToggle={() => setOpenMenuId(openMenuId === item.id ? null : item.id)}
-                      onClose={() => setOpenMenuId(null)}
-                      placement="top"
-                      {...menuHandlers}
-                    />
-                  </div>
-                </div>
-              );
-            })
-            )
+            <DataTable columns={linkColumns} rows={paginatedUrls} rowKey="id" />
           ) : (
             <div className="rounded-2xl border-2 border-dashed border-slate-300 bg-white px-6 py-16 text-center shadow-sm">
               <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-slate-50 text-slate-400">
