@@ -383,28 +383,28 @@ export default function CreateLinkForm() {
         </div>
       </aside>
 
-      <div className="col-span-12 mt-2 border-t border-slate-100 pt-5">
+      <div className="col-span-12 mt-1 border-t border-slate-200 pt-4">
         {error ? (
-          <div className="mb-4 flex items-center gap-2.5 rounded-2xl border border-rose-200 bg-rose-50/50 px-4.5 py-3.5 text-xs font-semibold text-rose-600 shadow-[0_2px_8px_rgba(244,63,94,0.04)]">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="h-4.5 w-4.5 shrink-0 text-rose-500">
+          <div className="mb-4 flex items-center gap-2.5 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4 shrink-0 text-rose-500">
               <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clipRule="evenodd" />
             </svg>
             <span>{error}</span>
           </div>
         ) : null}
 
-        <div className="flex flex-wrap items-center justify-end gap-3">
+        <div className="flex flex-wrap items-center justify-end gap-2.5">
           <button
             type="button"
             onClick={handleSaveDraft}
-            className="rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-700 shadow-sm transition hover:bg-slate-50"
+            className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
           >
             Save as Draft
           </button>
           <button
             type="submit"
             disabled={loading}
-            className="rounded-full bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-[0_4px_20px_rgba(37,99,235,0.3)] transition hover:bg-blue-700 disabled:pointer-events-none disabled:opacity-50"
+            className="rounded-lg bg-blue-600 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-700 disabled:pointer-events-none disabled:opacity-50"
           >
             {loading ? (isEdit ? 'Updating…' : 'Creating…') : (isEdit ? 'Update link' : 'Create link')}
           </button>
