@@ -376,3 +376,13 @@ Open `http://localhost:5173` in your browser.
 </details>
 
 ---
+
+## Data Models
+
+| Model | Key Fields | Indexes & Notes |
+|---|---|---|
+| **`User`** | `name`, `email`, `password` (`scrypt` hash), `googleId`, `authProvider` (`local` \| `google`), `avatar`, `passwordResetCodeHash`, `passwordResetCodeExpires`, `passwordResetVerified` | Unique `email`; sparse unique `googleId`; Gravatar default `avatar`; legacy `avater` read fallback supported in auth responses |
+| **`ShortUrl`** | `originalUrl`, `shortUrl`, `alias`, `user`, `title`, `description`, `folder`, `tags`, `comments`, `qrCodeUrl`, `clicks`, `uniqueClicks`, `uniqueVisitors`, `lastClickedAt`, `clickEvents[]`, `archived`, `isDraft` | Unique `shortUrl`; compound index `{ user: 1, archived: 1, isDraft: 1, createdAt: -1 }`; `clickEvents` capped via `$slice: -5000` |
+| **`Folder`** | `name`, `description`, `owner`, `shortUrls[]` (`ObjectId` refs to `ShortUrl`), `timestamps` | Unique compound index `{ owner: 1, name: 1 }`; `folder.service.js` keeps `Folder.shortUrls` and `ShortUrl.folder` synchronized |
+
+---
