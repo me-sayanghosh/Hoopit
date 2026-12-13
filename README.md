@@ -222,3 +222,24 @@ npm run dev
 ```
 
 Open `http://localhost:5173` in your browser.
+
+## Environment Variables
+
+### Backend (`Backend/.env`)
+
+| Variable | Required | Default | Description |
+|---|---|---|---|
+| `NODE_ENV` | No | `development` | Enables production cookie flags (`Secure`, `SameSite=None`, `Partitioned`), strict CORS, and sanitized `500` errors when set to `production` |
+| `PORT` | No | `3000` | Port the Express server binds to |
+| `MONGO_URI` | **Yes** | — | MongoDB connection string |
+| `JWT_SECRET` | **Yes** | — | Secret key used to sign and verify 30-day JWTs |
+| `APP_URL` | Recommended | — | Public backend base URL (no trailing slash required; e.g. `http://localhost:3000`) used to build full short links and QR codes |
+| `FRONTEND_URL` | Recommended | — | Frontend origin allowed by CORS in all environments (e.g. `http://localhost:5173`) |
+| `GOOGLE_CLIENT_ID` | Optional | — | Google OAuth 2.0 Client ID for `POST /api/auth/google` |
+| `GEMINI_API_KEY` | Optional | — | Google Gemini API key for `POST /api/create/suggest` (`503` if unset) |
+| `SMTP_HOST` | Optional | — | SMTP host for password reset emails (e.g. `smtp.gmail.com`) |
+| `SMTP_PORT` | Optional | — | SMTP port (e.g. `587`; `465` forces TLS) |
+| `SMTP_SECURE` | Optional | `false` | Set `true` for implicit TLS |
+| `SMTP_USER` | Optional | — | SMTP authentication username |
+| `SMTP_PASS` | Optional | — | SMTP authentication password / app password |
+| `MAIL_FROM` | Optional | `SMTP_USER` | Sender address for password reset emails |
