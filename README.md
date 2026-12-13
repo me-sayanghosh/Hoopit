@@ -386,3 +386,20 @@ Open `http://localhost:5173` in your browser.
 | **`Folder`** | `name`, `description`, `owner`, `shortUrls[]` (`ObjectId` refs to `ShortUrl`), `timestamps` | Unique compound index `{ owner: 1, name: 1 }`; `folder.service.js` keeps `Folder.shortUrls` and `ShortUrl.folder` synchronized |
 
 ---
+
+## PWA & Deployment
+
+### Progressive Web App (`Frontend/public/`)
+- **Manifest (`manifest.json`)**: Configures standalone installability (`HoopIt`), theme color (`#1c1c2e`), and SVG icons (`192x192`, `512x512`, and maskable).
+- **Service Worker (`sw.js`)**: Precaches `/`, `/favicon.svg`, and `/manifest.json`, uses **network-first** caching for `/api/*` requests, and **cache-first** with background refresh for static assets (gracefully falling back when offline).
+
+### Production Deployment Checklist
+1. **Backend (`Backend/`)**:
+   - Set `NODE_ENV=production`, `MONGO_URI`, `JWT_SECRET`, `APP_URL`, and `FRONTEND_URL` (no trailing slash).
+   - Express configures `app.set('trust proxy', true)` so client IPs and `x-vercel-ip-*` / `cf-*` geolocation headers work behind reverse proxies.
+   - In production, `localhost` CORS origins are disabled; only `FRONTEND_URL` is allowed, and auth cookies automatically use `secure: true`, `sameSite: 'none'`, and `partitioned: true` (CHIPS).
+2. **Frontend (`Frontend/`)**:
+   - Deploy static output (`npm run build` → `Frontend/dist/`). `Frontend/vercel.json` rewrites non-file routes to `/index.html` for React Router SPA navigation.
+   - Set `VITE_API_BASE_URL` to your deployed backend URL and `VITE_GOOGLE_CLIENT_ID` if Google sign-in is enabled.
+
+---
