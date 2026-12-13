@@ -307,20 +307,20 @@ function AnalyticsPage() {
 
         {/* Growth timeline */}
         {growthSeries.length ? (
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
-            <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+            <div className="flex flex-col gap-1 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Growth graph</p>
-                <h3 className="mt-1.5 text-xl font-bold tracking-tight text-slate-900">Short URL create count by date</h3>
+                <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">Growth graph</p>
+                <h3 className="mt-0.5 text-base font-semibold tracking-tight text-slate-900">Short URL create count by date</h3>
               </div>
-              <p className="text-sm font-medium text-slate-500">Timeline of how many short URLs were created each day.</p>
+              <p className="text-xs text-slate-500">Timeline of how many short URLs were created each day.</p>
             </div>
-            
-            <div className="grid gap-6 lg:grid-cols-2">
-              <div className="overflow-hidden rounded-2xl border border-slate-100 bg-slate-50/50 p-4">
+
+            <div className="grid divide-y divide-slate-200 lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+              <div className="overflow-hidden p-5">
                 <GrowthBarChart series={growthSeries.map((s) => ({ id: s.id, label: s.label, value: s.value }))} width={640} height={240} />
               </div>
-              <div className="overflow-hidden rounded-2xl border border-slate-100 bg-slate-50/50 p-4">
+              <div className="overflow-hidden p-5">
               {analytics.trafficByCountry && analytics.trafficByCountry.length ? (
                 <ChannelGauge
                   data={analytics.trafficByCountry.slice(0, 4).map((d) => ({ label: d.label, value: d.value }))}
@@ -329,15 +329,15 @@ function AnalyticsPage() {
                   metricLabel="top region"
                 />
               ) : (
-                <div className="flex h-full items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50/50 p-6">
-                  <p className="text-sm font-medium text-slate-500">No country traffic data yet. Data will appear after users click your short links.</p>
+                <div className="flex h-full items-center justify-center rounded-lg border border-dashed border-slate-200 p-6 text-center">
+                  <p className="text-xs text-slate-500">No country traffic data yet. Data will appear after users click your short links.</p>
                 </div>
               )}
               </div>
             </div>
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-sm font-medium text-slate-500">
+          <div className="rounded-lg border border-dashed border-slate-200 bg-white p-6 text-xs text-slate-500">
             Create your first short URL and the growth graph will appear here.
           </div>
         )}
