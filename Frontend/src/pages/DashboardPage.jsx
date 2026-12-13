@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Copy, MousePointerClick, QrCode } from 'lucide-react';
 import AppShell from '../components/AppShell.jsx';
@@ -44,17 +44,32 @@ function LinkActionMenu({
   onArchive,
   onShare,
   onDelete,
-  placement = 'bottom',
 }) {
-  const menuPosition = placement === 'top' ? 'bottom-8 right-0' : 'right-0 top-10';
+  const triggerRef = useRef(null);
+  const [menuStyle, setMenuStyle] = useState({});
+
+  const handleToggle = () => {
+    if (!isOpen && triggerRef.current) {
+      const rect = triggerRef.current.getBoundingClientRect();
+      const openUp = window.innerHeight - rect.bottom < 220;
+      const right = Math.max(12, window.innerWidth - rect.right);
+      setMenuStyle(
+        openUp
+          ? { bottom: `${window.innerHeight - rect.top + 4}px`, right: `${right}px` }
+          : { top: `${rect.bottom + 4}px`, right: `${right}px` }
+      );
+    }
+    onToggle();
+  };
 
   return (
     <div className="relative">
       <button
+        ref={triggerRef}
         type="button"
-        onClick={onToggle}
+        onClick={handleToggle}
         aria-label="Link actions"
-        className="cursor-pointer rounded-full border border-slate-200 bg-white p-1.5 text-slate-500 transition hover:bg-slate-50 hover:text-slate-800"
+        className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
       >
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
           <path d="M12 6a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm0 7.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm0 7.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3z" />
@@ -64,40 +79,44 @@ function LinkActionMenu({
       {isOpen ? (
         <>
           <div className="fixed inset-0 z-30 bg-transparent" onClick={onClose} />
-          <div className={`scrollbar-thin absolute ${menuPosition} z-40 max-h-40 w-48 overflow-y-auto rounded-xl border border-slate-200 bg-white py-1.5 shadow-xl`}>
+          <div
+            style={menuStyle}
+            className="scrollbar-thin fixed z-40 max-h-56 w-44 overflow-y-auto rounded-lg border border-slate-200 bg-white py-1 text-left shadow-lg"
+          >
             <ul>
               <li>
-                <button type="button" onClick={() => onEdit(item)} className="w-full px-3.5 py-2 text-left text-sm font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-slate-900">
+                <button type="button" onClick={() => onEdit(item)} className="w-full px-3 py-1.5 text-left text-[13px] font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900">
                   Edit
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => onShowQr(item)} className="w-full px-3.5 py-2 text-left text-sm font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-slate-900">
+                <button type="button" onClick={() => onShowQr(item)} className="w-full px-3 py-1.5 text-left text-[13px] font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900">
                   QR Code
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => onDuplicate(item)} className="w-full px-3.5 py-2 text-left text-sm font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-slate-900">
+                <button type="button" onClick={() => onDuplicate(item)} className="w-full px-3 py-1.5 text-left text-[13px] font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900">
                   Duplicate
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => onMove(item)} className="w-full px-3.5 py-2 text-left text-sm font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-slate-900">
+                <button type="button" onClick={() => onMove(item)} className="w-full px-3 py-1.5 text-left text-[13px] font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900">
                   Move
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => onArchive(item)} className="w-full px-3.5 py-2 text-left text-sm font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-slate-900">
+                <button type="button" onClick={() => onArchive(item)} className="w-full px-3 py-1.5 text-left text-[13px] font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900">
                   Archive
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => onShare(item)} className="w-full px-3.5 py-2 text-left text-sm font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-slate-900">
+                <button type="button" onClick={() => onShare(item)} className="w-full px-3 py-1.5 text-left text-[13px] font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900">
                   Share
                 </button>
               </li>
+              <li className="my-1 border-t border-slate-100" />
               <li>
-                <button type="button" onClick={() => onDelete(item)} className="w-full px-3.5 py-2 text-left text-sm font-semibold text-rose-600 transition hover:bg-slate-50 hover:text-rose-700">
+                <button type="button" onClick={() => onDelete(item)} className="w-full px-3 py-1.5 text-left text-[13px] font-medium text-rose-600 transition-colors hover:bg-rose-50 hover:text-rose-700">
                   Delete
                 </button>
               </li>
