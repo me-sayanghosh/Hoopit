@@ -436,22 +436,22 @@ function AnalyticsPage() {
           </div>
 
           {/* Real-time Graph */}
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
-            <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white">
+            <div className="flex flex-col gap-1 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Real-time clicks</p>
-                <h3 className="mt-1.5 text-xl font-bold tracking-tight text-slate-900">Last 24 hours</h3>
+                <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">Real-time clicks</p>
+                <h3 className="mt-0.5 text-base font-semibold tracking-tight text-slate-900">Last 24 hours</h3>
               </div>
-              <p className="text-sm font-medium text-slate-500">Updated from redirect events.</p>
+              <p className="text-xs text-slate-500">Updated from redirect events.</p>
             </div>
 
             {realtimeSeries.length ? (
-              <div className="grid gap-5">
-                <div className="overflow-hidden rounded-2xl border border-slate-100 bg-slate-50/50 p-4">
+              <div className="flex flex-1 flex-col justify-between">
+                <div className="overflow-hidden p-5">
                   <svg viewBox={`0 0 ${realtimeWidth} ${realtimeHeight}`} className="h-auto w-full">
                     <defs>
                       <linearGradient id="realtimeFill" x1="0" x2="0" y1="0" y2="1">
-                        <stop offset="0%" stopColor="#2563eb" stopOpacity="0.2" />
+                        <stop offset="0%" stopColor="#2563eb" stopOpacity="0.14" />
                         <stop offset="100%" stopColor="#2563eb" stopOpacity="0.0" />
                       </linearGradient>
                     </defs>
@@ -466,7 +466,7 @@ function AnalyticsPage() {
                           x2={realtimeWidth - realtimePadding.right}
                           y2={y}
                           stroke="#e2e8f0"
-                          strokeDasharray="4 8"
+                          strokeDasharray="3 6"
                         />
                       )
                     })}
@@ -478,7 +478,7 @@ function AnalyticsPage() {
                       />
                     ) : null}
 
-                    <path d={realtimePath} fill="none" stroke="#2563eb" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d={realtimePath} fill="none" stroke="#2563eb" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
 
                     {realtimeSeries.map((item, index) => {
                       const usableWidth = realtimeWidth - realtimePadding.left - realtimePadding.right
@@ -488,8 +488,8 @@ function AnalyticsPage() {
 
                       return (
                         <g key={item.label}>
-                          <circle cx={x} cy={y} r="5" fill="#2563eb" stroke="#ffffff" strokeWidth="3" />
-                          <text x={x} y={realtimeHeight - 14} textAnchor="middle" className="fill-slate-400 text-[10px] font-bold">
+                          <circle cx={x} cy={y} r="3.5" fill="#2563eb" stroke="#ffffff" strokeWidth="2" />
+                          <text x={x} y={realtimeHeight - 14} textAnchor="middle" className="fill-slate-400 text-[10px]">
                             {index % 3 === 0 ? item.label : ''}
                           </text>
                         </g>
@@ -498,29 +498,29 @@ function AnalyticsPage() {
                   </svg>
                 </div>
 
-                <div className="grid grid-cols-3 gap-3">
-                  <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-3">
-                    <p className="text-xs font-bold text-slate-400">Clicks in 24h</p>
-                    <p className="mt-1 text-xl font-extrabold text-slate-900">
+                <div className="grid grid-cols-3 divide-x divide-slate-200 border-t border-slate-200 bg-slate-50/40">
+                  <div className="px-4 py-3">
+                    <p className="text-[11px] font-medium text-slate-400">Clicks in 24h</p>
+                    <p className="mt-0.5 tabular-nums text-base font-semibold text-slate-900">
                       {realtimeSeries.reduce((sum, item) => sum + item.value, 0)}
                     </p>
                   </div>
-                  <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-3">
-                    <p className="text-xs font-bold text-slate-400">Top referrer</p>
-                    <p className="mt-1 truncate text-base font-extrabold text-slate-900">
+                  <div className="px-4 py-3">
+                    <p className="text-[11px] font-medium text-slate-400">Top referrer</p>
+                    <p className="mt-0.5 truncate text-sm font-semibold text-slate-900">
                       {analytics.topReferrers[0]?.label || 'Direct'}
                     </p>
                   </div>
-                  <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-3">
-                    <p className="text-xs font-bold text-slate-400">Top country</p>
-                    <p className="mt-1 truncate text-base font-extrabold text-slate-900">
+                  <div className="px-4 py-3">
+                    <p className="text-[11px] font-medium text-slate-400">Top country</p>
+                    <p className="mt-0.5 truncate text-sm font-semibold text-slate-900">
                       {analytics.trafficByCountry[0]?.label || 'Unknown'}
                     </p>
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-sm font-medium text-slate-500">
+              <div className="m-5 rounded-lg border border-dashed border-slate-200 p-6 text-xs text-slate-500">
                 Real-time click activity will appear here after users start opening your short links.
               </div>
             )}
